@@ -411,6 +411,7 @@ test("footer restores the historical three-band rhythm without replacing the con
   assert.match(workLinksSource, /textByLang/);
   assert.match(workLinksSource, /link-marquee/);
   assert.match(workLinksSource, /siteContent\.workLinks\.map/);
+  assert.match(workLinksSource, /href="http:\/\/47\.115\.33\.37:8080\/">/);
   assert.match(appStyleSource, /\.footer-callout\s*\{/);
   assert.match(appStyleSource, /\.footer-signature\s*\{/);
   assert.match(appStyleSource, /\.footer-links\s*\{[\s\S]*overflow:\s*hidden/);
@@ -448,7 +449,8 @@ test("utilities panel renders codex and public news panes", () => {
 
   assert.match(utilitiesSource, /codexNews\s*=\s*\[\]/);
   assert.match(utilitiesSource, /const hasCodexNews = codexNews\?\.length > 0/);
-  assert.match(utilitiesSource, /Codex global brief \/ Codex 国外精选/);
+  assert.match(utilitiesSource, /AI Daily Distillation \/ 每日蒸馏/);
+  assert.match(utilitiesSource, /updatedAt=\{codexUpdatedAt\}/);
   assert.match(utilitiesSource, /Current public feed \/ 当前五条/);
   assert.match(utilitiesSource, /news-brief-grid/);
   assert.match(utilitiesSource, /has-codex/);

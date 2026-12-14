@@ -551,10 +551,17 @@ def normalize_codex_daily_news(payload: object, limit: int = 5) -> list[dict]:
         if len(normalized) >= limit:
             break
 
-    if len(normalized) < limit:
-        return []
+    return normalized
 
-    return normalized[:limit]
+
+def codex_daily_timestamp(payload: dict) -> datetime:
+    timestamp = payload.get("updatedAt")
+    if not isinstance(timestamp, str):
+        raise ValueError("updatedAt must be an ISO datetime with a timezone")
+    value = datetime.fromisoformat(timestamp)
+    if value.utcoffset() is None:
+        raise ValueError("updatedAt must include a timezone")
+    return value
 
 
 def load_codex_daily_payload() -> object:
@@ -682,27 +689,40 @@ def fetch_fallback_news(previous_panel: dict, limit: int = 5) -> list[dict]:
     return previous_news[:limit] if isinstance(previous_news, list) and previous_news else DEFAULT_NEWS[:limit]
 
 
-def build_news(previous_panel: dict, limit: int = 5) -> tuple[str, list[dict], list[dict]]:
+def build_news(previous_panel: dict, limit: int = 5) -> tuple[str, list[dict], list[dict], str]:
     codex_news = []
+    codex_updated_at = ""
     try:
-        codex_news = normalize_codex_daily_news(load_codex_daily_payload(), limit=limit)
-    except (HTTPError, URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
+        payload = load_codex_daily_payload()
+        candidates = normalize_codex_daily_news(payload, limit=limit)
+        if candidates:
+            codex_updated_at = codex_daily_timestamp(payload).isoformat()
+            codex_news = candidates
+    except (HTTPError, URLError, TimeoutError, ValueError, OSError):
         pass
 
+    if not codex_news:
+        previous_items = previous_panel.get("codexNews")
+        if isinstance(previous_items, list):
+            codex_news = normalize_codex_daily_news({"news": previous_items}, limit=limit)
+            if codex_news:
+                codex_updated_at = previous_panel.get("codexUpdatedAt") or ""
+
     public_news = fetch_fallback_news(previous_panel, limit=limit)
-    return "codex" if codex_news else "fallback", codex_news, public_news
+    return "codex" if codex_news else "fallback", codex_news, public_news, codex_updated_at
 
 
 # 生成完整面板结构并落盘。
 def build_panel() -> dict:
     previous_panel = load_previous_panel()
     now = datetime.now(ZoneInfo(TIMEZONE)).replace(second=0, microsecond=0)
-    ai_status, codex_news, public_news = build_news(previous_panel, limit=5)
+    ai_status, codex_news, public_news, codex_updated_at = build_news(previous_panel, limit=5)
     return {
         "updatedAt": now.isoformat(),
         "aiStatus": ai_status,
         "weather": fetch_weather(previous_panel),
         "codexNews": codex_news,
+        "codexUpdatedAt": codex_updated_at,
         "news": public_news,
     }
 

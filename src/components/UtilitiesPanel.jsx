@@ -47,12 +47,12 @@ function NewsList({ items, lang }) {
   );
 }
 
-function NewsPane({ title, marker, items, lang, variant }) {
+function NewsPane({ title, marker, updatedAt, items, lang, variant }) {
   return (
     <section className={`news-pane ${variant}-news-pane`}>
       <div className="news-pane-head">
         <h3>{title}</h3>
-        <span>{marker}</span>
+        <span>{updatedAt ? <time dateTime={updatedAt}>{formatUpdatedAt(updatedAt, lang)}</time> : marker}</span>
       </div>
       <NewsList items={items} lang={lang} />
     </section>
@@ -60,7 +60,7 @@ function NewsPane({ title, marker, items, lang, variant }) {
 }
 
 // 按当前语言和实时数据渲染 Codex 日报与公开来源今日快讯。
-export function UtilitiesPanel({ lang, weather, news = [], codexNews = [] }) {
+export function UtilitiesPanel({ lang, weather, news = [], codexNews = [], codexUpdatedAt }) {
   const updatedAt = formatUpdatedAt(weather?.updatedAt, lang);
   const hasCodexNews = codexNews?.length > 0;
 
@@ -75,8 +75,9 @@ export function UtilitiesPanel({ lang, weather, news = [], codexNews = [] }) {
         <div className={`news-brief-grid${hasCodexNews ? " has-codex" : ""}`}>
           {hasCodexNews ? (
             <NewsPane
-              title="Codex global brief / Codex 国外精选"
+              title="AI Daily Distillation / 每日蒸馏"
               marker="Codex"
+              updatedAt={codexUpdatedAt}
               items={codexNews}
               lang={lang}
               variant="codex"

@@ -36,7 +36,8 @@ test("useWeatherNews exposes codex news separately from public news", () => {
   assert.match(source, /const\s+\[codexNews,\s*setCodexNews\]\s*=\s*useState/);
   assert.match(source, /data\.codexNews/);
   assert.match(source, /setCodexNews/);
-  assert.match(source, /return\s+useMemo\(\(\)\s*=>\s*\(\{\s*weather,\s*news,\s*codexNews\s*\}\)/);
+  assert.match(source, /setCodexUpdatedAt\(data\.codexUpdatedAt/);
+  assert.match(source, /return\s+useMemo\(\(\)\s*=>\s*\(\{\s*weather,\s*news,\s*codexNews,\s*codexUpdatedAt\s*\}\)/);
 });
 
 test("useWeatherNews exposes typhoon alert provenance", () => {

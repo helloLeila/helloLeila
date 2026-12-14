@@ -1,7 +1,11 @@
 import importlib.util
 import json
+from datetime import datetime
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+
+from scripts import publish_ai_daily
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,10 +64,9 @@ class LivePanelSourceTests(unittest.TestCase):
         payload = json.loads(DEFAULT_AI_DAILY_PATH.read_text(encoding="utf-8"))
         items = self.module.normalize_codex_daily_news(payload, limit=5)
 
-        self.assertEqual(len(items), 5)
-        self.assertEqual(items[0]["source"], "GitHub Blog")
-        self.assertTrue(any(item["source"] == "Axios" for item in items))
-        self.assertTrue(any(item["source"] == "Business Insider" for item in items))
+        self.assertGreaterEqual(len(items), 1)
+        self.assertLessEqual(len(items), 5)
+        self.assertIsNotNone(self.module.codex_daily_timestamp(payload).utcoffset())
         self.assertTrue(all(item["summaryZh"] for item in items))
         self.assertTrue(all(item["whyItMattersZh"] for item in items))
 
@@ -79,11 +82,23 @@ class LivePanelSourceTests(unittest.TestCase):
         self.module.load_codex_daily_payload = lambda: payload
         self.module.fetch_fallback_news = lambda previous_panel, limit=5: public_news[:limit]
 
-        ai_status, codex_news, current_news = self.module.build_news({}, limit=5)
+        ai_status, codex_news, current_news, codex_updated_at = self.module.build_news({}, limit=5)
 
         self.assertEqual(ai_status, "codex")
         self.assertEqual(len(codex_news), 5)
+        self.assertEqual(codex_updated_at, payload["updatedAt"])
         self.assertEqual([item["url"] for item in current_news], [item["url"] for item in public_news])
+
+    def test_invalid_batch_preserves_previous_digest_and_its_date(self):
+        payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+        previous = {"codexNews": payload["news"][:1], "codexUpdatedAt": payload["updatedAt"]}
+        self.module.load_codex_daily_payload = lambda: {"news": payload["news"][:1]}
+        self.module.fetch_fallback_news = lambda previous_panel, limit: []
+
+        status, items, _, updated_at = self.module.build_news(previous)
+        self.assertEqual(status, "codex")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(updated_at, payload["updatedAt"])
 
     def test_fetch_weather_marks_open_meteo_data_as_live_source(self):
         captured_urls = []
@@ -263,14 +278,37 @@ class LivePanelSourceTests(unittest.TestCase):
                     "url": "https://www.oschina.net/news/471539",
                     "source": "Codex Daily",
                     "summaryZh": "只有一条。",
-                    "summaryEn": "Only one item.",
-                    "whyItMattersZh": "不足五条不能成为主链路。",
+                    "whyItMattersZh": "没有完整的双语摘要。",
                     "tags": ["AI"]
                 }
             ]
         }
 
         self.assertEqual(self.module.normalize_codex_daily_news(payload, limit=5), [])
+
+    def test_publisher_validates_shanghai_date_and_rejects_duplicate_urls(self):
+        payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+        payload["news"] = payload["news"][:1]
+        now = datetime.fromisoformat("2026-07-08T02:00:00+00:00")
+        self.assertEqual(len(publish_ai_daily.validate(payload, now)["news"]), 1)
+
+        with self.assertRaisesRegex(ValueError, "today"):
+            publish_ai_daily.validate(payload, datetime.fromisoformat("2026-07-09T02:00:00+00:00"))
+
+        payload["news"] *= 2
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            publish_ai_daily.validate(payload, now)
+
+    def test_publisher_does_not_commit_same_links_again(self):
+        import base64
+
+        payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+        daily = {"news": self.module.normalize_codex_daily_news(payload), "updatedAt": payload["updatedAt"]}
+        daily["news"].reverse()
+        existing = {"content": base64.b64encode(json.dumps(payload).encode()).decode()}
+        with patch.object(publish_ai_daily, "github", return_value=existing) as github:
+            self.assertEqual(publish_ai_daily.publish(daily)["status"], "unchanged")
+        github.assert_called_once_with(f"{publish_ai_daily.FILE_API}?ref=main")
 
     def test_codex_daily_json_rejects_entries_without_http_urls(self):
         payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))

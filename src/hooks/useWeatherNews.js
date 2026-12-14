@@ -67,6 +67,7 @@ function normalizeNewsItem(item, lang) {
 export function useWeatherNews(lang) {
   const [weather, setWeather] = useState(null);
   const [codexNews, setCodexNews] = useState([]);
+  const [codexUpdatedAt, setCodexUpdatedAt] = useState("");
   const [news, setNews] = useState(() =>
     siteContent.newsFallback.slice(0, 5).map((item) => normalizeNewsItem(item, lang)),
   );
@@ -99,6 +100,7 @@ export function useWeatherNews(lang) {
         const nextCodexNews = Array.isArray(data.codexNews) ? data.codexNews : [];
         const nextNews = Array.isArray(data.news) && data.news.length ? data.news : siteContent.newsFallback;
         setCodexNews(nextCodexNews.slice(0, 5).map((item) => normalizeNewsItem(item, lang)));
+        setCodexUpdatedAt(data.codexUpdatedAt || "");
         setNews(nextNews.slice(0, 5).map((item) => normalizeNewsItem(item, lang)));
       } catch {
         if (!cancelled) {
@@ -117,6 +119,7 @@ export function useWeatherNews(lang) {
             isFallback: true,
           });
           setCodexNews([]);
+          setCodexUpdatedAt("");
           setNews(siteContent.newsFallback.slice(0, 5).map((item) => normalizeNewsItem(item, lang)));
         }
       }
@@ -129,5 +132,5 @@ export function useWeatherNews(lang) {
     };
   }, [lang, panelUrl]);
 
-  return useMemo(() => ({ weather, news, codexNews }), [weather, news, codexNews]);
+  return useMemo(() => ({ weather, news, codexNews, codexUpdatedAt }), [weather, news, codexNews, codexUpdatedAt]);
 }
