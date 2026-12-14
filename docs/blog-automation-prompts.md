@@ -1,6 +1,8 @@
-# Codex 定时任务模板
+# 个人主页的 Codex 定时任务
 
-在 Fork 对应的 Codex 项目中创建三条本地自动化。每条任务由「通用提示词」和对应任务的提示词组成。将 `TARGET_REPO` 换成自己的 `OWNER/REPO`，将 `SITE_URL` 换成自己的 Pages 地址，包含仓库路径。
+本文件记录个人主页使用的任务和发布命令。部署自己的站点时，请使用[独立日更模板](https://github.com/helloLeila/blog-updates-starter)及其内置任务。
+
+每条任务由「通用提示词」和对应任务的提示词组成。维护本主页时，将 `TARGET_REPO` 填为部署仓库的 `OWNER/REPO`，将 `SITE_URL` 填为对应的 Pages 地址，包含仓库路径。
 
 ## 一. 通用提示词
 

@@ -2,22 +2,20 @@
 
 ## 一. 启用自己的日报和活动
 
-1. Fork `helloLeila/helloLeila`，克隆自己的 Fork，用 Codex 桌面版打开该文件夹。准备好 Python 3.12、`curl`、Git 和已登录的 GitHub CLI。GitHub 的 Actions 第一次可能需要在 Fork 中点一下启用。
-2. 在该项目的 Codex 对话里发送下面这一句。仓库带了 `$blog-updates` Skill。
+1. 打开[独立日更模板](https://github.com/helloLeila/blog-updates-starter)，选择 **Use this template**。克隆自己的新仓库，用 Codex 桌面版打开。
+2. 在模板项目的 Codex 对话里发送下面这一句。
 
    ```text
-   $blog-updates 初始化这个 Fork 的博客和三条每日更新定时任务。
+   $blog-updates 初始化这个模板的站点和三条定时任务。
    ```
 
-3. 按 Codex 提示完成 GitHub 登录或项目授权。Pages 地址生成后，打开自己的首页和活动入口。三条任务应出现在项目的 Automations 面板。
+3. 按提示授权自己的 GitHub 仓库，在 Automations 查看三条任务。模板预览页带有标注的演示数据。首次真实更新后，相应栏目会替换成自己的内容。
 
-如果当前会话无法调用自动化工具，在 Codex 的 Automations 页面选择这个项目，按[三个任务模板](blog-automation-prompts.md)新建，复制通用提示词与各任务的提示词。Pages 在 GitHub 仓库的 **Settings → Pages → Source → GitHub Actions** 启用，再到 **Actions → Deploy Pages → Run workflow** 手动跑首次部署。Codex 定时任务用本机环境执行，届时需要能访问项目和 GitHub。
-
-首个部署会展示仓库已有的两份示例日报，日期保留原始值。新实例的活动从空列表开始，首轮任务完成后填入自己的来源。要换成自己的品牌，编辑首页文案和链接即可。要在已有博客上用同一套内容，可以只消费下面的接口。
+模板的手动安装步骤和任务提示词见[模板说明](https://github.com/helloLeila/blog-updates-starter#readme)。下文描述本主页的接口与部署。
 
 ## 二. 博客接口
 
-以自己的 Pages 地址作为 `SITE_URL`。接口接受 HTTP `GET` 并直接返回 UTF-8 JSON，无客户端密钥。每份都有 `schemaVersion` 和 `updatedAt`。跨站访问取决于托管服务的 CORS 设置，也可以由博客的构建脚本读取。
+将部署站点的 Pages 地址用作 `SITE_URL`。接口接受 HTTP `GET` 并直接返回 UTF-8 JSON，无客户端密钥。每份都有 `schemaVersion` 和 `updatedAt`。跨站访问取决于托管服务的 CORS 设置，也可以由博客的构建脚本读取。
 
 | 路径 | 数据 | 页面显示 |
 | --- | --- | --- |
@@ -39,7 +37,7 @@ const cards = news.slice(0, 5);
 
 ## 三. 推送、部署与验收
 
-三条自动化可独立运行。项目默认用 `data/blog-events.json` 发布活动。GitHub Actions 根据 Fork 的仓库名称推导部署路径。使用自定义域名时可在 `.env.production` 设置 `VITE_SITE_BASE_PATH=/`。
+本主页的[三条自动化](blog-automation-prompts.md)可独立运行，默认用 `data/blog-events.json` 发布活动。GitHub Actions 根据仓库名称推导部署路径。使用自定义域名时可在 `.env.production` 设置 `VITE_SITE_BASE_PATH=/`。
 
 自建 CityActivi 时，可以在构建环境里设置 `BLOG_CITYACTIVI_EVENTS_URL` 为自己的公开活动 API，让导出器读取城事的已发布数据。可在 `.env.production` 设置 `VITE_EVENT_HUB_URL` 来配置首页入口。
 
