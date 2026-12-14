@@ -7,7 +7,6 @@ import json
 import subprocess
 from datetime import datetime
 from pathlib import Path
-from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
 from .fetch_live_panel import TIMEZONE, codex_daily_timestamp, normalize_codex_daily_news
@@ -61,8 +60,13 @@ def publish(daily: dict) -> dict:
 
 
 def verify_live(daily: dict) -> dict:
-    with urlopen(f"{LIVE_PANEL}?distillation={int(codex_daily_timestamp(daily).timestamp())}", timeout=15) as response:
-        panel = json.load(response)
+    timestamp = int(codex_daily_timestamp(daily).timestamp())
+    response = subprocess.run(
+        ["curl", "--fail", "--silent", "--show-error", "--max-time", "15",
+         f"{LIVE_PANEL}?distillation={timestamp}"],
+        text=True, stdout=subprocess.PIPE, check=True, timeout=20,
+    )
+    panel = json.loads(response.stdout)
     if panel.get("codexUpdatedAt") != daily["updatedAt"] or panel.get("codexNews") != daily["news"]:
         raise ValueError("The live blog does not yet contain this distillation")
     return {"status": "live", "updatedAt": daily["updatedAt"], "count": len(daily["news"])}
