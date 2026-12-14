@@ -1,59 +1,53 @@
 {
-  "updatedAt": "2026-07-08T07:00:00+08:00",
+  "updatedAt": "2026-12-14T16:27:23+08:00",
   "news": [
     {
-      "title": "GitHub Copilot app 面向所有套餐开放",
-      "url": "https://github.blog/changelog/2026-07-07-github-copilot-app-available-to-all/",
-      "source": "GitHub Blog",
-      "summaryZh": "GitHub 将 Copilot app 推向所有套餐，并新增按用户设置 cost center 预算的能力。",
-      "summaryEn": "GitHub opened the Copilot app to all plans and added per-user cost-center budgets.",
-      "whyItMattersZh": "AI 编程工具正从个人效率工具进入企业级治理和成本控制阶段。",
-      "tags": ["AI Coding", "GitHub", "Enterprise"]
+      "title": "投机解码的草稿树应该按吞吐量选",
+      "url": "https://arxiv.org/abs/2612.18604",
+      "source": "arXiv 预印本",
+      "summaryZh": "作者用设备标定的耗时估计选择草稿树。三种模型、五类负载上，固定拓扑较原版 EAGLE-3 平均提高 9.2% 吞吐量。",
+      "summaryEn": "In tests on three models and five workloads, a fixed draft tree selected with device-calibrated latency averaged 9.2% higher throughput than native EAGLE-3.",
+      "whyItMattersZh": "调草稿树时同时记录端到端 tokens/s、迭代时延和接收率。接收更多 token 的拓扑也可能增加验证耗时。",
+      "tags": [
+        "推理部署",
+        "投机解码"
+      ]
     },
     {
-      "title": "Axios 发布 AI 安全承诺指数观察",
-      "url": "https://www.axios.com/2026/07/07/report-ai-safety-pledges",
-      "source": "Axios",
-      "summaryZh": "Axios 跟踪主要 AI 公司安全承诺，提醒外部承诺与实际治理仍需持续验证。",
-      "summaryEn": "Axios tracked major AI safety pledges and the gap between commitments and governance.",
-      "whyItMattersZh": "真实可审计的安全实践会影响大模型进入企业和公共部门的信任门槛。",
-      "tags": ["AI Safety", "Governance", "Policy"]
+      "title": "Agent 在 CLI 和 MCP 间交接时要保留哪些状态",
+      "url": "https://arxiv.org/abs/2612.18401",
+      "source": "arXiv 预印本",
+      "summaryZh": "论文按单次调用施加执行器权限，并跨工具传递已消耗配额及私有或不可信输入标签。作者回放了两种模型在 97 道 AgentDojo 任务上的工具调用。",
+      "summaryEn": "The authors carry quota usage and input labels across CLI and MCP calls. They replay recorded tool calls from two models on 97 AgentDojo tasks.",
+      "whyItMattersZh": "跨工具权限测试可以加上整条任务的配额和输入来源标签，检验单次授权均通过时整个工作流是否仍遵守用户的授权。",
+      "tags": [
+        "Agent",
+        "MCP"
+      ]
     },
     {
-      "title": "联合国秘书长呼吁禁止自主杀手机器人",
-      "url": "https://www.wsj.com/tech/ai/killer-robots-must-be-banned-u-n-secretary-general-says-00603020",
-      "source": "Wall Street Journal",
-      "summaryZh": "联合国秘书长再次要求推动限制可自主选择目标并使用致命武力的 AI 武器。",
-      "summaryEn": "The UN secretary-general renewed calls to ban lethal autonomous weapons.",
-      "whyItMattersZh": "AI 治理正在从模型安全扩展到军事、国际法和人类控制权边界。",
-      "tags": ["AI Policy", "Defense", "UN"]
+      "title": "HarnessKG 用验证集迭代 Agent 的外部记忆",
+      "url": "https://arxiv.org/abs/2612.19018",
+      "source": "arXiv 预印本",
+      "summaryZh": "HarnessKG 把外部记忆表示为知识超图，用验证集评估并筛选修改。作者报告选出的图原样迁移到第二个冻结模型后也提高了平均准确率。",
+      "summaryEn": "HarnessKG evolves an external knowledge hypergraph using validation data. The authors report an average accuracy gain when transferring it unchanged to a second frozen model.",
+      "whyItMattersZh": "评估记忆系统时可以固定模型权重和检索预算，单独比较记忆结构，再用独立测试集检查跨模型迁移。",
+      "tags": [
+        "Agent Memory",
+        "检索"
+      ]
     },
     {
-      "title": "Vercel CEO 倡导多模型合作策略",
-      "url": "https://www.businessinsider.com/vercel-ceo-guillermo-rauch-ai-lab-partner-outdated-2026-7",
-      "source": "Business Insider",
-      "summaryZh": "Vercel CEO 表示，企业不应只绑定一家 AI 实验室，而应保持多模型合作与替换弹性。",
-      "summaryEn": "Vercel's CEO argued companies should avoid depending on a single AI lab.",
-      "whyItMattersZh": "这体现了 AI 应用层工程正在转向模型可替换、成本可控和供应商风险管理。",
-      "tags": ["AI Apps", "Vercel", "Strategy"]
-    },
-    {
-      "title": "OpenAI 招聘投行专家强化企业金融场景",
-      "url": "https://www.businessinsider.com/openai-hiring-expert-investment-banking-job-pay-experience-2026-7",
-      "source": "Business Insider",
-      "summaryZh": "OpenAI 招聘具备投行经验的人才，显示其继续深入企业知识工作和金融场景。",
-      "summaryEn": "OpenAI is hiring investment banking expertise as it expands into enterprise finance workflows.",
-      "whyItMattersZh": "大模型公司正在用行业专家补齐场景知识，把通用模型推向高价值垂直流程。",
-      "tags": ["OpenAI", "Finance", "Enterprise"]
-    },
-    {
-      "title": "GitHub billing UI 新增 cost center 用户预算",
-      "url": "https://github.blog/changelog/2026-07-07-per-user-budgets-for-cost-centers-in-the-billing-ui/",
-      "source": "GitHub Blog",
-      "summaryZh": "GitHub 在 billing UI 中加入按用户配置 cost center 预算的入口。",
-      "summaryEn": "GitHub added per-user cost-center budget controls to its billing UI.",
-      "whyItMattersZh": "预算粒度变细，有利于企业把 AI 工具支出纳入日常工程管理。",
-      "tags": ["GitHub", "FinOps", "AI Coding"]
+      "title": "多模态评测中有多少题只读文字就能做",
+      "url": "https://arxiv.org/abs/2612.18841",
+      "source": "arXiv 预印本",
+      "summaryZh": "作者按无描述、OCR 或转录、短描述、长描述给题目分级。所测十个视觉和音频基准中，19.4% 的题无需媒体描述即可作答。",
+      "summaryEn": "A staged text audit of ten image and audio benchmarks found that 19.4% of questions were answerable without any description of the underlying media.",
+      "whyItMattersZh": "给视觉和语音模型做回归测试时，可以按题目的媒体依赖程度分层，分别衡量文字先验和模型实际读取媒体带来的收益。",
+      "tags": [
+        "多模态",
+        "模型评测"
+      ]
     }
   ]
 }
