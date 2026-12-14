@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  adaptPublicEvents,
   eventOptions,
   eventSummary,
   filterEvents,
@@ -10,6 +11,7 @@ import {
 import SourceConfigDrawer from "./SourceConfigDrawer.jsx";
 
 const BASE_URL = import.meta.env.BASE_URL || "/";
+const PUBLIC_FEED = new URLSearchParams(window.location.search).get("feed") === "public";
 const EMPTY_FILTERS = { query: "", city: "", mode: "all", tag: "", status: "all" };
 
 function Stat({ label, value }) {
@@ -66,13 +68,13 @@ export default function EventsApp() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(getEventsUrl(BASE_URL), { cache: "no-store" })
+    fetch(getEventsUrl(BASE_URL, PUBLIC_FEED), { cache: "no-store" })
       .then((response) => {
         if (!response.ok) throw new Error("event data unavailable");
         return response.json();
       })
       .then((data) => {
-        if (!cancelled) setPayload(data);
+        if (!cancelled) setPayload(PUBLIC_FEED ? adaptPublicEvents(data) : data);
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -100,7 +102,7 @@ export default function EventsApp() {
           <a className="events-back" href={BASE_URL}>← 返回个人主页</a>
           <p className="events-kicker">PUBLIC SOURCE RADAR / 公开来源雷达</p>
           <h1>活动雷达</h1>
-          <p className="events-intro">从公开文章里挑出值得参加的深圳、香港与线上活动。</p>
+          <p className="events-intro">{PUBLIC_FEED ? "近期核验的技术活动" : "从公开文章里挑出值得参加的深圳、香港与线上活动。"}</p>
         </div>
         <div className="events-header-actions">
           <div className="events-freshness">

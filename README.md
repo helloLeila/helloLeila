@@ -9,6 +9,9 @@ Optional edits before publishing:
   <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
 </p>
 
+## 复刻日报、新闻和活动更新
+
+Fork 后在 Codex 打开项目，发送 `$blog-updates 初始化这个 Fork 的博客和三条每日更新定时任务`。也可以将三个 JSON feed 接入已有博客。[开箱接入指南](./docs/blog-updates.md)
 
 ## Who am I ?
 <p align="left">

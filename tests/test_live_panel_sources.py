@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from scripts import publish_ai_daily
+from scripts import blog_feeds, publish_ai_daily
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -318,6 +318,35 @@ class LivePanelSourceTests(unittest.TestCase):
         with patch.object(publish_ai_daily, "github", return_value=existing) as github:
             self.assertEqual(publish_ai_daily.publish(daily, "industry")["status"], "unchanged")
         github.assert_called_once_with(f"repos/{publish_ai_daily.REPO}/contents/ai-daily/industry.json?ref=main")
+
+    def test_event_publication_uses_fork_and_only_exposes_public_fields(self):
+        import base64
+
+        now = datetime.fromisoformat("2026-12-14T08:00:00+08:00")
+        batch = {
+            "updatedAt": now.isoformat(),
+            "events": [{
+                "title": "Workshop", "city": "Shenzhen", "location": "City library",
+                "summary": "Workshop about inference", "organizer": "Example organizer",
+                "sourceUrl": "https://example.org/workshop", "registrationUrl": None,
+                "startAt": "2026-12-20", "privateNotes": "local only",
+            }],
+        }
+        event_feed = blog_feeds.validate_events(batch, now)
+        self.assertNotIn("privateNotes", event_feed["events"][0])
+        self.assertEqual(event_feed["events"][0]["startAt"], "2026-12-20")
+
+        old = {"updatedAt": "2026-12-13T00:00:00+08:00", "events": []}
+        current = {"content": base64.b64encode(json.dumps(old).encode()).decode(), "sha": "original"}
+        with patch.object(publish_ai_daily, "github", side_effect=[current, {"commit": {"sha": "new"}}]) as github:
+            self.assertEqual(publish_ai_daily.publish(event_feed, "events", repo="reader/blog")["commit"], "new")
+        self.assertEqual(github.call_args_list[0].args, ("repos/reader/blog/contents/data/blog-events.json?ref=main",))
+        self.assertEqual(github.call_args_list[1].args[0], "repos/reader/blog/contents/data/blog-events.json")
+        self.assertEqual(github.call_args_list[1].args[1]["sha"], "original")
+
+        batch["events"].append(batch["events"][0])
+        with self.assertRaisesRegex(ValueError, "distinct public sourceUrl"):
+            blog_feeds.validate_events(batch, now)
 
     def test_codex_daily_json_rejects_entries_without_http_urls(self):
         payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))

@@ -1,7 +1,23 @@
 const DEFAULT_BASE_URL = "/";
 
-export function getEventsUrl(baseUrl = DEFAULT_BASE_URL) {
-  return `${String(baseUrl).replace(/\/?$/, "/")}wechat-events.json`;
+export function getEventsUrl(baseUrl = DEFAULT_BASE_URL, publicFeed = false) {
+  const filename = publicFeed ? "feeds/v1/events.json" : "wechat-events.json";
+  return `${String(baseUrl).replace(/\/?$/, "/")}${filename}`;
+}
+
+export function adaptPublicEvents(payload) {
+  const events = Array.isArray(payload?.events) ? payload.events : [];
+  return {
+    updatedAt: payload?.updatedAt,
+    events: events.map((event) => ({
+      ...event,
+      id: event.sourceUrl,
+      status: "published",
+      sourceArticleUrl: event.sourceUrl,
+      startTime: event.startAt,
+      isOnline: ["线上", "Online"].includes(event.city),
+    })),
+  };
 }
 
 function parseDate(value) {
@@ -82,6 +98,7 @@ export function eventSummary(events, now = new Date()) {
 export function formatEventDate(value, locale = "zh-CN") {
   const date = parseDate(value);
   if (!date) return "时间待确认";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
   return new Intl.DateTimeFormat(locale, {
     month: "2-digit",
     day: "2-digit",

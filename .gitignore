@@ -5,3 +5,6 @@ node_modules/
 dist/
 __pycache__/
 *.pyc
+public/feeds/
+.blog-updates/
+.env.local

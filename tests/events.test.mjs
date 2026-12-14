@@ -19,6 +19,18 @@ test("event data helpers normalize the Pages JSON URL and hide review items", as
   assert.deepEqual(events.map((event) => event.id), ["published"]);
 });
 
+test("portable event feed uses the fork path and preserves date-only precision", async () => {
+  const { adaptPublicEvents, getEventsUrl, normalizeEventsPayload, formatEventDate } = await import(`file://${eventDataPath}`);
+  assert.equal(getEventsUrl("/my-blog/", true), "/my-blog/feeds/v1/events.json");
+  const sourceUrl = "https://example.org/conference";
+  const [event] = normalizeEventsPayload(adaptPublicEvents({
+    events: [{ title: "Technical conference", city: "Online", sourceUrl, startAt: "2026-12-28" }],
+  }));
+  assert.equal(event.sourceArticleUrl, sourceUrl);
+  assert.equal(event.isOnline, true);
+  assert.equal(formatEventDate(event.startTime), "2026-12-28");
+});
+
 test("event filters combine query, city, mode, tag, and time status", async () => {
   const { filterEvents } = await import(`file://${eventDataPath}`);
   const events = [

@@ -411,7 +411,7 @@ test("footer restores the historical three-band rhythm without replacing the con
   assert.match(workLinksSource, /textByLang/);
   assert.match(workLinksSource, /link-marquee/);
   assert.match(workLinksSource, /siteContent\.workLinks\.map/);
-  assert.match(workLinksSource, /href="http:\/\/47\.115\.33\.37:8080\/">/);
+  assert.match(workLinksSource, /href=\{eventHubUrl \|\| `\$\{baseUrl\}events\/\?feed=public`\}/);
   assert.match(appStyleSource, /\.footer-callout\s*\{/);
   assert.match(appStyleSource, /\.footer-signature\s*\{/);
   assert.match(appStyleSource, /\.footer-links\s*\{[\s\S]*overflow:\s*hidden/);
