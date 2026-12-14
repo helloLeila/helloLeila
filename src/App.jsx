@@ -14,7 +14,7 @@ import { useWeatherNews } from "./hooks/useWeatherNews.js";
 // 根据当前语言和实时数据渲染完整个人网站页面。
 export default function App() {
   const [lang, setLang] = useState("zh");
-  const { weather, news, codexNews, codexUpdatedAt } = useWeatherNews(lang);
+  const { weather, news, codexNews, codexUpdatedAt, industryUpdatedAt } = useWeatherNews(lang);
 
   useEffect(() => {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -41,7 +41,8 @@ export default function App() {
           <AnnualMilestones lang={lang} />
 
           <CoverageField lang={lang} weather={weather} />
-          <UtilitiesPanel lang={lang} news={news} codexNews={codexNews} codexUpdatedAt={codexUpdatedAt} weather={weather} />
+          <UtilitiesPanel lang={lang} news={news} codexNews={codexNews} codexUpdatedAt={codexUpdatedAt}
+            industryUpdatedAt={industryUpdatedAt} weather={weather} />
           <WorkLinks lang={lang} />
         </section>
       </main>

@@ -43,6 +43,8 @@ HEADERS = {
     "Accept": "application/json",
 }
 AI_DAILY_DEFAULT_PATH = Path(__file__).resolve().parents[1] / "ai-daily" / "latest.json"
+INDUSTRY_DAILY_PATH = AI_DAILY_DEFAULT_PATH.with_name("industry.json")
+NEWS_CARD_COUNT = 5
 AI_NEWS_REQUIRED_FIELDS = ("title", "url", "summaryZh", "summaryEn", "whyItMattersZh")
 AI_NEWS_MAX_TITLE = 160
 AI_NEWS_MAX_SUMMARY_ZH = 120
@@ -689,40 +691,51 @@ def fetch_fallback_news(previous_panel: dict, limit: int = 5) -> list[dict]:
     return previous_news[:limit] if isinstance(previous_news, list) and previous_news else DEFAULT_NEWS[:limit]
 
 
-def build_news(previous_panel: dict, limit: int = 5) -> tuple[str, list[dict], list[dict], str]:
-    codex_news = []
-    codex_updated_at = ""
+def complete_edition(load_payload, previous_panel: dict, items_key: str, date_key: str, limit: int) -> tuple[list[dict], str]:
     try:
-        payload = load_codex_daily_payload()
-        candidates = normalize_codex_daily_news(payload, limit=limit)
-        if candidates:
-            codex_updated_at = codex_daily_timestamp(payload).isoformat()
-            codex_news = candidates
+        payload = load_payload()
+        raw_items = payload.get("news") if isinstance(payload, dict) else None
+        if isinstance(raw_items, list) and len(raw_items) >= limit:
+            candidates = normalize_codex_daily_news(payload, limit=len(raw_items))
+            if len(candidates) == len(raw_items):
+                return candidates[:limit], codex_daily_timestamp(payload).isoformat()
     except (HTTPError, URLError, TimeoutError, ValueError, OSError):
         pass
 
-    if not codex_news:
-        previous_items = previous_panel.get("codexNews")
-        if isinstance(previous_items, list):
-            codex_news = normalize_codex_daily_news({"news": previous_items}, limit=limit)
-            if codex_news:
-                codex_updated_at = previous_panel.get("codexUpdatedAt") or ""
+    candidates = normalize_codex_daily_news({"news": previous_panel.get(items_key)}, limit=limit)
+    if len(candidates) == limit and previous_panel.get(date_key):
+        return candidates, previous_panel[date_key]
+    return [], ""
 
-    public_news = fetch_fallback_news(previous_panel, limit=limit)
-    return "codex" if codex_news else "fallback", codex_news, public_news, codex_updated_at
+
+def load_industry_daily_payload() -> object:
+    return json.loads(INDUSTRY_DAILY_PATH.read_text(encoding="utf-8"))
+
+
+def build_news(previous_panel: dict, limit: int = NEWS_CARD_COUNT) -> tuple[str, list[dict], list[dict], str, str]:
+    codex_news, codex_updated_at = complete_edition(
+        load_codex_daily_payload, previous_panel, "codexNews", "codexUpdatedAt", limit,
+    )
+    industry_news, industry_updated_at = complete_edition(
+        load_industry_daily_payload, previous_panel, "news", "industryUpdatedAt", limit,
+    )
+
+    public_news = industry_news or fetch_fallback_news(previous_panel, limit=limit)
+    return "codex" if codex_news else "fallback", codex_news, public_news, codex_updated_at, industry_updated_at
 
 
 # 生成完整面板结构并落盘。
 def build_panel() -> dict:
     previous_panel = load_previous_panel()
     now = datetime.now(ZoneInfo(TIMEZONE)).replace(second=0, microsecond=0)
-    ai_status, codex_news, public_news, codex_updated_at = build_news(previous_panel, limit=5)
+    ai_status, codex_news, public_news, codex_updated_at, industry_updated_at = build_news(previous_panel)
     return {
         "updatedAt": now.isoformat(),
         "aiStatus": ai_status,
         "weather": fetch_weather(previous_panel),
         "codexNews": codex_news,
         "codexUpdatedAt": codex_updated_at,
+        "industryUpdatedAt": industry_updated_at,
         "news": public_news,
     }
 

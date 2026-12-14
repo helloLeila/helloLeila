@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T16:27:23+08:00",
+  "updatedAt": "2026-12-14T16:42:39+08:00",
   "news": [
     {
       "title": "投机解码的草稿树应该按吞吐量选",
@@ -48,6 +48,15 @@
         "多模态",
         "模型评测"
       ]
+    },
+    {
+      "title": "给 Agent 明确的人工升级入口",
+      "url": "https://arxiv.org/abs/2612.18640",
+      "source": "arXiv 预印本",
+      "summaryZh": "这篇 12 月 11 日提交的预印本测试了两个编程环境。作者报告，没有沟通渠道时 Agent 有 57% 的测试轮次未上报便完成任务，提供专用工具时降到 25%。",
+      "summaryEn": "In a preprint submitted Dec. 11, agents completed 57% of test episodes without reaching out when no route was available, versus 25% with a dedicated tool.",
+      "whyItMattersZh": "给需要人工决策的场景加上显式上报工具，并把实际触发率纳入 Agent 回归测试。",
+      "tags": ["Agent", "人工介入"]
     }
   ]
 }

@@ -9,8 +9,8 @@ import { useWeatherNews } from "../src/hooks/useWeatherNews.js";
 
 // 最小测试组件，用于触发 Hook 执行。
 function HookSmoke() {
-  useWeatherNews("zh");
-  return React.createElement("div", null, "ok");
+  const { news, codexNews, codexUpdatedAt, industryUpdatedAt } = useWeatherNews("zh");
+  return React.createElement("div", null, `${codexNews.length}/${news.length}|${codexUpdatedAt}|${industryUpdatedAt}`);
 }
 
 // 验证 Hook 在渲染阶段不会因为副作用或作用域问题报错。
@@ -33,11 +33,8 @@ test("useWeatherNews normalizes enriched news fields", () => {
 test("useWeatherNews exposes codex news separately from public news", () => {
   const source = fs.readFileSync(path.resolve(process.cwd(), "src/hooks/useWeatherNews.js"), "utf8");
 
-  assert.match(source, /const\s+\[codexNews,\s*setCodexNews\]\s*=\s*useState/);
-  assert.match(source, /data\.codexNews/);
-  assert.match(source, /setCodexNews/);
-  assert.match(source, /setCodexUpdatedAt\(data\.codexUpdatedAt/);
-  assert.match(source, /return\s+useMemo\(\(\)\s*=>\s*\(\{\s*weather,\s*news,\s*codexNews,\s*codexUpdatedAt\s*\}\)/);
+  assert.match(source, /selectEdition\(data\.codexNews, data\.codexUpdatedAt, current\)/);
+  assert.match(source, /selectEdition\(data\.news, data\.industryUpdatedAt, current\)/);
 });
 
 test("useWeatherNews exposes typhoon alert provenance", () => {
@@ -48,11 +45,7 @@ test("useWeatherNews exposes typhoon alert provenance", () => {
   assert.match(source, /https:\/\/typhoon\.nmc\.cn\/web\.html/);
 });
 
-test("useWeatherNews normalizes initial fallback news state", () => {
-  const source = fs.readFileSync(path.resolve(process.cwd(), "src/hooks/useWeatherNews.js"), "utf8");
-
-  assert.match(
-    source,
-    /const\s+\[news,\s*setNews\]\s*=\s*useState\(\s*\(\)\s*=>\s*siteContent\.newsFallback\.slice\(0,\s*5\)\.map\(\s*\(item\)\s*=>\s*normalizeNewsItem\(item,\s*lang\)\s*\)\s*,?\s*\)/,
-  );
+test("useWeatherNews starts with five entries and a batch date in each column", () => {
+  const html = renderToString(React.createElement(HookSmoke));
+  assert.match(html, />5\/5\|\d{4}-\d{2}-\d{2}T[^|]+\|\d{4}-\d{2}-\d{2}T[^<]+</);
 });

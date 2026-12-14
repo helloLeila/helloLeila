@@ -451,7 +451,8 @@ test("utilities panel renders codex and public news panes", () => {
   assert.match(utilitiesSource, /const hasCodexNews = codexNews\?\.length > 0/);
   assert.match(utilitiesSource, /AI Daily Distillation \/ 每日蒸馏/);
   assert.match(utilitiesSource, /updatedAt=\{codexUpdatedAt\}/);
-  assert.match(utilitiesSource, /Current public feed \/ 当前五条/);
+  assert.match(utilitiesSource, /AI Industry Daily \/ AI 行业热点日报/);
+  assert.match(utilitiesSource, /updatedAt=\{industryUpdatedAt\}/);
   assert.match(utilitiesSource, /news-brief-grid/);
   assert.match(utilitiesSource, /has-codex/);
   assert.match(utilitiesSource, /news-pane/);

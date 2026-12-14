@@ -1,6 +1,18 @@
 // 实时面板数据 Hook，负责读取天气与技术快讯，并在失败时回退到本地数据。
 import { useEffect, useMemo, useState } from "react";
 import { siteContent } from "../data/siteContent.js";
+import distillationEdition from "../../ai-daily/latest.json" with { type: "json" };
+import industryEdition from "../../ai-daily/industry.json" with { type: "json" };
+
+const NEWS_CARD_COUNT = 5;
+
+function selectEdition(news, updatedAt, bundled) {
+  if (Array.isArray(news) && news.length >= NEWS_CARD_COUNT &&
+      Date.parse(updatedAt) >= Date.parse(bundled.updatedAt)) {
+    return { news, updatedAt };
+  }
+  return bundled;
+}
 
 const DEFAULT_TYPHOON_ALERT = {
   status: "source-unavailable",
@@ -66,11 +78,8 @@ function normalizeNewsItem(item, lang) {
 // 根据语言返回天气与新闻数据，供实时面板模块直接消费。
 export function useWeatherNews(lang) {
   const [weather, setWeather] = useState(null);
-  const [codexNews, setCodexNews] = useState([]);
-  const [codexUpdatedAt, setCodexUpdatedAt] = useState("");
-  const [news, setNews] = useState(() =>
-    siteContent.newsFallback.slice(0, 5).map((item) => normalizeNewsItem(item, lang)),
-  );
+  const [distillation, setDistillation] = useState(distillationEdition);
+  const [industry, setIndustry] = useState(industryEdition);
   const panelUrl = getPanelUrl();
 
   useEffect(() => {
@@ -80,6 +89,7 @@ export function useWeatherNews(lang) {
     async function loadPanel() {
       try {
         const response = await fetch(panelUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Live panel returned HTTP ${response.status}`);
         const data = await response.json();
         if (cancelled) return;
 
@@ -97,11 +107,8 @@ export function useWeatherNews(lang) {
           observedAt: data.weather?.observedAt || data.updatedAt || "",
           isFallback: Boolean(data.weather?.isFallback),
         });
-        const nextCodexNews = Array.isArray(data.codexNews) ? data.codexNews : [];
-        const nextNews = Array.isArray(data.news) && data.news.length ? data.news : siteContent.newsFallback;
-        setCodexNews(nextCodexNews.slice(0, 5).map((item) => normalizeNewsItem(item, lang)));
-        setCodexUpdatedAt(data.codexUpdatedAt || "");
-        setNews(nextNews.slice(0, 5).map((item) => normalizeNewsItem(item, lang)));
+        setDistillation((current) => selectEdition(data.codexNews, data.codexUpdatedAt, current));
+        setIndustry((current) => selectEdition(data.news, data.industryUpdatedAt, current));
       } catch {
         if (!cancelled) {
           setWeather({
@@ -118,9 +125,6 @@ export function useWeatherNews(lang) {
             observedAt: new Date().toISOString(),
             isFallback: true,
           });
-          setCodexNews([]);
-          setCodexUpdatedAt("");
-          setNews(siteContent.newsFallback.slice(0, 5).map((item) => normalizeNewsItem(item, lang)));
         }
       }
     }
@@ -132,5 +136,11 @@ export function useWeatherNews(lang) {
     };
   }, [lang, panelUrl]);
 
-  return useMemo(() => ({ weather, news, codexNews, codexUpdatedAt }), [weather, news, codexNews, codexUpdatedAt]);
+  return useMemo(() => ({
+    weather,
+    news: industry.news.slice(0, NEWS_CARD_COUNT).map((item) => normalizeNewsItem(item, lang)),
+    codexNews: distillation.news.slice(0, NEWS_CARD_COUNT).map((item) => normalizeNewsItem(item, lang)),
+    codexUpdatedAt: distillation.updatedAt,
+    industryUpdatedAt: industry.updatedAt,
+  }), [weather, distillation, industry, lang]);
 }

@@ -60,7 +60,7 @@ function NewsPane({ title, marker, updatedAt, items, lang, variant }) {
 }
 
 // 按当前语言和实时数据渲染 Codex 日报与公开来源今日快讯。
-export function UtilitiesPanel({ lang, weather, news = [], codexNews = [], codexUpdatedAt }) {
+export function UtilitiesPanel({ lang, weather, news = [], codexNews = [], codexUpdatedAt, industryUpdatedAt }) {
   const updatedAt = formatUpdatedAt(weather?.updatedAt, lang);
   const hasCodexNews = codexNews?.length > 0;
 
@@ -84,8 +84,9 @@ export function UtilitiesPanel({ lang, weather, news = [], codexNews = [], codex
             />
           ) : null}
           <NewsPane
-            title="Current public feed / 当前五条"
+            title="AI Industry Daily / AI 行业热点日报"
             marker="Live"
+            updatedAt={industryUpdatedAt}
             items={news}
             lang={lang}
             variant="public"

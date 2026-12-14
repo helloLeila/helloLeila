@@ -64,8 +64,7 @@ class LivePanelSourceTests(unittest.TestCase):
         payload = json.loads(DEFAULT_AI_DAILY_PATH.read_text(encoding="utf-8"))
         items = self.module.normalize_codex_daily_news(payload, limit=5)
 
-        self.assertGreaterEqual(len(items), 1)
-        self.assertLessEqual(len(items), 5)
+        self.assertEqual(len(items), 5)
         self.assertIsNotNone(self.module.codex_daily_timestamp(payload).utcoffset())
         self.assertTrue(all(item["summaryZh"] for item in items))
         self.assertTrue(all(item["whyItMattersZh"] for item in items))
@@ -80,25 +79,31 @@ class LivePanelSourceTests(unittest.TestCase):
             {"title": "公开新闻五", "url": "https://www.oschina.net/news/471516"},
         ]
         self.module.load_codex_daily_payload = lambda: payload
+        self.module.load_industry_daily_payload = lambda: {}
         self.module.fetch_fallback_news = lambda previous_panel, limit=5: public_news[:limit]
 
-        ai_status, codex_news, current_news, codex_updated_at = self.module.build_news({}, limit=5)
+        ai_status, codex_news, current_news, codex_updated_at, industry_updated_at = self.module.build_news({})
 
         self.assertEqual(ai_status, "codex")
         self.assertEqual(len(codex_news), 5)
         self.assertEqual(codex_updated_at, payload["updatedAt"])
+        self.assertEqual(industry_updated_at, "")
         self.assertEqual([item["url"] for item in current_news], [item["url"] for item in public_news])
 
     def test_invalid_batch_preserves_previous_digest_and_its_date(self):
         payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
-        previous = {"codexNews": payload["news"][:1], "codexUpdatedAt": payload["updatedAt"]}
-        self.module.load_codex_daily_payload = lambda: {"news": payload["news"][:1]}
-        self.module.fetch_fallback_news = lambda previous_panel, limit: []
+        previous = {"codexNews": payload["news"][:5], "codexUpdatedAt": payload["updatedAt"]}
+        self.module.load_codex_daily_payload = lambda: {"updatedAt": "2026-07-09T09:00:00+08:00", "news": payload["news"][:4]}
+        industry = json.loads((ROOT / "ai-daily" / "industry.json").read_text(encoding="utf-8"))
+        industry["news"].append({**industry["news"][-1], "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0"})
+        self.module.load_industry_daily_payload = lambda: industry
 
-        status, items, _, updated_at = self.module.build_news(previous)
+        status, items, industry_items, updated_at, industry_updated_at = self.module.build_news(previous)
         self.assertEqual(status, "codex")
-        self.assertEqual(len(items), 1)
+        self.assertEqual(items, self.module.normalize_codex_daily_news(payload, limit=5))
         self.assertEqual(updated_at, payload["updatedAt"])
+        self.assertEqual(industry_items, self.module.normalize_codex_daily_news(industry, limit=5))
+        self.assertEqual(industry_updated_at, industry["updatedAt"])
 
     def test_fetch_weather_marks_open_meteo_data_as_live_source(self):
         captured_urls = []
@@ -288,27 +293,31 @@ class LivePanelSourceTests(unittest.TestCase):
 
     def test_publisher_validates_shanghai_date_and_rejects_duplicate_urls(self):
         payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
-        payload["news"] = payload["news"][:1]
+        payload["news"] = payload["news"][:5]
         now = datetime.fromisoformat("2026-07-08T02:00:00+00:00")
-        self.assertEqual(len(publish_ai_daily.validate(payload, now)["news"]), 1)
+        self.assertEqual(len(publish_ai_daily.validate(payload, now)["news"]), 5)
 
         with self.assertRaisesRegex(ValueError, "today"):
             publish_ai_daily.validate(payload, datetime.fromisoformat("2026-07-09T02:00:00+00:00"))
 
-        payload["news"] *= 2
+        with self.assertRaisesRegex(ValueError, "at least 5"):
+            publish_ai_daily.validate({**payload, "news": payload["news"][:4]}, now)
+
+        payload["news"].append({**payload["news"][0], "url": "https://arxiv.org/abs/2607.00001"})
+        self.assertEqual(len(publish_ai_daily.validate(payload, now)["news"]), 6)
+        payload["news"].append(payload["news"][0])
         with self.assertRaisesRegex(ValueError, "distinct"):
             publish_ai_daily.validate(payload, now)
 
-    def test_publisher_does_not_commit_same_links_again(self):
+    def test_publisher_does_not_commit_same_batch_again(self):
         import base64
 
         payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
-        daily = {"news": self.module.normalize_codex_daily_news(payload), "updatedAt": payload["updatedAt"]}
-        daily["news"].reverse()
+        daily = {"news": self.module.normalize_codex_daily_news(payload, limit=len(payload["news"])), "updatedAt": payload["updatedAt"]}
         existing = {"content": base64.b64encode(json.dumps(payload).encode()).decode()}
         with patch.object(publish_ai_daily, "github", return_value=existing) as github:
-            self.assertEqual(publish_ai_daily.publish(daily)["status"], "unchanged")
-        github.assert_called_once_with(f"{publish_ai_daily.FILE_API}?ref=main")
+            self.assertEqual(publish_ai_daily.publish(daily, "industry")["status"], "unchanged")
+        github.assert_called_once_with(f"repos/{publish_ai_daily.REPO}/contents/ai-daily/industry.json?ref=main")
 
     def test_codex_daily_json_rejects_entries_without_http_urls(self):
         payload = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
