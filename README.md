@@ -9,9 +9,7 @@ Optional edits before publishing:
   <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
 </p>
 
-## 复刻日报、新闻和活动更新
 
-在独立模板仓库选择 **Use this template**，再用 Codex 打开新项目。模板包含自己的预览页、演示数据和三条定时任务。[独立模板仓库](https://github.com/helloLeila/blog-updates-starter) · [本主页的数据接口](./docs/blog-updates.md)
 
 ## Who am I ?
 <p align="left">
