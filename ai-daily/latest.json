@@ -1,62 +1,77 @@
 {
-  "updatedAt": "2026-12-14T16:42:39+08:00",
+  "updatedAt": "2026-12-24T18:19:27+08:00",
   "news": [
     {
-      "title": "投机解码的草稿树应该按吞吐量选",
-      "url": "https://arxiv.org/abs/2612.18604",
-      "source": "arXiv 预印本",
-      "summaryZh": "作者用设备标定的耗时估计选择草稿树。三种模型、五类负载上，固定拓扑较原版 EAGLE-3 平均提高 9.2% 吞吐量。",
-      "summaryEn": "In tests on three models and five workloads, a fixed draft tree selected with device-calibrated latency averaged 9.2% higher throughput than native EAGLE-3.",
-      "whyItMattersZh": "调草稿树时同时记录端到端 tokens/s、迭代时延和接收率。接收更多 token 的拓扑也可能增加验证耗时。",
+      "title": "RepoDiet：编程 Agent 能找到该删的代码，也需要知道何时停手",
+      "url": "https://arxiv.org/abs/2612.39207",
+      "source": "arXiv 预印本｜12 月 24 日公告",
+      "summaryZh": "作者构建了覆盖 128 个 Python 仓库的 164 道清理任务。首轮补丁中 56.8% 删掉全部必删目标；其中通过安全门的补丁仍有 81.6% 被评分器标记存在额外删除，人工审计发现这些删除既有合理清理，也有破坏公共 API 的情况。",
+      "summaryEn": "RepoDiet covers 164 cleanup tasks from 128 Python repositories. The authors report that 56.8% of first-round patches removed all required targets. Among those also passing the safe",
+      "whyItMattersZh": "把删除依据、公共 API 兼容性和回归测试纳入验收；测试通过仍需检查下游使用。评分器的额外删除标签不能直接当作真实误删率。",
       "tags": [
-        "推理部署",
-        "投机解码"
+        "AI Coding",
+        "代码评测"
       ]
     },
     {
-      "title": "Agent 在 CLI 和 MCP 间交接时要保留哪些状态",
-      "url": "https://arxiv.org/abs/2612.18401",
-      "source": "arXiv 预印本",
-      "summaryZh": "论文按单次调用施加执行器权限，并跨工具传递已消耗配额及私有或不可信输入标签。作者回放了两种模型在 97 道 AgentDojo 任务上的工具调用。",
-      "summaryEn": "The authors carry quota usage and input labels across CLI and MCP calls. They replay recorded tool calls from two models on 97 AgentDojo tasks.",
-      "whyItMattersZh": "跨工具权限测试可以加上整条任务的配额和输入来源标签，检验单次授权均通过时整个工作流是否仍遵守用户的授权。",
+      "title": "The Harness：让程序、技能模型和语言模型分层执行",
+      "url": "https://arxiv.org/abs/2612.39739",
+      "source": "arXiv 预印本｜12 月 24 日公告",
+      "summaryZh": "作者提出可配置的统一执行框架：程序先行，调用学习到的有界技能，逐步 guard 和固定 shield 检查执行。作者报告 OSWorld 成功率为 59.4%，GUI 策略单独运行时为 46.4%。",
+      "summaryEn": "The Harness combines generated programs, bounded learned skills, stepwise guards and a fixed command shield. The authors report 59.4% OSWorld success versus 46.4% for the GUI polic",
+      "whyItMattersZh": "把高频动作和可检查规则编入执行层，记录 guard 触发、动作延迟和任务成功率；部署前仍需在自己的工具与任务集上复测。",
       "tags": [
-        "Agent",
-        "MCP"
+        "Agent 工程",
+        "执行框架"
       ]
     },
     {
-      "title": "HarnessKG 用验证集迭代 Agent 的外部记忆",
-      "url": "https://arxiv.org/abs/2612.19018",
-      "source": "arXiv 预印本",
-      "summaryZh": "HarnessKG 把外部记忆表示为知识超图，用验证集评估并筛选修改。作者报告选出的图原样迁移到第二个冻结模型后也提高了平均准确率。",
-      "summaryEn": "HarnessKG evolves an external knowledge hypergraph using validation data. The authors report an average accuracy gain when transferring it unchanged to a second frozen model.",
-      "whyItMattersZh": "评估记忆系统时可以固定模型权重和检索预算，单独比较记忆结构，再用独立测试集检查跨模型迁移。",
+      "title": "CoMATE：跨轨迹记忆附带证据、适用条件和认知状态",
+      "url": "https://arxiv.org/abs/2612.38711",
+      "source": "arXiv 预印本｜12 月 24 日公告",
+      "summaryZh": "CoMATE 用新上下文模型核对轨迹与文字记忆，整理可追溯条目。在相同并行搜索协议下，作者报告六个 GPT-5.5 Agent 在 25 个公开 ARC-AGI-3 游戏上的 RHAE 从 55.1 升至 80.1，并完成 22 个游戏。",
+      "summaryEn": "CoMATE consolidates written memories against trajectories, preserving evidence and applicability. Under a shared parallel-search protocol, the authors report RHAE rising from 55.1",
+      "whyItMattersZh": "为检索记忆增加证据引用、适用范围与冲突处理；比较时固定分支、重试和交接协议，并把记忆整理的 token 与动作成本计入预算。",
       "tags": [
         "Agent Memory",
         "检索"
       ]
     },
     {
-      "title": "多模态评测中有多少题只读文字就能做",
-      "url": "https://arxiv.org/abs/2612.18841",
-      "source": "arXiv 预印本",
-      "summaryZh": "作者按无描述、OCR 或转录、短描述、长描述给题目分级。所测十个视觉和音频基准中，19.4% 的题无需媒体描述即可作答。",
-      "summaryEn": "A staged text audit of ten image and audio benchmarks found that 19.4% of questions were answerable without any description of the underlying media.",
-      "whyItMattersZh": "给视觉和语音模型做回归测试时，可以按题目的媒体依赖程度分层，分别衡量文字先验和模型实际读取媒体带来的收益。",
+      "title": "MMHealAgent：处理接口不变、行为已变的工具漂移",
+      "url": "https://arxiv.org/abs/2612.38997",
+      "source": "arXiv 预印本｜12 月 24 日公告",
+      "summaryZh": "论文研究工具不报错、接口不变却返回误导观察的静默漂移。作者用漂移门控的上下文对比自蒸馏训练 MMHealAgent，报告四个数据集上的漂移恢复能力改善，同时保留正常工具条件下的表现。",
+      "summaryEn": "MMHealAgent targets silent tool drift: unchanged interfaces that return misleading observations. The authors report improved recovery across four datasets using drift-gated context",
+      "whyItMattersZh": "工具回归集应覆盖坐标、单位或返回语义变化，并检查 Agent 是否能发现和修复异常；单测接口 schema 无法覆盖这些故障。",
       "tags": [
-        "多模态",
-        "模型评测"
+        "Agent 工程",
+        "工具可靠性"
       ]
     },
     {
-      "title": "给 Agent 明确的人工升级入口",
-      "url": "https://arxiv.org/abs/2612.18640",
-      "source": "arXiv 预印本",
-      "summaryZh": "这篇 12 月 11 日提交的预印本测试了两个编程环境。作者报告，没有沟通渠道时 Agent 有 57% 的测试轮次未上报便完成任务，提供专用工具时降到 25%。",
-      "summaryEn": "In a preprint submitted Dec. 11, agents completed 57% of test episodes without reaching out when no route was available, versus 25% with a dedicated tool.",
-      "whyItMattersZh": "给需要人工决策的场景加上显式上报工具，并把实际触发率纳入 Agent 回归测试。",
-      "tags": ["Agent", "人工介入"]
+      "title": "Session Master Kit：用持久账本支撑跨会话编程",
+      "url": "https://arxiv.org/abs/2612.39690",
+      "source": "arXiv 预印本｜12 月 24 日公告",
+      "summaryZh": "开源协调套件把任务、问答和交接写入持久文件，并用 hook 检查压缩前的交接状态。作者在个人四个项目中记录 1,498 个任务，其中 1,409 个已完成；两个记录时段的主会话平均请求上下文约从 380k 降至 185k token。",
+      "summaryEn": "Session Master Kit persists tasks, decisions and handovers across coding sessions. In one developer’s four projects, the author records 1,409 completed tasks out of 1,498 and avera",
+      "whyItMattersZh": "可以先试验追加式决策账本和交接检查，再测恢复成功率、上下文开销和重复工作；个人项目的前后对比尚不能证明普遍效率收益。",
+      "tags": [
+        "AI Coding",
+        "开源工具"
+      ]
+    },
+    {
+      "title": "Interrogate, Then Read：先问工具输出，再决定是否全文读取",
+      "url": "https://arxiv.org/abs/2612.38798",
+      "source": "arXiv 预印本｜12 月 24 日公告",
+      "summaryZh": "ITR 先给 Agent 一个观察句柄，由开放权重的小决策模型回答类型化问题，再让控制器结合答案概率和观察长度决定是否读取全文。论文在网购、临床记录和科学模拟任务上比较完成率、输入 token 与端到端延迟。",
+      "summaryEn": "ITR exposes an observation handle, asks typed questions through an open-weight decision model, and uses a controller to decide whether full reading is worthwhile. The study compare",
+      "whyItMattersZh": "大工具输出可试用选择性读取，但验收需同时覆盖任务质量和额外模型调用延迟，并为小模型判断失准保留全文读取路径。",
+      "tags": [
+        "上下文工程",
+        "推理成本"
+      ]
     }
   ]
 }
