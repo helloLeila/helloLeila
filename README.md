@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
+  <img alt="github contribution snake" src="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
+</picture>
+
 <p align="center">
   <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
 </p>
@@ -24,14 +30,3 @@
 | Frontend | [React 18](https://react.dev/) · [Vue 3](https://vuejs.org/) · [TypeScript](https://www.typescriptlang.org/) · [JavaScript ES6+](https://developer.mozilla.org/en-US/docs/Web/JavaScript) · [HTML5](https://developer.mozilla.org/en-US/docs/Web/HTML) · [CSS3](https://developer.mozilla.org/en-US/docs/Web/CSS) · [ECharts](https://echarts.apache.org/) · [Ant Design](https://ant.design/) · [Sass](https://sass-lang.com/) · [Less](https://lesscss.org/) |
 | Backend | [Java](https://www.java.com/) · [Python](https://www.python.org/) · [FastAPI](https://fastapi.tiangolo.com/) · [MySQL](https://www.mysql.com/) · [Tencent COS](https://www.tencentcloud.com/products/cos) · [Docker](https://www.docker.com/) · [Nginx](https://nginx.org/) · [Linux](https://nginx.org/) |
 | Engineering | [Umi 3](https://v3.umijs.org/) · [React Router 6](https://reactrouter.com/) · [Redux Toolkit](https://redux-toolkit.js.org/) · [Dva](https://dvajs.com/) · [Vite](https://vite.dev/) · [Webpack](https://webpack.js.org/) · [Git](https://git-scm.com/) · [qiankun](https://qiankun.umijs.org/) |
-
-<details>
-<summary>GitHub 贡献动画</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
-  <img alt="github contribution snake" src="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
-</picture>
-
-</details>
