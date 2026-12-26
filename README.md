@@ -1,17 +1,18 @@
 <p align="center">
   <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
 </p>
+<kbd>AI Agent 应用开发工程师</kbd>　<kbd>AI Agent 开发者</kbd>　<kbd>全栈开发者</kbd>
+
+我主要做 **AI Agent 应用开发与检索增强生成（RAG）**，工作涵盖企业文档的混合检索、重排与引用核验，以及智能体工作流设计和全栈开发。
+
+**Harness Engineering**　我把任务范围、审批条件和验收标准写成可执行的规则，用实际代码变更和测试结果检查 Agent 的交付。跨会话协作时，保留关键决策和验证记录，供后续任务回查。
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
   <img alt="github contribution snake" src="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
 </picture>
 
-<kbd>AI Agent 应用开发工程师</kbd>　<kbd>AI Agent 开发者</kbd>　<kbd>全栈开发者</kbd>
-
-我主要做 **AI Agent 应用开发与检索增强生成（RAG）**，工作涵盖企业文档的混合检索、重排与引用核验，以及智能体工作流设计和全栈开发。
-
-**Harness Engineering**　我把任务范围、审批条件和验收标准写成可执行的规则，用实际代码变更和测试结果检查 Agent 的交付。跨会话协作时，保留关键决策和验证记录，供后续任务回查。
 
 **研究兴趣**
 
