@@ -1,76 +1,76 @@
 {
-  "updatedAt": "2026-12-25T17:57:31+08:00",
+  "updatedAt": "2026-12-26T18:01:19+08:00",
   "news": [
     {
-      "title": "RSI-Galaxy：固定主循环，演化工具与记忆模块",
-      "url": "https://arxiv.org/abs/2612.41368",
-      "source": "arXiv 预印本｜12 月 25 日公告",
-      "summaryZh": "作者提出固定主循环与 Prompt、Plan、Tool、Memory、Compact 五类可选模块，通过有界演化收集通过验收的轨迹，再蒸馏进模型。论文报告训练池覆盖率从 52.4% 增至 79.5%；该数字属于数据收集阶段。",
-      "summaryEn": "RSI-Galaxy evolves five harness modules around a fixed loop, then distills passing traces. Authors report training-pool coverage rising from 52.4% to 79.5%.",
-      "whyItMattersZh": "可把执行主循环与可调模块分开管理；评测需固定重试预算，并将训练池覆盖率与独立测试集成功率分别记录。",
+      "title": "Ramulus：以程序维护研究树，让 Agent 跨会话继续研究",
+      "url": "https://arxiv.org/abs/2612.41435",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "作者把研究主张、路线与关闭条件保存在程序维护的树中，Agent 通过受限报告接口提交结果。论文报告完成一个长期开放的几何问题；官方仓库提供代码与证明包，完整 campaign 轨迹仍列为待公开。",
+      "summaryEn": "Ramulus stores claims and closure conditions in a program-managed research tree. Authors report a geometry result; full campaign traces remain planned.",
+      "whyItMattersZh": "可借鉴单写者、独立检查和预设停止条件；单个研究案例尚不足以估计成功率，结构检查也不能替代内容验真。",
       "tags": [
         "Agent 工程",
-        "Harness"
-      ]
-    },
-    {
-      "title": "NumericBridge：把 GPU/NPU 数值差异整理成可复用修复证据",
-      "url": "https://arxiv.org/abs/2612.41334",
-      "source": "arXiv 预印本｜12 月 25 日公告",
-      "summaryZh": "NumericBridge 连接环境准备、数值对齐、问题定位与原工作负载复验，并提供开源工作流和案例库。作者报告截至 2026 年 12 月收集 1,109 个案例、279 个验证修复；45 个上游请求中有 3 个已合并。",
-      "summaryEn": "NumericBridge links cross-stack diagnosis to original-workload verification. Authors report 1,109 cases, 279 validated repairs and three merged upstream fixes.",
-      "whyItMattersZh": "跨硬件迁移应固定输入、版本与容差，修复后复跑原任务；案例数、修复数和上游合并数代表不同交付状态。",
-      "tags": [
-        "模型部署",
         "开源工具"
       ]
     },
     {
-      "title": "Memory in the Last Place：失败后再读记忆，并限制净损失",
-      "url": "https://arxiv.org/abs/2612.41406",
-      "source": "arXiv 预印本｜12 月 25 日公告",
-      "summaryZh": "论文先让编程模型无记忆尝试，全部未通过测试后才在干净上下文中读一条记录，并用预付损失账户限制尝试。实验为函数修复的离线输出回放；带答案的构造记忆与仅描述故障的记忆表现不同。",
-      "summaryEn": "The study tries memory only after memory-free failures and caps losses with a prepaid account. Evidence comes from offline function-repair outputs.",
-      "whyItMattersZh": "先保留已通过的解，再给记忆尝试单独预算；论文保证依赖评估正确、成本与损害有界等假设，不能直接推广到跨任务副作用。",
+      "title": "HyLin：按模态混合注意力，降低长上下文视觉模型成本",
+      "url": "https://arxiv.org/abs/2612.41283",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "HyLin 将视觉查询送入线性注意力，对文本前缀保留精确 softmax，并保留 25% 全注意力层。作者在 8 张 A800、64K 上下文下报告 2.1 倍 prefill、3.6 倍 decode 加速和 3.4 倍峰值显存缩减。",
+      "summaryEn": "HyLin mixes compressed visual attention with exact text attention. Authors report 2.1x prefill and 3.6x decode speedups at 64K on eight A800 GPUs.",
+      "whyItMattersZh": "收益依赖视觉/文本比例与保留层；文本 KV 和保留的全注意力层仍随长度增长，部署前应在目标硬件复测质量、速度与显存。",
       "tags": [
-        "AI Coding",
-        "Agent Memory"
+        "模型推理",
+        "长上下文"
       ]
     },
     {
-      "title": "Certified Escalation：上下文筛选先查冗余，再决定升级审计",
-      "url": "https://arxiv.org/abs/2612.41020",
-      "source": "arXiv 预印本｜12 月 25 日公告",
-      "summaryZh": "作者用表层、成对和联合查询分级检查固定预算下的上下文选择，拒绝证书时触发定向审计。精确查询条件下给出最优性结论；实际语言 Agent 用提示式裁判，论文报告答案和证据保留改善。",
-      "summaryEn": "Certified Escalation checks context redundancy before targeted audits. Exact-query guarantees and practical prompted-judge results have different scopes.",
-      "whyItMattersZh": "把选择遗漏与摘要压缩损失分开测量；裁判模型给出的通过信号应在真实任务上校准，不能自动视为数学证书。",
+      "title": "MO-GEPA：为提示词保留准确率与成本的多种折中",
+      "url": "https://arxiv.org/abs/2612.41428",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "MO-GEPA 用执行反馈反思生成提示词变体，并维护多样性 Pareto 档案。作者在三个任务、两个开放权重模型上报告档案平均减少 36% 候选、保留 99.2% 训练集超体积；这些指标衡量候选集合。",
+      "summaryEn": "MO-GEPA uses reflective mutations and a diversity-aware Pareto archive. Authors report 36% fewer prompts while retaining 99.2% of training-set hypervolume.",
+      "whyItMattersZh": "可按业务预算选择提示词，需另记搜索成本；论文推理费用比较排除了优化时的反思调用，三个随机种子也限制统计结论。",
       "tags": [
-        "检索",
-        "上下文工程"
+        "Agent 工程",
+        "提示优化"
       ]
     },
     {
-      "title": "DuetQ：联合优化低比特量化的码本与分配",
-      "url": "https://arxiv.org/abs/2612.41241",
-      "source": "arXiv 预印本｜12 月 25 日公告",
-      "summaryZh": "DuetQ 对训练后量化联合优化码本与分配，作者给出收敛性分析，并在 1B 至 14B 的三个语言模型上报告困惑度和零样本准确率改善；还评估了扩散 Transformer 的 4-bit 权重量化并提供检查点链接。",
-      "summaryEn": "DuetQ jointly optimizes quantization codebooks and assignments. Authors evaluate 1B–14B LLMs and 4-bit diffusion transformers, with checkpoint links.",
-      "whyItMattersZh": "部署评估仍需补齐目标硬件上的内存、吞吐和内核兼容性；量化误差与任务指标改善尚不等于端到端速度提升。",
+      "title": "RankKV：在既有 KV 压缩器后重排保留集合",
+      "url": "https://arxiv.org/abs/2612.41245",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "RankKV 在 H2O、SnapKV 等压缩器后加入免训练重排，用多项信号选择 KV，同时保留原压缩器最低注意力份额。作者报告改善受损较大的提示，并尽量保留原本表现好的样本。",
+      "summaryEn": "RankKV adds training-free multi-criteria reranking behind existing KV compressors. Authors report gains on heavily damaged prompts while preserving strong cases.",
+      "whyItMattersZh": "应按提示逐项观察质量损失和尾部退化；免训练仍有重排开销，不能直接推断吞吐提升或每个样本都获益。",
       "tags": [
-        "量化",
+        "KV Cache",
+        "模型部署"
+      ]
+    },
+    {
+      "title": "PCLI：逐级缩小候选池后再补偿注意力评分",
+      "url": "https://arxiv.org/abs/2612.41318",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "PCLI 用已完成查询块的激活率做线性筛选，再在较小候选池恢复非线性响应。作者在 GLM-5.3 的 24 个 LongBench v2 留出上下文上报告：同等估算评分预算下，平均相对注意力输出误差从 0.162% 降至 0.035%。",
+      "summaryEn": "PCLI progressively restores nonlinear scoring on smaller candidate pools. Authors report attention-output error falling from 0.162% to 0.035% on 24 held-out contexts.",
+      "whyItMattersZh": "这里测量注意力近似误差，预算也属于估算；工程验收还需补端到端延迟、任务准确率和不同上下文的稳定性。",
+      "tags": [
+        "稀疏注意力",
         "模型推理"
       ]
     },
     {
-      "title": "DuplexOne：将语音、屏幕观察和工具执行放到实时策略中",
-      "url": "https://arxiv.org/abs/2612.40869",
-      "source": "arXiv 预印本｜12 月 25 日公告",
-      "summaryZh": "作者提出 9.5B 全双工多模态模型，并构建含 834 个 episode 的双语 Ubuntu 桌面基准。论文报告总体成功率 56.1%，全双工交互子集为 55.7%；延迟优势针对文中级联与前后台基线。",
-      "summaryEn": "DuplexOne unifies speech, screens and tools in a 9.5B policy. Authors report 56.1% success on an 834-episode bilingual Ubuntu benchmark.",
-      "whyItMattersZh": "实时 Agent 应单独测暂停、改指令与背景语音下的行为，以及动作取消延迟；总体成功率不能替代中断处理验收。",
+      "title": "ACDC：用 GraphRAG 追踪需求到工程参数的推导",
+      "url": "https://arxiv.org/abs/2612.40937",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "ACDC 结合质量屋、飞机参考库与知识图谱检索逐步推导设计参数，并采用匿名留一验证和机型家族排除。作者报告分布内预测误差中位数 9.6%，分布外无人机为 43%，后者的数值基线为 102%。",
+      "summaryEn": "ACDC combines a house of quality and GraphRAG for aircraft design variables. Authors report 9.6% median ID error and 43% OOD error.",
+      "whyItMattersZh": "可借鉴需求—证据—参数的追踪链和家族级隔离评测；分布外误差仍高，排除参考机型也无法完全控制预训练数据泄漏。",
       "tags": [
-        "实时 Agent",
-        "工具调用"
+        "检索",
+        "GraphRAG"
       ]
     }
   ]
