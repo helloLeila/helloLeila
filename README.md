@@ -2,31 +2,26 @@
   <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
 </p>
 
-# Leila · AI Application Engineer
+# Leila
 
-我做 AI Agent 开发，关注跨会话记忆、工具执行和任务恢复，也在机械臂上做视觉语言动作模型（VLA）的训练与部署。
+<kbd>AI Agent 应用开发工程师</kbd>　<kbd>AI Agent 开发者</kbd>　<kbd>全栈开发者</kbd>
 
-[个人网站](https://helloleila.github.io/helloLeila/) · [掘金技术手记](https://juejin.cn/user/2027961840568605/posts) · [项目选读](#projects)
+我擅长把复杂的业务流程做成能跨会话执行的 AI Agent。从前端交互、后端服务到模型推理，我尤其关注三个问题：Agent 依据什么做决定、哪些操作需要人确认、任务中断后怎样安全地继续。
 
-## 云沙箱里的进程重连
+## Harness Engineering
 
-**CubeSandbox · Agent Runtime**　客户端断线后，沙箱里的 Web 服务可能还在运行。Agent 怎样接着看日志？
+- **上下文与跨会话记忆**　把已确认的决策、验证记录和待办事项按任务组织。新会话接手时，Agent 可以沿着摘要回查原始记录，判断哪些步骤还需要验证。
+- **Agentic RAG**　按用户权限限定检索范围，对候选文档重排，再核对回答中的引用和数字，让业务结论能追溯到原文。
+- **工具调用与任务恢复**　把需要用户确认的操作设为工作流暂停点，保存参数和执行状态。用户确认后，从暂停处继续执行。
+- **执行边界与自动验收**　把仓库规则和任务要求转成可执行的检查，对照 Git diff、测试结果和交付物，决定拒绝变更、转人工审批、允许重试或通过验收。
 
-我为 CubeSandbox 的 Python、Node.js 和 Go SDK 提交了后台命令管理方案。用它做接口测试时，启动服务的调用会先返回进程句柄，Agent 随即就能发起测试请求。输出流中断后，只要原沙箱里的服务还在运行，就能用进程 ID 重新订阅输出。
+## 技术兴趣
 
-[阅读三端 SDK 实现](https://juejin.cn/post/7720160295808761865) · [查看代码与讨论 #2807](https://github.com/TencentCloud/CubeSandbox/pull/2807)
+- **Agentic RL**　工具调用超时后，Agent 如何从执行反馈中学会何时等待、查询状态或重试？学到的策略能否迁移到不同的基座模型？
+- **Embodied AI · 具身智能**　从机械臂遥操作采集、π₀.₅ 微调到真机部署，我关注视觉语言动作模型（VLA）的预测误差如何在连续控制中累积。
+- **AI Infra · 推理优化**　我研究多轮视觉推理中的前缀缓存复用，关注指令更新后的任务切换准确率和首个 token 延迟。
 
-<a id="projects"></a>
-
-## 项目选读
-
-| 项目 | 我做的工作 |
-| --- | --- |
-| [WePocketModel · #25](https://github.com/Tencent/WePocketModel/pull/25) | 为 AirGapDocRAG 实现本地文档问答，让模型能从包含图表的页面中检索证据并重排结果。 |
-| [AnyDive · #15](https://github.com/jd-opensource/AnyDive/pull/15) | 调整多轮推理中图像和指令的排列顺序，让 vLLM 能复用更多前缀缓存。 |
-| [KnowledgeAgenticRAG](https://github.com/helloLeila/KnowledgeAgenticRAG) | 把制度检索、权限校验和人工确认串进商旅流程，让任务能在确认后继续执行。 |
-| [LabArm](https://github.com/helloLeila/LabArm) | 用 LeRobot 接入 B601-DM 机械臂，从遥操作采集到 π₀.₅ 微调，再到真机取放试管。 |
-| [MoonForge](https://github.com/helloLeila/MoonForge) | 用 MoonBit 在本地提交和 CI 中检查代码改动是否超出允许范围。 |
+[个人网站](https://helloleila.github.io/helloLeila/) · [掘金技术手记](https://juejin.cn/user/2027961840568605/posts)
 
 <details>
 <summary>技术栈 · Agent、检索与全栈工程</summary>

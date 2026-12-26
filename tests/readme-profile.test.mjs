@@ -5,17 +5,18 @@ import fs from "node:fs";
 const readme = fs.readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const banner = fs.readFileSync(new URL("../assets/orbit-banner.svg", import.meta.url), "utf8");
 
-test("profile links the CubeSandbox feature to the article and upstream change", () => {
-  assert.ok(readme.includes("云沙箱里的进程重连"));
-  assert.ok(readme.includes("https://juejin.cn/post/7720160295808761865"));
-  assert.ok(readme.includes("https://github.com/TencentCloud/CubeSandbox/pull/2807"));
+test("profile leads with Agent engineering and research interests", () => {
+  const intro = readme.split("<details>")[0];
+  for (const topic of ["AI Agent 应用开发工程师", "AI Agent 开发者", "全栈开发者",
+    "Harness Engineering", "Agentic RL", "Embodied AI"]) {
+    assert.ok(intro.includes(topic), topic);
+  }
+  assert.doesNotMatch(intro, /项目选读|CubeSandbox/);
 });
 
-test("profile links to the personal website, writing and project section", () => {
+test("profile links to the personal website and writing", () => {
   assert.ok(readme.includes("[个人网站](https://helloleila.github.io/helloLeila/)"));
   assert.ok(readme.includes("https://juejin.cn/user/2027961840568605/posts"));
-  assert.ok(readme.includes("[项目选读](#projects)"));
-  assert.ok(readme.includes('<a id="projects"></a>'));
 });
 
 test("profile banner uses the updated greeting copy", () => {
