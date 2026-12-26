@@ -1,64 +1,64 @@
 {
-  "updatedAt": "2026-12-26T21:02:44+08:00",
+  "updatedAt": "2026-12-27T06:35:56+08:00",
   "news": [
     {
-      "title": "百灵 Ling-3.3-flash 支持百万词元多模态输入",
-      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "source": "inclusionAI",
-      "summaryZh": "12 月 25 日更新的模型卡显示，Ling-3.3-flash 可在 100 万词元窗口内处理文本、图片和视频。",
-      "summaryEn": "The Dec 25 model card documents a one-million-token context for text, images and video.",
-      "whyItMattersZh": "长文档审阅可把原文、图表和演示视频放在同一轮，逐项核对答案引用的页码和时间点。",
+      "title": "OpenClaw 可为单次请求指定远程主机",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
+      "source": "OpenClaw",
+      "summaryZh": "12 月 26 日北京时间 07:17，OpenClaw 发布 v2026.12.21，支持在配对设备或云端工作节点上运行对话。用户可用 /devices 为单次请求选择 SSH 主机。即使命令经过包装脚本或变量展开，审批仍关联实际运行的程",
+      "summaryEn": "OpenClaw supports cloud workers and per-request SSH host selection, with shell approvals tied to the program that runs.",
+      "whyItMattersZh": "团队可以把一次构建交给远程机器，验收时检查执行主机和审批记录是否与预期一致。",
       "tags": [
-        "多模态",
-        "开放权重"
+        "智能体",
+        "云服务"
       ]
     },
     {
-      "title": "Qwen Code 0.32.0 改用安装目录运行技能",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
-      "source": "Qwen Code",
-      "summaryZh": "12 月 26 日发布的 0.32.0 将 Serve 的技能执行位置改为原安装路径，取消逐轮复制。",
-      "summaryEn": "On Dec 26, Qwen Code 0.32.0 switched Serve to running skills from their installed paths.",
-      "whyItMattersZh": "依赖临时副本的技能需要检查写入位置，尤其要测试两个会话同时生成同名文件的情况。",
+      "title": "Dify 接入 Claude Code 和 Codex，升级须先处理恢复任务",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+      "source": "Dify",
+      "summaryZh": "12 月 25 日发布的 Dify 1.21.1 提供测试版插件，可从本地编程助手连接自托管工作区，创建并测试工作流。Graphon 0.10.0 在暂停时写入 v4 检查点，1.21.0 的工作进程无法读取。",
+      "summaryEn": "Dify’s beta plugin connects Claude Code and Codex to self-hosted workspaces. Upgrade resume workers first to handle v4 checkpoints.",
+      "whyItMattersZh": "滚动升级先替换负责恢复工作流的进程，待旧进程退出再允许新版写入暂停状态。回滚时最后回退这组进程。",
       "tags": [
         "AI 编程",
+        "工作流"
+      ]
+    },
+    {
+      "title": "vLLM 0.36.0 扩展 Qwen4 MoE 跨硬件支持",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "source": "vLLM",
+      "summaryZh": "12 月 25 日，vLLM 0.36.0 将 NVIDIA、AMD ROCm 和 Intel XPU 上的 Qwen4 混合专家模型支持列为重点。发布说明还列出 Red Hat NVFP4 和 DGX Spark 的部署示例。",
+      "summaryEn": "vLLM 0.36.0 highlights Qwen4 MoE support across NVIDIA, AMD ROCm and Intel XPU, with Red Hat NVFP4 and DGX Spark recipes.",
+      "whyItMattersZh": "选择云端实例时，可用同一组长短请求测首字延迟、并发吞吐和显存峰值，再估算每百万词元成本。",
+      "tags": [
+        "开源推理",
+        "Qwen4"
+      ]
+    },
+    {
+      "title": "LobeHub 扩展远程查看，新增共享设备执行审批",
+      "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+      "source": "LobeHub",
+      "summaryZh": "12 月 26 日，LobeHub 2.3.12 将远程查看扩展至其他 Mac、iOS 模拟器和 Android 手机。局域网串流支持剪贴板同步及分辨率、码率限制。成员可在共享设备上申请执行命令，等待批准。",
+      "summaryEn": "LobeHub extends remote viewing to Macs, iOS simulators and Android phones and adds execution requests on shared devices.",
+      "whyItMattersZh": "测试人员可先观察移动端复现过程，需要采集日志时再提交执行申请，便于团队分配设备操作权限。",
+      "tags": [
+        "远程协作",
         "智能体"
       ]
     },
     {
-      "title": "DeepSeek Search API 开放以图搜图和以文搜图",
-      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
-      "source": "DeepSeek",
-      "summaryZh": "12 月 25 日，DeepSeek 为搜索接口增加图片检索，允许用文字描述或圈定图片区域缩小范围。",
-      "summaryEn": "On Dec 25, DeepSeek added text and image queries to its Search API, including region selection.",
-      "whyItMattersZh": "商品检索可只提交目标区域，并比较整图与局部查询的前五条结果，检查背景对匹配的干扰。",
-      "tags": [
-        "图片搜索",
-        "API"
-      ]
-    },
-    {
-      "title": "智算云安全评估试点总结，实践指南进入研制阶段",
-      "url": "https://isccc.gov.cn/tpxw/202612/t20261225_12150.htm",
-      "source": "中国网络安全审查认证和市场监管大数据中心",
-      "summaryZh": "12 月 25 日通报披露，阿里云、浪潮云和华为云参与智算云服务安全评估试点，12 月 23 日召开总结会。",
-      "summaryEn": "A Dec 25 notice summarized a cloud AI security assessment pilot involving Alibaba Cloud, Inspur Cloud and Huawei Cloud.",
-      "whyItMattersZh": "采购团队可先整理服务边界和评估材料，待指南公布后再对照具体指标。",
-      "tags": [
-        "智算云",
-        "监管"
-      ]
-    },
-    {
-      "title": "llama.cpp 为两款英特尔平台启用 XMX 内核",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13721",
+      "title": "llama.cpp 缩短 Vulkan 上的 KDA 预填充耗时",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
       "source": "llama.cpp",
-      "summaryZh": "12 月 26 日，llama.cpp 在 b13721 中为 Panther Lake 和 Wildcat Lake 启用 SYCL 后端的 XMX ESIMD 内核。",
-      "summaryEn": "On Dec 26, llama.cpp build b13721 enabled SYCL XMX ESIMD kernels on Panther Lake and Wildcat Lake.",
-      "whyItMattersZh": "使用这两类设备的团队可固定模型、量化格式和驱动，分别测量提示处理和逐词生成速度。",
+      "summaryZh": "北京时间 12 月 27 日 02:47 发布的 b13723 优化了 Kimi-Linear 预填充使用的 Vulkan 着色器。每个词元原先串行执行两次子组归约，现合并为一次。RTX 5090 在 16 头、256 词元测试中，算子耗时",
+      "summaryEn": "A Vulkan change combines two subgroup reductions. The reported RTX 5090 KDA prefill kernel time fell from 150 to 90 microseconds at 16 heads and 256 tokens.",
+      "whyItMattersZh": "该配置下算子耗时下降 40%。评估用户等待时间还需测量完整请求从提交到首字返回的耗时。",
       "tags": [
-        "本地推理",
-        "SYCL"
+        "Vulkan",
+        "本地推理"
       ]
     }
   ]
