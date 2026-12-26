@@ -1,12 +1,11 @@
+<p align="center">
+  <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
+</p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
   <img alt="github contribution snake" src="https://raw.githubusercontent.com/helloLeila/helloLeila/output/github-snake.svg" />
 </picture>
-
-<p align="center">
-  <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
-</p>
 
 <kbd>AI Agent 应用开发工程师</kbd>　<kbd>AI Agent 开发者</kbd>　<kbd>全栈开发者</kbd>
 
