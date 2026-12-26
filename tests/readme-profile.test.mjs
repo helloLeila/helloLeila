@@ -8,9 +8,10 @@ const banner = fs.readFileSync(new URL("../assets/orbit-banner.svg", import.meta
 test("profile leads with Agent engineering and research interests", () => {
   const intro = readme.split("<details>")[0];
   for (const topic of ["AI Agent 应用开发工程师", "AI Agent 开发者", "全栈开发者",
-    "Harness Engineering", "Agentic RL", "Embodied AI"]) {
+    "RAG", "AI Infra", "Harness Engineering", "Agentic RL", "Embodied AI"]) {
     assert.ok(intro.includes(topic), topic);
   }
+  assert.ok(intro.includes("| 技术栈 |"));
   assert.doesNotMatch(intro, /项目选读|CubeSandbox/);
 });
 
