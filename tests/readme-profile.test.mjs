@@ -5,17 +5,17 @@ import fs from "node:fs";
 const readme = fs.readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const banner = fs.readFileSync(new URL("../assets/orbit-banner.svg", import.meta.url), "utf8");
 
-test("profile README presents four bilingual capability groups", () => {
-  assert.match(readme, /Full-stack Engineering \/ 全栈工程/);
-  assert.match(readme, /Frontend Systems \/ 前端系统/);
-  assert.match(readme, /Data Visualization \/ 数据可视化/);
-  assert.match(readme, /Academic Research \/ 学术研究/);
+test("profile links the CubeSandbox feature to the article and upstream change", () => {
+  assert.ok(readme.includes("云沙箱里的进程重连"));
+  assert.ok(readme.includes("https://juejin.cn/post/7720160295808761865"));
+  assert.ok(readme.includes("https://github.com/TencentCloud/CubeSandbox/pull/2807"));
 });
 
-test("profile README keeps a bilingual personal website entry", () => {
-  assert.match(readme, /Personal Website \/ 个人网站/);
-  assert.match(readme, /Full-stack engineering, frontend systems, data visualization, and academic research\./);
-  assert.match(readme, /聚焦全栈工程、前端系统、数据可视化与学术研究。/);
+test("profile links to the personal website, writing and project section", () => {
+  assert.ok(readme.includes("[个人网站](https://helloleila.github.io/helloLeila/)"));
+  assert.ok(readme.includes("https://juejin.cn/user/2027961840568605/posts"));
+  assert.ok(readme.includes("[项目选读](#projects)"));
+  assert.ok(readme.includes('<a id="projects"></a>'));
 });
 
 test("profile banner uses the updated greeting copy", () => {
