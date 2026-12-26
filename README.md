@@ -1,6 +1,7 @@
 <p align="center">
   <img src="./assets/orbit-banner.svg" alt="Leila profile banner" width="100%" />
 </p>
+
 <kbd>AI Agent 应用开发工程师</kbd>　<kbd>AI Agent 开发者</kbd>　<kbd>全栈开发者</kbd>
 
 我主要做 **AI Agent 应用开发与检索增强生成（RAG）**，工作涵盖企业文档的混合检索、重排与引用核验，以及智能体工作流设计和全栈开发。
