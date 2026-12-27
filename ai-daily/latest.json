@@ -1,76 +1,76 @@
 {
-  "updatedAt": "2026-12-26T18:01:19+08:00",
+  "updatedAt": "2026-12-27T18:02:46+08:00",
   "news": [
     {
-      "title": "Ramulus：以程序维护研究树，让 Agent 跨会话继续研究",
-      "url": "https://arxiv.org/abs/2612.41435",
+      "title": "SDD：把推理监督蒸馏为单次前向的类型化决策",
+      "url": "https://arxiv.org/abs/2612.41022",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "作者把研究主张、路线与关闭条件保存在程序维护的树中，Agent 通过受限报告接口提交结果。论文报告完成一个长期开放的几何问题；官方仓库提供代码与证明包，完整 campaign 轨迹仍列为待公开。",
-      "summaryEn": "Ramulus stores claims and closure conditions in a program-managed research tree. Authors report a geometry result; full campaign traces remain planned.",
-      "whyItMattersZh": "可借鉴单写者、独立检查和预设停止条件；单个研究案例尚不足以估计成功率，结构检查也不能替代内容验真。",
-      "tags": [
-        "Agent 工程",
-        "开源工具"
-      ]
-    },
-    {
-      "title": "HyLin：按模态混合注意力，降低长上下文视觉模型成本",
-      "url": "https://arxiv.org/abs/2612.41283",
-      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "HyLin 将视觉查询送入线性注意力，对文本前缀保留精确 softmax，并保留 25% 全注意力层。作者在 8 张 A800、64K 上下文下报告 2.1 倍 prefill、3.6 倍 decode 加速和 3.4 倍峰值显存缩减。",
-      "summaryEn": "HyLin mixes compressed visual attention with exact text attention. Authors report 2.1x prefill and 3.6x decode speedups at 64K on eight A800 GPUs.",
-      "whyItMattersZh": "收益依赖视觉/文本比例与保留层；文本 KV 和保留的全注意力层仍随长度增长，部署前应在目标硬件复测质量、速度与显存。",
+      "summaryZh": "SDD 用选项评分头与辅助理由预测训练 Jev 学生，推理时移除语言模型头。作者在九个 Orak 游戏上报告 Qwen3-4B-Jev 平均分 71.2，相对 GPT-6.2 Sol 平均约快 40 倍、成本低 284 倍。",
+      "summaryEn": "SDD trains single-pass typed decisions using option scoring and rationale supervision. Authors report a 71.2 average Orak score and roughly 40x faster serving than GPT-6.2 Sol.",
+      "whyItMattersZh": "适合候选动作有限的路由和决策环节；这是任务微调学生与零样本基线的比较，深度前瞻游戏仍有短板，准确率提升也未稳定改善概率校准。",
       "tags": [
         "模型推理",
-        "长上下文"
+        "决策蒸馏"
       ]
     },
     {
-      "title": "MO-GEPA：为提示词保留准确率与成本的多种折中",
-      "url": "https://arxiv.org/abs/2612.41428",
+      "title": "SURCO：剪掉循环状态后重新补偿保留状态",
+      "url": "https://arxiv.org/abs/2612.40980",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "MO-GEPA 用执行反馈反思生成提示词变体，并维护多样性 Pareto 档案。作者在三个任务、两个开放权重模型上报告档案平均减少 36% 候选、保留 99.2% 训练集超体积；这些指标衡量候选集合。",
-      "summaryEn": "MO-GEPA uses reflective mutations and a diversity-aware Pareto archive. Authors report 36% fewer prompts while retaining 99.2% of training-set hypervolume.",
-      "whyItMattersZh": "可按业务预算选择提示词，需另记搜索成本；论文推理费用比较排除了优化时的反思调用，三个随机种子也限制统计结论。",
+      "summaryZh": "SURCO 在固定剪枝掩码后求最小二乘补偿，将增益折入读出参数。作者在 H100、Mamba-3 SISO-443M、batch 256 下报告：实际移除 50% 状态后吞吐为密集模型的 1.72 倍，峰值显存降低 38%。",
+      "summaryEn": "SURCO reweights retained recurrent states after pruning. Authors report 1.72x throughput and 38% lower peak memory for a physically reduced Mamba-3 SISO-443M at batch 256 on H100.",
+      "whyItMattersZh": "补偿不增加解码运算，但离线校准与求解有成本；收益要求真正物化缩小后的状态，需按目标模型、批量和长上下文重新测量。",
+      "tags": [
+        "模型部署",
+        "状态压缩"
+      ]
+    },
+    {
+      "title": "Audit Starvation：总体审计召回率会掩盖整类盲区",
+      "url": "https://arxiv.org/abs/2612.41276",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "作者在三个 Agent 环境、两个工作模型和 10,800 个标注决策中发现，按监控分数排序的审计会漏掉某些违规类型，部分类型召回低于随机抽查。稳健线性规划在完整校准标签的汇总评测中恢复了受冷落类型。",
+      "summaryEn": "Across 10,800 labeled decisions, authors find score-ranked audits can neglect violation types. A robust linear program recovers starved types in pooled evaluation with full calibra",
+      "whyItMattersZh": "审计面板应同时记录总体召回和最差类型召回；该方法相对排序加随机抽查混合策略的显著优势只出现在部分严重失衡配置。",
       "tags": [
         "Agent 工程",
-        "提示优化"
+        "评测"
       ]
     },
     {
-      "title": "RankKV：在既有 KV 压缩器后重排保留集合",
-      "url": "https://arxiv.org/abs/2612.41245",
+      "title": "Policy Leases：让断网 Agent 在有效授权承诺内行动",
+      "url": "https://arxiv.org/abs/2612.41317",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "RankKV 在 H2O、SnapKV 等压缩器后加入免训练重排，用多项信号选择 KV，同时保留原压缩器最低注意力份额。作者报告改善受损较大的提示，并尽量保留原本表现好的样本。",
-      "summaryEn": "RankKV adds training-free multi-criteria reranking behind existing KV compressors. Authors report gains on heavily damaged prompts while preserving strong cases.",
-      "whyItMattersZh": "应按提示逐项观察质量损失和尾部退化；免训练仍有重排开销，不能直接推断吞吐提升或每个样本都获益。",
+      "summaryZh": "论文研究有时限、由授权方强制执行的策略承诺。在 720 次脚本工具提议模拟中，作者报告认证 92 次允许与 183 次拒绝，强制承诺条件下误授权为零；租约同时阻止了 78 次策略更新中的 13 次。",
+      "summaryEn": "Policy leases enforce time-bounded authority commitments. Authors report zero false authorizations in 720 scripted proposals, while leases block 13 of 78 attempted policy updates.",
+      "whyItMattersZh": "可借鉴过期即停止和授权预算机制；实验未使用 LLM、真实工具或生产 Agent，认证数量也不能直接等同于业务继续执行率。",
       "tags": [
-        "KV Cache",
-        "模型部署"
+        "Agent 工程",
+        "权限控制"
       ]
     },
     {
-      "title": "PCLI：逐级缩小候选池后再补偿注意力评分",
-      "url": "https://arxiv.org/abs/2612.41318",
+      "title": "Evalogy：从业务本体推导 Agent 测试及失败原因",
+      "url": "https://arxiv.org/abs/2612.40776",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "PCLI 用已完成查询块的激活率做线性筛选，再在较小候选池恢复非线性响应。作者在 GLM-5.3 的 24 个 LongBench v2 留出上下文上报告：同等估算评分预算下，平均相对注意力输出误差从 0.162% 降至 0.035%。",
-      "summaryEn": "PCLI progressively restores nonlinear scoring on smaller candidate pools. Authors report attention-output error falling from 0.162% to 0.035% on 24 held-out contexts.",
-      "whyItMattersZh": "这里测量注意力近似误差，预算也属于估算；工程验收还需补端到端延迟、任务准确率和不同上下文的稳定性。",
+      "summaryZh": "Evalogy 从结构、行为和治理本体按固定规则派生测试，并用确定性评分器定位失败。作者在 299 个探针上发现，36 次类别消融中有 23 次比随机移除丢失更多错误检测。",
+      "summaryEn": "Evalogy derives deterministic enterprise-agent tests from typed ontologies. Authors report 23 of 36 class ablations lose more fault detections than random removal on a 299-probe su",
+      "whyItMattersZh": "本体未描述的业务规则会成为测试盲区；给 Agent 提供本体的预注册实验未见相关收益，修复评分器后的提升属于事后探索结果，仍待独立确认。",
       "tags": [
-        "稀疏注意力",
-        "模型推理"
+        "开源工具",
+        "Agent 评测"
       ]
     },
     {
-      "title": "ACDC：用 GraphRAG 追踪需求到工程参数的推导",
-      "url": "https://arxiv.org/abs/2612.40937",
+      "title": "KVM Computer Use：从外部操作无法安装软件的仪器电脑",
+      "url": "https://arxiv.org/abs/2612.40874",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "ACDC 结合质量屋、飞机参考库与知识图谱检索逐步推导设计参数，并采用匿名留一验证和机型家族排除。作者报告分布内预测误差中位数 9.6%，分布外无人机为 43%，后者的数值基线为 102%。",
-      "summaryEn": "ACDC combines a house of quality and GraphRAG for aircraft design variables. Authors report 9.6% median ID error and 43% OOD error.",
-      "whyItMattersZh": "可借鉴需求—证据—参数的追踪链和家族级隔离评测；分布外误差仍高，排除参考机型也无法完全控制预训练数据泄漏。",
+      "summaryZh": "研究通过 IP-KVM 读取 HDMI、发送 USB 输入，在仪器电脑上无需安装软件。作者在三款仪器应用的 459 个基本单操作任务上报告 Claude Opus 5.5 成功率 94.2%–96.8%；任务生成和成功评判均使用 LLM。",
+      "summaryEn": "An IP-KVM agent operates instrument software through HDMI and USB. Authors report 94.2–96.8% success for Claude Opus 5.5 on 459 basic tasks graded by an LLM judge.",
+      "whyItMattersZh": "为封闭 GUI 提供接入路径；基本软件操作成绩尚不能说明真实仪器闭环实验可靠性，高层任务、实时控制、运行成本与独立验收仍需补齐。",
       "tags": [
-        "检索",
-        "GraphRAG"
+        "Computer Use",
+        "Agent 工程"
       ]
     }
   ]
