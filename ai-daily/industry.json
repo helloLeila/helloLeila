@@ -1,64 +1,64 @@
 {
-  "updatedAt": "2026-12-28T10:16:07+08:00",
+  "updatedAt": "2026-12-29T06:31:45+08:00",
   "news": [
     {
-      "title": "Qwen Code 新版命令行工具可打包成单个可执行文件",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4",
-      "source": "Qwen Code",
-      "summaryZh": "12 月 28 日 06:03，Qwen Code 夜间版加入新版 CLI 构建脚本。脚本把原生模块、内置技能和 PDFium 编进单个 qwen 文件，运行端无需安装 Node 或 Bun。",
-      "summaryEn": "The Qwen Code nightly adds a build script for a standalone CLI with native modules, built-in skills and PDFium. Running the binary requires neither Node nor Bun.",
-      "whyItMattersZh": "团队可为 Apple 芯片 Mac 和使用 glibc 的 x64、ARM64 Linux 分别构建，在干净机器上验证终端和 PDF 读取。",
+      "title": "AWS Quick 在美国西部政务云上线自动化流程和带引用的研究报告",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "source": "AWS Quick",
+      "summaryZh": "12 月 28 日 23:00，AWS 将 Quick Flows、研究功能和升级后的聊天智能体引入 GovCloud（美国西部）。用户可用自然语言创建定时流程。AWS 称 Quick 的数据和模型推理均留在该区域。",
+      "summaryEn": "AWS Quick adds scheduled flows, cited research and upgraded agents in GovCloud (US-West). Data and inference stay in the region.",
+      "whyItMattersZh": "使用 Microsoft 365 GCC High 的团队可接入 SharePoint，先核对报告引文与原文，再将周报设为定时任务。",
       "tags": [
-        "AI 编程",
-        "夜间版"
+        "政务云",
+        "智能体"
       ]
     },
     {
-      "title": "llama.cpp 允许部分模型在 CUDA 上启用 BF16 激活",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+      "title": "Kiro 首次在 AWS JavaScript SDK 提供订阅与用量管理接口",
+      "url": "https://github.com/aws/aws-sdk-js-v3/releases/tag/v3.1198.0",
+      "source": "AWS SDK for JavaScript",
+      "summaryZh": "12 月 29 日 03:48，AWS SDK for JavaScript 3.1198.0 新增 Kiro Admin 客户端。管理员可为用户或用户组指定订阅档位，管理组织的额度池和用量上限。",
+      "summaryEn": "AWS SDK for JavaScript adds a Kiro Admin client for user and group subscriptions, credit pools and usage limits.",
+      "whyItMattersZh": "团队可把 Kiro 订阅分配接入入职流程，并在扩大试用范围前核查组织的额度设置。",
+      "tags": [
+        "AI编程",
+        "成本管理"
+      ]
+    },
+    {
+      "title": "llama.cpp 支持 MiniCPM-o 5.5 的文本和视觉推理",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
       "source": "llama.cpp",
-      "summaryZh": "12 月 27 日 22:53，llama.cpp b13733 新增可选的 BF16 激活。启用 --act-type bf16 后，残差流和矩阵乘法结果可用 BF16。设备或算子检查失败时保留 F32，并记录原因。",
-      "summaryEn": "llama.cpp adds opt-in BF16 activations for selected architectures on CUDA. Failed compatibility checks keep the context in F32 and log the reason.",
-      "whyItMattersZh": "测试 Qwen3.5 时先确认所有层和 KV 缓存都在 CUDA 设备上，再对照默认 F32 测量吞吐和输出质量。",
+      "summaryZh": "12 月 29 日 05:49，llama.cpp b13762 加入 MiniCPM-o 5.5 的文本和视觉支持。项目新增文本与视觉转换器，在 GGUF 工具中登记张量名和投影器类型，并为 mtmd 加入视觉支持。",
+      "summaryEn": "llama.cpp b13762 adds text and vision converters, GGUF metadata support and mtmd vision support for MiniCPM-o 5.5.",
+      "whyItMattersZh": "本地部署可分别测试纯文本和图片问答。此次发布说明仅确认这两类输入，音频能力需另行核实。",
       "tags": [
-        "推理",
-        "CUDA"
+        "多模态",
+        "本地推理"
       ]
     },
     {
-      "title": "Vercel AI Gateway 调整自动路由模型的参数列表",
-      "url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gateway%404.0.181",
-      "source": "Vercel AI Gateway",
-      "summaryZh": "12 月 27 日 08:17，AI Gateway 4.0.181 修正了路由模型的能力信息。vercel/auto 的实际模型随请求变化，目录因此返回空的供应商和单模型选项列表。请求仍可传入网关参数。",
-      "summaryEn": "Gateway 4.0.181 lists no fixed providers or model-specific options for routers such as vercel/auto. Requests can still pass gateway options.",
-      "whyItMattersZh": "动态生成设置页时，可隐藏特定模型的参数，同时保留网关设置，避免用户选到当前请求无法使用的选项。",
+      "title": "Qwen Code 更改模型 ID 时同步迁移默认和备用模型配置",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "source": "Qwen Code",
+      "summaryZh": "12 月 28 日 11:28，Qwen Code 0.33.1 支持在 Web Shell 设置里直接修改上游模型 ID。后台会检查 ID 是否唯一，并一次性更新适用范围内的默认模型、备用列表和会话策略等引用。",
+      "summaryEn": "Qwen Code 0.33.1 lets users edit upstream model IDs in place and atomically migrates affected references after a uniqueness check.",
+      "whyItMattersZh": "模型服务商调整名称后，管理员可直接修改原条目，再用新会话和一次备用模型切换检查路由。",
       "tags": [
-        "云服务",
-        "模型路由"
+        "AI编程",
+        "模型配置"
       ]
     },
     {
-      "title": "Vercel AI SDK 修复动态工具输入流的续传",
-      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.21",
-      "source": "Vercel AI SDK",
-      "summaryZh": "12 月 27 日 08:16，AI SDK 7.1.21 修复了动态工具参数分段到达时的续传问题。SDK 创建动态工具消息片段时会保存原始输入，后续数据可接着已有内容继续处理。",
-      "summaryEn": "AI SDK 7.1.21 retains raw input on new dynamic tool parts so streamed tool input can resume.",
-      "whyItMattersZh": "测试时可在 JSON 参数传到一半时暂停，再恢复输入，检查最终参数是否与一次传完的结果一致。",
+      "title": "OpenClaw 测试版修复共享网关切换账号后残留旧会话的问题",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.3",
+      "source": "OpenClaw",
+      "summaryZh": "12 月 29 日 04:38，OpenClaw 发布 v2026.12.24-beta.3，调整共享网关的会话显示。重新连接时会清除上一个账号留存的聊天记录，新建会话界面只显示当前账号的近期会话。",
+      "summaryEn": "OpenClaw beta.3 clears the previous account’s saved chats on shared Gateway reconnect and limits recent sessions to the current account.",
+      "whyItMattersZh": "共用终端的团队可用两个测试账号交替登录，断开重连后检查近期会话列表是否仍显示前一个账号的标题。",
       "tags": [
-        "智能体",
-        "工具调用"
-      ]
-    },
-    {
-      "title": "LobeHub 预览版允许历史附件下载失败后继续对话",
-      "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.3",
-      "source": "LobeHub",
-      "summaryZh": "12 月 28 日 02:38，LobeHub 发布 2.3.13-canary.3。模型运行时允许历史文件下载失败后继续聊天。桌面端也修复了向远程 Mac 转发快捷键的问题。",
-      "summaryEn": "LobeHub’s canary build allows chats to continue when a historical file fails to download and fixes shortcut forwarding to streamed Macs.",
-      "whyItMattersZh": "复用旧会话时，可用过期附件链接测试后续消息能否发送。需要引用附件内容的任务仍应核对模型能否读取原文。",
-      "tags": [
-        "预览版",
-        "对话"
+        "测试版",
+        "账号隔离"
       ]
     }
   ]
