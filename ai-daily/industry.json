@@ -1,64 +1,64 @@
 {
-  "updatedAt": "2026-12-27T06:35:56+08:00",
+  "updatedAt": "2026-12-28T10:16:07+08:00",
   "news": [
     {
-      "title": "OpenClaw 可为单次请求指定远程主机",
-      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
-      "source": "OpenClaw",
-      "summaryZh": "12 月 26 日北京时间 07:17，OpenClaw 发布 v2026.12.21，支持在配对设备或云端工作节点上运行对话。用户可用 /devices 为单次请求选择 SSH 主机。即使命令经过包装脚本或变量展开，审批仍关联实际运行的程",
-      "summaryEn": "OpenClaw supports cloud workers and per-request SSH host selection, with shell approvals tied to the program that runs.",
-      "whyItMattersZh": "团队可以把一次构建交给远程机器，验收时检查执行主机和审批记录是否与预期一致。",
-      "tags": [
-        "智能体",
-        "云服务"
-      ]
-    },
-    {
-      "title": "Dify 接入 Claude Code 和 Codex，升级须先处理恢复任务",
-      "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
-      "source": "Dify",
-      "summaryZh": "12 月 25 日发布的 Dify 1.21.1 提供测试版插件，可从本地编程助手连接自托管工作区，创建并测试工作流。Graphon 0.10.0 在暂停时写入 v4 检查点，1.21.0 的工作进程无法读取。",
-      "summaryEn": "Dify’s beta plugin connects Claude Code and Codex to self-hosted workspaces. Upgrade resume workers first to handle v4 checkpoints.",
-      "whyItMattersZh": "滚动升级先替换负责恢复工作流的进程，待旧进程退出再允许新版写入暂停状态。回滚时最后回退这组进程。",
+      "title": "Qwen Code 新版命令行工具可打包成单个可执行文件",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4",
+      "source": "Qwen Code",
+      "summaryZh": "12 月 28 日 06:03，Qwen Code 夜间版加入新版 CLI 构建脚本。脚本把原生模块、内置技能和 PDFium 编进单个 qwen 文件，运行端无需安装 Node 或 Bun。",
+      "summaryEn": "The Qwen Code nightly adds a build script for a standalone CLI with native modules, built-in skills and PDFium. Running the binary requires neither Node nor Bun.",
+      "whyItMattersZh": "团队可为 Apple 芯片 Mac 和使用 glibc 的 x64、ARM64 Linux 分别构建，在干净机器上验证终端和 PDF 读取。",
       "tags": [
         "AI 编程",
-        "工作流"
+        "夜间版"
       ]
     },
     {
-      "title": "vLLM 0.36.0 扩展 Qwen4 MoE 跨硬件支持",
-      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-      "source": "vLLM",
-      "summaryZh": "12 月 25 日，vLLM 0.36.0 将 NVIDIA、AMD ROCm 和 Intel XPU 上的 Qwen4 混合专家模型支持列为重点。发布说明还列出 Red Hat NVFP4 和 DGX Spark 的部署示例。",
-      "summaryEn": "vLLM 0.36.0 highlights Qwen4 MoE support across NVIDIA, AMD ROCm and Intel XPU, with Red Hat NVFP4 and DGX Spark recipes.",
-      "whyItMattersZh": "选择云端实例时，可用同一组长短请求测首字延迟、并发吞吐和显存峰值，再估算每百万词元成本。",
-      "tags": [
-        "开源推理",
-        "Qwen4"
-      ]
-    },
-    {
-      "title": "LobeHub 扩展远程查看，新增共享设备执行审批",
-      "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
-      "source": "LobeHub",
-      "summaryZh": "12 月 26 日，LobeHub 2.3.12 将远程查看扩展至其他 Mac、iOS 模拟器和 Android 手机。局域网串流支持剪贴板同步及分辨率、码率限制。成员可在共享设备上申请执行命令，等待批准。",
-      "summaryEn": "LobeHub extends remote viewing to Macs, iOS simulators and Android phones and adds execution requests on shared devices.",
-      "whyItMattersZh": "测试人员可先观察移动端复现过程，需要采集日志时再提交执行申请，便于团队分配设备操作权限。",
-      "tags": [
-        "远程协作",
-        "智能体"
-      ]
-    },
-    {
-      "title": "llama.cpp 缩短 Vulkan 上的 KDA 预填充耗时",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+      "title": "llama.cpp 允许部分模型在 CUDA 上启用 BF16 激活",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
       "source": "llama.cpp",
-      "summaryZh": "北京时间 12 月 27 日 02:47 发布的 b13723 优化了 Kimi-Linear 预填充使用的 Vulkan 着色器。每个词元原先串行执行两次子组归约，现合并为一次。RTX 5090 在 16 头、256 词元测试中，算子耗时",
-      "summaryEn": "A Vulkan change combines two subgroup reductions. The reported RTX 5090 KDA prefill kernel time fell from 150 to 90 microseconds at 16 heads and 256 tokens.",
-      "whyItMattersZh": "该配置下算子耗时下降 40%。评估用户等待时间还需测量完整请求从提交到首字返回的耗时。",
+      "summaryZh": "12 月 27 日 22:53，llama.cpp b13733 新增可选的 BF16 激活。启用 --act-type bf16 后，残差流和矩阵乘法结果可用 BF16。设备或算子检查失败时保留 F32，并记录原因。",
+      "summaryEn": "llama.cpp adds opt-in BF16 activations for selected architectures on CUDA. Failed compatibility checks keep the context in F32 and log the reason.",
+      "whyItMattersZh": "测试 Qwen3.5 时先确认所有层和 KV 缓存都在 CUDA 设备上，再对照默认 F32 测量吞吐和输出质量。",
       "tags": [
-        "Vulkan",
-        "本地推理"
+        "推理",
+        "CUDA"
+      ]
+    },
+    {
+      "title": "Vercel AI Gateway 调整自动路由模型的参数列表",
+      "url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gateway%404.0.181",
+      "source": "Vercel AI Gateway",
+      "summaryZh": "12 月 27 日 08:17，AI Gateway 4.0.181 修正了路由模型的能力信息。vercel/auto 的实际模型随请求变化，目录因此返回空的供应商和单模型选项列表。请求仍可传入网关参数。",
+      "summaryEn": "Gateway 4.0.181 lists no fixed providers or model-specific options for routers such as vercel/auto. Requests can still pass gateway options.",
+      "whyItMattersZh": "动态生成设置页时，可隐藏特定模型的参数，同时保留网关设置，避免用户选到当前请求无法使用的选项。",
+      "tags": [
+        "云服务",
+        "模型路由"
+      ]
+    },
+    {
+      "title": "Vercel AI SDK 修复动态工具输入流的续传",
+      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.21",
+      "source": "Vercel AI SDK",
+      "summaryZh": "12 月 27 日 08:16，AI SDK 7.1.21 修复了动态工具参数分段到达时的续传问题。SDK 创建动态工具消息片段时会保存原始输入，后续数据可接着已有内容继续处理。",
+      "summaryEn": "AI SDK 7.1.21 retains raw input on new dynamic tool parts so streamed tool input can resume.",
+      "whyItMattersZh": "测试时可在 JSON 参数传到一半时暂停，再恢复输入，检查最终参数是否与一次传完的结果一致。",
+      "tags": [
+        "智能体",
+        "工具调用"
+      ]
+    },
+    {
+      "title": "LobeHub 预览版允许历史附件下载失败后继续对话",
+      "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.3",
+      "source": "LobeHub",
+      "summaryZh": "12 月 28 日 02:38，LobeHub 发布 2.3.13-canary.3。模型运行时允许历史文件下载失败后继续聊天。桌面端也修复了向远程 Mac 转发快捷键的问题。",
+      "summaryEn": "LobeHub’s canary build allows chats to continue when a historical file fails to download and fixes shortcut forwarding to streamed Macs.",
+      "whyItMattersZh": "复用旧会话时，可用过期附件链接测试后续消息能否发送。需要引用附件内容的任务仍应核对模型能否读取原文。",
+      "tags": [
+        "预览版",
+        "对话"
       ]
     }
   ]
