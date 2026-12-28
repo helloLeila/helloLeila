@@ -1,76 +1,76 @@
 {
-  "updatedAt": "2026-12-27T18:02:46+08:00",
+  "updatedAt": "2026-12-28T17:59:02+08:00",
   "news": [
     {
-      "title": "SDD：把推理监督蒸馏为单次前向的类型化决策",
-      "url": "https://arxiv.org/abs/2612.41022",
+      "title": "All Gates Green：自动检查通过后仍可能留下关键事实错误",
+      "url": "https://arxiv.org/abs/2612.40769",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "SDD 用选项评分头与辅助理由预测训练 Jev 学生，推理时移除语言模型头。作者在九个 Orak 游戏上报告 Qwen3-4B-Jev 平均分 71.2，相对 GPT-6.2 Sol 平均约快 40 倍、成本低 284 倍。",
-      "summaryEn": "SDD trains single-pass typed decisions using option scoring and rationale supervision. Authors report a 71.2 average Orak score and roughly 40x faster serving than GPT-6.2 Sol.",
-      "whyItMattersZh": "适合候选动作有限的路由和决策环节；这是任务微调学生与零样本基线的比较，深度前瞻游戏仍有短板，准确率提升也未稳定改善概率校准。",
-      "tags": [
-        "模型推理",
-        "决策蒸馏"
-      ]
-    },
-    {
-      "title": "SURCO：剪掉循环状态后重新补偿保留状态",
-      "url": "https://arxiv.org/abs/2612.40980",
-      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "SURCO 在固定剪枝掩码后求最小二乘补偿，将增益折入读出参数。作者在 H100、Mamba-3 SISO-443M、batch 256 下报告：实际移除 50% 状态后吞吐为密集模型的 1.72 倍，峰值显存降低 38%。",
-      "summaryEn": "SURCO reweights retained recurrent states after pruning. Authors report 1.72x throughput and 38% lower peak memory for a physically reduced Mamba-3 SISO-443M at batch 256 on H100.",
-      "whyItMattersZh": "补偿不增加解码运算，但离线校准与求解有成本；收益要求真正物化缩小后的状态，需按目标模型、批量和长上下文重新测量。",
-      "tags": [
-        "模型部署",
-        "状态压缩"
-      ]
-    },
-    {
-      "title": "Audit Starvation：总体审计召回率会掩盖整类盲区",
-      "url": "https://arxiv.org/abs/2612.41276",
-      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "作者在三个 Agent 环境、两个工作模型和 10,800 个标注决策中发现，按监控分数排序的审计会漏掉某些违规类型，部分类型召回低于随机抽查。稳健线性规划在完整校准标签的汇总评测中恢复了受冷落类型。",
-      "summaryEn": "Across 10,800 labeled decisions, authors find score-ranked audits can neglect violation types. A robust linear program recovers starved types in pooled evaluation with full calibra",
-      "whyItMattersZh": "审计面板应同时记录总体召回和最差类型召回；该方法相对排序加随机抽查混合策略的显著优势只出现在部分严重失衡配置。",
+      "summaryZh": "作者审计两份通过阻断检查的产品研究报告，由 LLM 审计与复核确认 46 个错误，其中 17 个足以影响读者行动。注入实验中，原检查捕获 629/691 个形式或存在性故障，仅捕获 3/2,862 个语义故障。",
+      "summaryEn": "Authors report 46 LLM-confirmed errors in two reports that passed blocking gates. Existing checks caught only 3 of 2,862 injected semantic faults.",
+      "whyItMattersZh": "适合重新审视 Agent 验收：为单位、比较方向和引用对应关系增加专项核验。研究只覆盖一个系统、六次运行和两份报告，错误判定也依赖 LLM 复核。",
       "tags": [
         "Agent 工程",
-        "评测"
+        "验收评测"
       ]
     },
     {
-      "title": "Policy Leases：让断网 Agent 在有效授权承诺内行动",
-      "url": "https://arxiv.org/abs/2612.41317",
+      "title": "GCL-MAD：沿冲突图定位需要验证的推理组件",
+      "url": "https://arxiv.org/abs/2612.41017",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "论文研究有时限、由授权方强制执行的策略承诺。在 720 次脚本工具提议模拟中，作者报告认证 92 次允许与 183 次拒绝，强制承诺条件下误授权为零；租约同时阻止了 78 次策略更新中的 13 次。",
-      "summaryEn": "Policy leases enforce time-bounded authority commitments. Authors report zero false authorizations in 720 scripted proposals, while leases block 13 of 78 attempted policy updates.",
-      "whyItMattersZh": "可借鉴过期即停止和授权预算机制；实验未使用 LLM、真实工具或生产 Agent，认证数量也不能直接等同于业务继续执行率。",
+      "summaryZh": "GCL-MAD 将多个角色的答案、假设和质疑组织成冲突图，仅验证保留边及其关联组件。作者在六个推理基准、两个模型上报告有竞争力的结果；GPT-5-mini 的 GPQA 净准确率提升为 5.80 个百分点。",
+      "summaryEn": "GCL-MAD verifies components linked by a conflict graph. Authors report a 5.80-point net GPQA accuracy gain with GPT-5-mini.",
+      "whyItMattersZh": "可借鉴可定位的验证路由与纠错记录。收益依赖冲突识别质量；部分任务提升有限，token 成本也未在所有配置下低于其他辩论方法。",
       "tags": [
         "Agent 工程",
-        "权限控制"
+        "推理验证"
       ]
     },
     {
-      "title": "Evalogy：从业务本体推导 Agent 测试及失败原因",
-      "url": "https://arxiv.org/abs/2612.40776",
+      "title": "RAG 查询改写：检索优化也会扩大知识暴露",
+      "url": "https://arxiv.org/abs/2612.40789",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "Evalogy 从结构、行为和治理本体按固定规则派生测试，并用确定性评分器定位失败。作者在 299 个探针上发现，36 次类别消融中有 23 次比随机移除丢失更多错误检测。",
-      "summaryEn": "Evalogy derives deterministic enterprise-agent tests from typed ontologies. Authors report 23 of 36 class ablations lose more fault detections than random removal on a 299-probe su",
-      "whyItMattersZh": "本体未描述的业务规则会成为测试盲区；给 Agent 提供本体的预注册实验未见相关收益，修复评分器后的提升属于事后探索结果，仍待独立确认。",
+      "summaryZh": "作者比较 Query2doc、HyDE、Iter-RetGen 与 RAG-Fusion，在四个知识领域、五个模型上观察到查询改写会扩大检索和生成阶段的知识泄漏；效果随模型和领域明显变化。",
+      "summaryEn": "Across four domains and five models, authors find query rewriting can amplify knowledge leakage in retrieval and generation, with variable effects.",
+      "whyItMattersZh": "上线改写策略时，应同时回归检索质量、权限过滤与输出泄漏。实验使用指定知识库和攻击设置，结论不能直接量化某个生产系统的泄漏概率。",
       "tags": [
-        "开源工具",
-        "Agent 评测"
+        "检索",
+        "RAG 工程"
       ]
     },
     {
-      "title": "KVM Computer Use：从外部操作无法安装软件的仪器电脑",
-      "url": "https://arxiv.org/abs/2612.40874",
+      "title": "MurdokuBench：同一谜题的文字与截图表现差距明显",
+      "url": "https://arxiv.org/abs/2612.41301",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "研究通过 IP-KVM 读取 HDMI、发送 USB 输入，在仪器电脑上无需安装软件。作者在三款仪器应用的 459 个基本单操作任务上报告 Claude Opus 5.5 成功率 94.2%–96.8%；任务生成和成功评判均使用 LLM。",
-      "summaryEn": "An IP-KVM agent operates instrument software through HDMI and USB. Authors report 94.2–96.8% success for Claude Opus 5.5 on 459 basic tasks graded by an LLM judge.",
-      "whyItMattersZh": "为封闭 GUI 提供接入路径；基本软件操作成绩尚不能说明真实仪器闭环实验可靠性，高层任务、实时控制、运行成本与独立验收仍需补齐。",
+      "summaryZh": "MurdokuBench 提供 1,000 道配对谜题及 60 道更大文字谜题。作者报告三个模型在配对文字接口上解出 98.1%–98.7%，截图接口为 47.3%–71.0%；模型自行转写的改善未达显著。",
+      "summaryEn": "Authors report 98.1–98.7% text versus 47.3–71.0% screenshot solve rates on paired puzzles. Self-transcription gains were not significant.",
+      "whyItMattersZh": "视觉 Agent 应把画面解析与任务求解分开验收，并检查转写是否保留原题解。准确文字描述是额外信息；事后分组分析不能证明转写错误与失败的因果关系。",
       "tags": [
         "Computer Use",
-        "Agent 工程"
+        "多模态评测"
+      ]
+    },
+    {
+      "title": "Parrot：同时搜索性能退化与输入保真度的测试组合",
+      "url": "https://arxiv.org/abs/2612.41227",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "Parrot 用双目标搜索寻找组合扰动下的性能与保真度权衡。作者在视觉、自然语言和代码生成的四个基准上报告最终 Pareto 前沿召回 98%–100%，惩罚后恢复成本为配置空间的 49%–78%。",
+      "summaryEn": "Parrot searches compositional robustness trade-offs. Authors report 98–100% final Pareto-front recall across four benchmarks and ten search seeds.",
+      "whyItMattersZh": "适合设计有限预算的鲁棒性回归；前沿召回是配置空间指标，不能当成业务成功率。保真度依赖所选代理指标，恢复成本也不能直接解释为端到端耗时。",
+      "tags": [
+        "AI Coding",
+        "鲁棒性测试"
+      ]
+    },
+    {
+      "title": "元认知提示：在简单序贯任务中调节探索时机",
+      "url": "https://arxiv.org/abs/2612.40806",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "作者在三个双臂设置中分析十个 LLM，发现原生推理常偏向当前价值最高的选择。显式引导置信度检查和行动调节，可促使较早探索并在后期转向利用；论文还测试了四臂与五臂任务。",
+      "summaryEn": "Across ten LLMs, authors find metacognitive prompts can shift bandit behavior toward earlier exploration and later exploitation.",
+      "whyItMattersZh": "可为工具选择或检索策略探索提供实验假设。当前证据限于多臂老虎机；收益依赖可靠价值估计，尚未证明可迁移到复杂 Coding Agent。",
+      "tags": [
+        "模型推理",
+        "决策评测"
       ]
     }
   ]
