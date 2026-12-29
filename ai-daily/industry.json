@@ -1,64 +1,76 @@
 {
-  "updatedAt": "2026-12-29T06:31:45+08:00",
+  "updatedAt": "2026-12-30T06:33:31+08:00",
   "news": [
     {
-      "title": "AWS Quick 在美国西部政务云上线自动化流程和带引用的研究报告",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
-      "source": "AWS Quick",
-      "summaryZh": "12 月 28 日 23:00，AWS 将 Quick Flows、研究功能和升级后的聊天智能体引入 GovCloud（美国西部）。用户可用自然语言创建定时流程。AWS 称 Quick 的数据和模型推理均留在该区域。",
-      "summaryEn": "AWS Quick adds scheduled flows, cited research and upgraded agents in GovCloud (US-West). Data and inference stay in the region.",
-      "whyItMattersZh": "使用 Microsoft 365 GCC High 的团队可接入 SharePoint，先核对报告引文与原文，再将周报设为定时任务。",
-      "tags": [
-        "政务云",
-        "智能体"
-      ]
-    },
-    {
-      "title": "Kiro 首次在 AWS JavaScript SDK 提供订阅与用量管理接口",
-      "url": "https://github.com/aws/aws-sdk-js-v3/releases/tag/v3.1198.0",
-      "source": "AWS SDK for JavaScript",
-      "summaryZh": "12 月 29 日 03:48，AWS SDK for JavaScript 3.1198.0 新增 Kiro Admin 客户端。管理员可为用户或用户组指定订阅档位，管理组织的额度池和用量上限。",
-      "summaryEn": "AWS SDK for JavaScript adds a Kiro Admin client for user and group subscriptions, credit pools and usage limits.",
-      "whyItMattersZh": "团队可把 Kiro 订阅分配接入入职流程，并在扩大试用范围前核查组织的额度设置。",
-      "tags": [
-        "AI编程",
-        "成本管理"
-      ]
-    },
-    {
-      "title": "llama.cpp 支持 MiniCPM-o 5.5 的文本和视觉推理",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
-      "source": "llama.cpp",
-      "summaryZh": "12 月 29 日 05:49，llama.cpp b13762 加入 MiniCPM-o 5.5 的文本和视觉支持。项目新增文本与视觉转换器，在 GGUF 工具中登记张量名和投影器类型，并为 mtmd 加入视觉支持。",
-      "summaryEn": "llama.cpp b13762 adds text and vision converters, GGUF metadata support and mtmd vision support for MiniCPM-o 5.5.",
-      "whyItMattersZh": "本地部署可分别测试纯文本和图片问答。此次发布说明仅确认这两类输入，音频能力需另行核实。",
-      "tags": [
-        "多模态",
-        "本地推理"
-      ]
-    },
-    {
-      "title": "Qwen Code 更改模型 ID 时同步迁移默认和备用模型配置",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "title": "Qwen Code 0.34.0 可在新子会话中执行已批准的计划",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
       "source": "Qwen Code",
-      "summaryZh": "12 月 28 日 11:28，Qwen Code 0.33.1 支持在 Web Shell 设置里直接修改上游模型 ID。后台会检查 ID 是否唯一，并一次性更新适用范围内的默认模型、备用列表和会话策略等引用。",
-      "summaryEn": "Qwen Code 0.33.1 lets users edit upstream model IDs in place and atomically migrates affected references after a uniqueness check.",
-      "whyItMattersZh": "模型服务商调整名称后，管理员可直接修改原条目，再用新会话和一次备用模型切换检查路由。",
+      "summaryZh": "Qwen Code 的 Web Shell 可将批准后的计划交给新子会话执行。服务端创建子会话时还可指定推理强度。",
+      "summaryEn": "Qwen Code can execute approved plans in fresh Web Shell sub-sessions. Its server also accepts reasoning effort when creating a sub-session.",
+      "whyItMattersZh": "把目标文件、不可改动的接口和验收命令写进计划，再检查执行会话能否独立完成任务。",
       "tags": [
         "AI编程",
-        "模型配置"
+        "Qwen"
       ]
     },
     {
-      "title": "OpenClaw 测试版修复共享网关切换账号后残留旧会话的问题",
-      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.3",
-      "source": "OpenClaw",
-      "summaryZh": "12 月 29 日 04:38，OpenClaw 发布 v2026.12.24-beta.3，调整共享网关的会话显示。重新连接时会清除上一个账号留存的聊天记录，新建会话界面只显示当前账号的近期会话。",
-      "summaryEn": "OpenClaw beta.3 clears the previous account’s saved chats on shared Gateway reconnect and limits recent sessions to the current account.",
-      "whyItMattersZh": "共用终端的团队可用两个测试账号交替登录，断开重连后检查近期会话列表是否仍显示前一个账号的标题。",
+      "title": "山西部署电力市场异常监测模型建设，覆盖交易申报和出清等环节",
+      "url": "https://www.nea.gov.cn/20261229/3adeec10fbee4ffbb07bcabae3c5fde1/c.html",
+      "source": "国家能源局",
+      "summaryZh": "国家能源局披露，山西能源监管办已部署复杂异常行为监测模型建设。市场运营机构需围绕交易申报、出清和调度等环节设计场景，监管办计划按季度跟踪线索核实和处置情况。",
+      "summaryEn": "Shanxi energy regulators outlined plans for anomaly detection in electricity markets, including bidding, clearing and dispatch.",
+      "whyItMattersZh": "监测系统可为每条预警保留触发指标、核实结论和处置记录，便于季度复盘时区分误报与已确认异常。",
       "tags": [
-        "测试版",
-        "账号隔离"
+        "行业应用",
+        "电力监管"
+      ]
+    },
+    {
+      "title": "llama.cpp 预发布版为 Spark-X2.6 增加专用对话模板",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13801",
+      "source": "llama.cpp",
+      "summaryZh": "llama.cpp 在预发布构建 b13801 中加入 Spark-X2.6 对话模板。新模板支持高低两档推理指令和紧凑的工具调用 JSON，加载器也能识别 36 层的 4B 模型标签。",
+      "summaryEn": "llama.cpp prerelease b13801 adds a Spark-X2.6 chat template with reasoning effort instructions and compact tool JSON.",
+      "whyItMattersZh": "使用同一组工具调用分别测试两档推理设置，检查生成参数能否被现有解析器正确读取。",
+      "tags": [
+        "开源推理",
+        "Spark"
+      ]
+    },
+    {
+      "title": "OpenClaw 修复离线消息重连后遇到忙碌会话时报错的问题",
+      "url": "https://docs.openclaw.ai/releases/2026.12.23",
+      "source": "OpenClaw",
+      "summaryZh": "OpenClaw 发布 2026.12.23 正式版，调整网页端离线消息的重试时机。重连时若会话仍忙，消息会继续排队，等会话报告空闲后再尝试发送。",
+      "summaryEn": "OpenClaw keeps offline messages queued when reconnecting to a busy chat and can retry once the chat is idle.",
+      "whyItMattersZh": "可在长任务期间断网并追加指令，重连后核对发送顺序和次数，检查用户手动重发是否造成重复任务。",
+      "tags": [
+        "智能体",
+        "OpenClaw"
+      ]
+    },
+    {
+      "title": "Vercel AI SDK 7.1.22 降低回放工具审批记录的查找开销",
+      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
+      "source": "Vercel AI SDK",
+      "summaryZh": "Vercel 更新了界面消息流中的工具审批回放逻辑。processUIMessageStream 为工具消息片段建立索引，避免查找成本随记录数量呈平方增长。",
+      "summaryEn": "AI SDK 7.1.22 indexes tool parts to avoid quadratic lookups during tool approval replay.",
+      "whyItMattersZh": "用包含多轮审批的长对话测量刷新后的回放耗时，并核对每项批准或拒绝是否仍对应原工具调用。",
+      "tags": [
+        "AI开发",
+        "SDK"
+      ]
+    },
+    {
+      "title": "Amazon EC2 允许按组织和组织单元管理可用镜像",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
+      "source": "AWS",
+      "summaryZh": "EC2 的 Allowed AMIs 现在可以按组织或组织单元筛选机器镜像。在指定区域开启标记后，新建镜像会记录所属账户的组织路径，共享后仍保留该路径。",
+      "summaryEn": "EC2 Allowed AMIs now supports organizations and organizational units. New images can carry their owner’s organization path across sharing.",
+      "whyItMattersZh": "跨账户部署推理服务时，可按构建团队所属组织单元放行镜像。切换规则前应单独检查旧镜像是否有路径标记。",
+      "tags": [
+        "AWS",
+        "云服务"
       ]
     }
   ]
