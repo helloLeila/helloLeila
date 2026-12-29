@@ -1,76 +1,64 @@
 {
-  "updatedAt": "2026-12-28T17:59:02+08:00",
+  "updatedAt": "2026-12-29T18:00:37+08:00",
   "news": [
     {
-      "title": "All Gates Green：自动检查通过后仍可能留下关键事实错误",
-      "url": "https://arxiv.org/abs/2612.40769",
+      "title": "ATLAS-Scope：在工具执行前核验记忆派生的参数权限",
+      "url": "https://arxiv.org/abs/2612.40629",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "作者审计两份通过阻断检查的产品研究报告，由 LLM 审计与复核确认 46 个错误，其中 17 个足以影响读者行动。注入实验中，原检查捕获 629/691 个形式或存在性故障，仅捕获 3/2,862 个语义故障。",
-      "summaryEn": "Authors report 46 LLM-confirmed errors in two reports that passed blocking gates. Existing checks caught only 3 of 2,862 injected semantic faults.",
-      "whyItMattersZh": "适合重新审视 Agent 验收：为单位、比较方向和引用对应关系增加专项核验。研究只覆盖一个系统、六次运行和两份报告，错误判定也依赖 LLM 复核。",
+      "summaryZh": "作者提出参数级授权凭据，将记忆中的信息与可执行授权分开，并约束摘要、合并和重放过程中的权限扩张。十个模型与数据集组合上，作者报告平均未授权工具调用成功率 0.84%，正常任务成功率 95.56%。",
+      "summaryEn": "ATLAS-Scope checks argument-level authorization before tool execution. Authors report 0.84% average unauthorized-call success and 95.56% benign task success across ten panels.",
+      "whyItMattersZh": "可借鉴到持久记忆 Agent：保留授权来源、有效期和调用时状态。实验使用沙箱状态机与模拟工具；澄清恢复是模拟上界，迁移实验不等于真实服务端到端验证。",
       "tags": [
         "Agent 工程",
-        "验收评测"
+        "记忆权限"
       ]
     },
     {
-      "title": "GCL-MAD：沿冲突图定位需要验证的推理组件",
-      "url": "https://arxiv.org/abs/2612.41017",
+      "title": "Titrate：按允许误差动态决定 Agent 评测量",
+      "url": "https://arxiv.org/abs/2612.40453",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "GCL-MAD 将多个角色的答案、假设和质疑组织成冲突图，仅验证保留边及其关联组件。作者在六个推理基准、两个模型上报告有竞争力的结果；GPT-5-mini 的 GPQA 净准确率提升为 5.80 个百分点。",
-      "summaryEn": "GCL-MAD verifies components linked by a conflict graph. Authors report a 5.80-point net GPQA accuracy gain with GPT-5-mini.",
-      "whyItMattersZh": "可借鉴可定位的验证路由与纠错记录。收益依赖冲突识别质量；部分任务提升有限，token 成本也未在所有配置下低于其他辩论方法。",
-      "tags": [
-        "Agent 工程",
-        "推理验证"
-      ]
-    },
-    {
-      "title": "RAG 查询改写：检索优化也会扩大知识暴露",
-      "url": "https://arxiv.org/abs/2612.40789",
-      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "作者比较 Query2doc、HyDE、Iter-RetGen 与 RAG-Fusion，在四个知识领域、五个模型上观察到查询改写会扩大检索和生成阶段的知识泄漏；效果随模型和领域明显变化。",
-      "summaryEn": "Across four domains and five models, authors find query rewriting can amplify knowledge leakage in retrieval and generation, with variable effects.",
-      "whyItMattersZh": "上线改写策略时，应同时回归检索质量、权限过滤与输出泄漏。实验使用指定知识库和攻击设置，结论不能直接量化某个生产系统的泄漏概率。",
-      "tags": [
-        "检索",
-        "RAG 工程"
-      ]
-    },
-    {
-      "title": "MurdokuBench：同一谜题的文字与截图表现差距明显",
-      "url": "https://arxiv.org/abs/2612.41301",
-      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "MurdokuBench 提供 1,000 道配对谜题及 60 道更大文字谜题。作者报告三个模型在配对文字接口上解出 98.1%–98.7%，截图接口为 47.3%–71.0%；模型自行转写的改善未达显著。",
-      "summaryEn": "Authors report 98.1–98.7% text versus 47.3–71.0% screenshot solve rates on paired puzzles. Self-transcription gains were not significant.",
-      "whyItMattersZh": "视觉 Agent 应把画面解析与任务求解分开验收，并检查转写是否保留原题解。准确文字描述是额外信息；事后分组分析不能证明转写错误与失败的因果关系。",
-      "tags": [
-        "Computer Use",
-        "多模态评测"
-      ]
-    },
-    {
-      "title": "Parrot：同时搜索性能退化与输入保真度的测试组合",
-      "url": "https://arxiv.org/abs/2612.41227",
-      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "Parrot 用双目标搜索寻找组合扰动下的性能与保真度权衡。作者在视觉、自然语言和代码生成的四个基准上报告最终 Pareto 前沿召回 98%–100%，惩罚后恢复成本为配置空间的 49%–78%。",
-      "summaryEn": "Parrot searches compositional robustness trade-offs. Authors report 98–100% final Pareto-front recall across four benchmarks and ten search seeds.",
-      "whyItMattersZh": "适合设计有限预算的鲁棒性回归；前沿召回是配置空间指标，不能当成业务成功率。保真度依赖所选代理指标，恢复成本也不能直接解释为端到端耗时。",
+      "summaryZh": "Titrate 利用历史 Agent 的完整记录校准选题与停止规则。作者在六个基准上，以四个百分点容差获得 91%–97% 的随机划分覆盖率；在两个重复运行基准上，近似误差下减少约 20% 的执行次数。",
+      "summaryEn": "Titrate calibrates adaptive task selection and stopping against historical agents. Authors report 91–97% coverage at a four-point tolerance and about 20% fewer reruns on two benchm",
+      "whyItMattersZh": "适合预算有限的 Coding Agent 回归，但新 Agent 分布变化会破坏校准；执行次数也不等于费用，SWE-bench 的 18% 任务曾占 22% 账单。正式风险界属于论文单列的 conformal 版本。",
       "tags": [
         "AI Coding",
-        "鲁棒性测试"
+        "评测成本"
       ]
     },
     {
-      "title": "元认知提示：在简单序贯任务中调节探索时机",
-      "url": "https://arxiv.org/abs/2612.40806",
+      "title": "KVSteer：按完整配置优化 MoE 的混合精度 KV 缓存",
+      "url": "https://arxiv.org/abs/2612.40477",
       "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
-      "summaryZh": "作者在三个双臂设置中分析十个 LLM，发现原生推理常偏向当前价值最高的选择。显式引导置信度检查和行动调节，可促使较早探索并在后期转向利用；论文还测试了四臂与五臂任务。",
-      "summaryEn": "Across ten LLMs, authors find metacognitive prompts can shift bandit behavior toward earlier exploration and later exploitation.",
-      "whyItMattersZh": "可为工具选择或检索策略探索提供实验假设。当前证据限于多臂老虎机；收益依赖可靠价值估计，尚未证明可迁移到复杂 Coding Agent。",
+      "summaryZh": "作者发现局部 KV 误差改善未必带来端到端收益，精度变化还会影响专家路由。KVSteer 在固定缓存预算下交换层组精度，利用功能反馈、前缀复用和候选淘汰搜索；作者在六个稀疏 MoE 模型上报告更低平均 KL 散度。",
+      "summaryEn": "KVSteer searches complete mixed-precision KV configurations under fixed budgets. Authors report lower average KL divergence across six sparse MoE models.",
+      "whyItMattersZh": "部署压缩策略应同时检查输出分布和任务分数。论文的 3.31 倍加速针对搜索中的前向计算，不能直接当成线上 token 吞吐提升；配置仍需目标模型和负载校准。",
       "tags": [
-        "模型推理",
-        "决策评测"
+        "模型部署",
+        "KV Cache"
+      ]
+    },
+    {
+      "title": "SCTC：让 Coding Agent 编译可复用的视觉控制器",
+      "url": "https://arxiv.org/abs/2612.40577",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "SCTC 将任务编译为状态与记忆、视觉编码器、控制策略三个模块，测试时冻结程序。作者报告 Craftax 专家程序与直接调用 Astra 的平均回报接近，单回合运行时间约缩短 70 倍，并演示局部更新视觉编码器。",
+      "summaryEn": "SCTC compiles reusable visual controllers with separate state, encoder and policy modules. Authors report roughly 70× shorter Craftax episode runtime at similar mean return.",
+      "whyItMattersZh": "适合重复执行、目标稳定的自动化；开发成本需要多次执行摊销。证据限游戏和模拟操作，同一 Agent 每种条件仅两到三次构建；12 月 26 日 v2 仅更新作者元数据。",
+      "tags": [
+        "AI Coding",
+        "视觉控制"
+      ]
+    },
+    {
+      "title": "TraceCraft：用可执行环境生成并细查 Agent 训练轨迹",
+      "url": "https://arxiv.org/abs/2612.40269",
+      "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+      "summaryZh": "TraceCraft 将场景、用户模拟器和可执行环境组合，用规则、模型评估及领域不变量筛选轨迹。作者在四类环境来源上保留超过 8,000 条轨迹、90,000 个可训练助手轮次，报告 Qwen3-4B 与 8B 的四基准平均分提高。",
+      "summaryEn": "TraceCraft synthesizes executable agent interactions and applies layered verification. Authors retain over 8,000 trajectories and 90,000 assistant turns, reporting gains for Qwen3-",
+      "whyItMattersZh": "数据筛选应检查步骤质量与任务难度分布。初步消融中，加入整条轨迹的模型验证反使平均表现下降 5.45 个百分点；作者将其解释为潜在选择偏差，长任务与环境扩展仍待解决。",
+      "tags": [
+        "Agent 训练",
+        "合成数据"
       ]
     }
   ]
