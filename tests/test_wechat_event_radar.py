@@ -119,7 +119,9 @@ class WechatEventRadarTests(unittest.TestCase):
     def test_empty_catalog_payload_is_honest_without_ai_or_feed_urls(self):
         fetcher = load_fetch_module()
         config = {"sources": [{"id": "named-only", "name": "仅有名称", "feedUrl": "", "enabled": False}], "manualArticleUrls": []}
-        payload = fetcher.build_payload(config, now="2026-08-20T07:00:00+08:00", previous={}, verified_events=[])
+        # A name alone can trigger discovery even when the feed is disabled.
+        with patch.object(fetcher, "discover_source_candidates", return_value=([], "not-found")):
+            payload = fetcher.build_payload(config, now="2026-08-20T07:00:00+08:00", previous={}, verified_events=[])
 
         self.assertEqual(payload["status"], "empty")
         self.assertEqual(payload["sourceStats"]["cataloged"], 1)
@@ -168,6 +170,18 @@ class WechatEventRadarTests(unittest.TestCase):
             ],
         )
 
+    @patch.dict("os.environ", WECHAT_BROWSER_DISCOVERY="0")
+    def test_discovery_reports_unavailable_when_all_searches_fail(self):
+        fetcher = load_fetch_module()
+        source = {"id": "source", "name": "示例公众号", "discoveryStatus": "pending"}
+        with patch.object(fetcher, "fetch_text", side_effect=URLError("offline")) as search:
+            candidates, status = fetcher.discover_source_candidates(source)
+
+        self.assertGreater(search.call_count, 1)
+        self.assertEqual(candidates, [])
+        self.assertEqual(status, "unavailable")
+
+    @patch.dict("os.environ", WECHAT_BROWSER_DISCOVERY="0")
     def test_discovery_falls_back_after_malformed_rss(self):
         fetcher = load_fetch_module()
         responses = iter([
