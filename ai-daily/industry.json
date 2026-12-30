@@ -1,76 +1,64 @@
 {
-  "updatedAt": "2026-12-30T06:33:31+08:00",
+  "updatedAt": "2026-12-31T06:30:00+08:00",
   "news": [
     {
-      "title": "Qwen Code 0.34.0 可在新子会话中执行已批准的计划",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "title": "小米发布 Xiaomi-Robotics-2，两台机器人连续折盒 20 小时",
+      "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+      "source": "小米机器人",
+      "summaryZh": "小米披露，两台搭载新模型的机器人在汽车工厂连续自主作业 20 小时，共折好 3294 个盒子。遇到来料偏移或视野遮挡时，模型可以实时调整运动轨迹，纠正抓取偏差。",
+      "summaryEn": "Xiaomi reports that two robots running Xiaomi-Robotics-2 folded 3,294 boxes together over 20 continuous hours at its EV factory. The model adjusts trajectories in real time.",
+      "whyItMattersZh": "评估其他产线时，应按工位记录每小时合格件数、卡料次数和人工接管时间。两台设备的合计产量不能直接当作单机速度。",
+      "tags": [
+        "机器人",
+        "工业AI"
+      ]
+    },
+    {
+      "title": "Qwen Code 0.35.0 开放多会话协作实验功能",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
       "source": "Qwen Code",
-      "summaryZh": "Qwen Code 的 Web Shell 可将批准后的计划交给新子会话执行。服务端创建子会话时还可指定推理强度。",
-      "summaryEn": "Qwen Code can execute approved plans in fresh Web Shell sub-sessions. Its server also accepts reasoning effort when creating a sub-session.",
-      "whyItMattersZh": "把目标文件、不可改动的接口和验收命令写进计划，再检查执行会话能否独立完成任务。",
+      "summaryZh": "Qwen Code 在 Web Shell 增加 Swarm 实时面板，由后台服务协调多个会话。experimental.swarm 默认关闭，修改后无需重启后台服务。Managed Agent 还可中断当前模型输出，立即发送排队中的消息。",
+      "summaryEn": "Qwen Code 0.35.0 adds daemon-led multi-session orchestration and a live Swarm panel. The experimental feature is off by default and can be enabled without restarting the daemon.",
+      "whyItMattersZh": "可让两个会话分别排查实现与测试，再临时变更需求，检查各会话收到新指令的时间和已写入的文件。",
       "tags": [
         "AI编程",
-        "Qwen"
+        "智能体"
       ]
     },
     {
-      "title": "山西部署电力市场异常监测模型建设，覆盖交易申报和出清等环节",
-      "url": "https://www.nea.gov.cn/20261229/3adeec10fbee4ffbb07bcabae3c5fde1/c.html",
-      "source": "国家能源局",
-      "summaryZh": "国家能源局披露，山西能源监管办已部署复杂异常行为监测模型建设。市场运营机构需围绕交易申报、出清和调度等环节设计场景，监管办计划按季度跟踪线索核实和处置情况。",
-      "summaryEn": "Shanxi energy regulators outlined plans for anomaly detection in electricity markets, including bidding, clearing and dispatch.",
-      "whyItMattersZh": "监测系统可为每条预警保留触发指标、核实结论和处置记录，便于季度复盘时区分误报与已确认异常。",
+      "title": "阿里云百炼支持在实时转写中区分发言人",
+      "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "source": "阿里云百炼",
+      "summaryZh": "百炼北京地域的 Qwen-Audio-4-ASR-Streaming 新增可选的实时分角色转写。开启后，增量文本带有说话人标识。模型也支持识别多人重叠发言。",
+      "summaryEn": "Alibaba Cloud lists optional real-time speaker labels for Qwen-Audio-4-ASR-Streaming in Beijing. The model also supports overlapping speech.",
+      "whyItMattersZh": "会议助手可按发言人整理待办。测试时应单独统计插话片段中发言人标错的比例，避免把承诺分配给错误的人。",
       "tags": [
-        "行业应用",
-        "电力监管"
+        "云服务",
+        "语音识别"
       ]
     },
     {
-      "title": "llama.cpp 预发布版为 Spark-X2.6 增加专用对话模板",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13801",
+      "title": "国家网信办公布第二十批境内深度合成服务算法备案信息",
+      "url": "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm",
+      "source": "国家网信办",
+      "summaryZh": "国家网信办公布第二十批备案信息，具体条目可通过互联网信息服务算法备案系统查询。公告重申，具有舆论属性或者社会动员能力的深度合成服务提供者须履行备案、变更和注销手续，技术支持者应参照履行。",
+      "summaryEn": "China’s cyberspace regulator published the twentieth batch of domestic deep synthesis algorithm filings and reiterated the obligations of covered providers and technical supporters",
+      "whyItMattersZh": "接入第三方生成服务时，可在备案系统核对算法名称和备案主体，并在供应商或服务版本变更时复查。",
+      "tags": [
+        "监管",
+        "深度合成"
+      ]
+    },
+    {
+      "title": "llama.cpp 预发布版为 HY4 Flash 加入原生 DFly2 推测解码支持",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841",
       "source": "llama.cpp",
-      "summaryZh": "llama.cpp 在预发布构建 b13801 中加入 Spark-X2.6 对话模板。新模板支持高低两档推理指令和紧凑的工具调用 JSON，加载器也能识别 36 层的 4B 模型标签。",
-      "summaryEn": "llama.cpp prerelease b13801 adds a Spark-X2.6 chat template with reasoning effort instructions and compact tool JSON.",
-      "whyItMattersZh": "使用同一组工具调用分别测试两档推理设置，检查生成参数能否被现有解析器正确读取。",
+      "summaryZh": "llama.cpp 在预发布构建 b13841 中为 HY4 Flash 加入原生 DFly2 候选生成路径。临时候选块与目标模型缓存分开存放，验证器负责回滚。多个并发请求可以批量生成候选。",
+      "summaryEn": "The llama.cpp b13841 prerelease adds native DFly2 drafting for HY4 Flash. Temporary blocks stay outside the target cache and the verifier handles rollback.",
+      "whyItMattersZh": "用相同的提示词分别跑单请求和多并发，记录候选接受率、生成速度和显存峰值，再判断是否启用。",
       "tags": [
-        "开源推理",
-        "Spark"
-      ]
-    },
-    {
-      "title": "OpenClaw 修复离线消息重连后遇到忙碌会话时报错的问题",
-      "url": "https://docs.openclaw.ai/releases/2026.12.23",
-      "source": "OpenClaw",
-      "summaryZh": "OpenClaw 发布 2026.12.23 正式版，调整网页端离线消息的重试时机。重连时若会话仍忙，消息会继续排队，等会话报告空闲后再尝试发送。",
-      "summaryEn": "OpenClaw keeps offline messages queued when reconnecting to a busy chat and can retry once the chat is idle.",
-      "whyItMattersZh": "可在长任务期间断网并追加指令，重连后核对发送顺序和次数，检查用户手动重发是否造成重复任务。",
-      "tags": [
-        "智能体",
-        "OpenClaw"
-      ]
-    },
-    {
-      "title": "Vercel AI SDK 7.1.22 降低回放工具审批记录的查找开销",
-      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
-      "source": "Vercel AI SDK",
-      "summaryZh": "Vercel 更新了界面消息流中的工具审批回放逻辑。processUIMessageStream 为工具消息片段建立索引，避免查找成本随记录数量呈平方增长。",
-      "summaryEn": "AI SDK 7.1.22 indexes tool parts to avoid quadratic lookups during tool approval replay.",
-      "whyItMattersZh": "用包含多轮审批的长对话测量刷新后的回放耗时，并核对每项批准或拒绝是否仍对应原工具调用。",
-      "tags": [
-        "AI开发",
-        "SDK"
-      ]
-    },
-    {
-      "title": "Amazon EC2 允许按组织和组织单元管理可用镜像",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
-      "source": "AWS",
-      "summaryZh": "EC2 的 Allowed AMIs 现在可以按组织或组织单元筛选机器镜像。在指定区域开启标记后，新建镜像会记录所属账户的组织路径，共享后仍保留该路径。",
-      "summaryEn": "EC2 Allowed AMIs now supports organizations and organizational units. New images can carry their owner’s organization path across sharing.",
-      "whyItMattersZh": "跨账户部署推理服务时，可按构建团队所属组织单元放行镜像。切换规则前应单独检查旧镜像是否有路径标记。",
-      "tags": [
-        "AWS",
-        "云服务"
+        "推理优化",
+        "开源"
       ]
     }
   ]
