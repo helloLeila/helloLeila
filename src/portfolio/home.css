@@ -163,10 +163,12 @@ nav a,
 nav a[aria-current]::after {
   display: none;
 }
-/* Keep Latin label widths stable as the reading position changes. */
-header[data-active="top"] nav:lang(en) a[aria-current] {
-  font-weight: 500;
-  -webkit-text-stroke: 0.025em currentColor;
+/* Thicken the active label without changing letter widths as the selection moves. */
+@supports (-webkit-text-stroke: 1px currentColor) {
+  header nav a[aria-current] {
+    font-weight: 500;
+    -webkit-text-stroke: 0.032em currentColor;
+  }
 }
 .tools {
   gap: 17px;

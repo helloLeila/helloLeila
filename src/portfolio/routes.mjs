@@ -4,9 +4,9 @@ import { featured } from "./featured.js";
 export const sections = [
   ["top", "首页", "Home"],
   ["projects", "项目", "Projects", "Work"],
-  ["open-source", "开源", "OSS"],
+  ["open-source", "开源贡献", "OSS"],
   ["work", "工作流", "Workflows", "Flow"],
-  ["daily", "每日精选", "Daily picks", "Picks"],
+  ["daily", "AI 日报", "Daily picks", "Picks"],
   ["blog", "文章", "Posts"],
   ["research", "研究", "Research"],
   ["about", "关于我", "About"],

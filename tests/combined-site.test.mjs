@@ -420,17 +420,18 @@ test("each navigation link opens its own page, including direct and legacy URLs"
   assert.equal(page("#career"), "about");
   assert.equal(pageTitle("#case/knowledge", true), "KnowledgeAgenticRAG · Leila");
   assert.equal(pageTitle("#knowledge", false), "项目 · Leila");
+  assert.equal(pageTitle("#open-source", false), "开源贡献 · Leila");
 });
 
 test("daily picks has a single navigation entry and handles the old archive URLs", () => {
   assert.deepEqual(
     sections.filter(([key]) => key === "daily" || key === "live-news"),
-    [["daily", "每日精选", "Daily picks", "Picks"]],
+    [["daily", "AI 日报", "Daily picks", "Picks"]],
   );
   for (const hash of ["#daily", "#daily-picks", "#live-news", "#feed", "#radar", "#section-coverage"]) {
     assert.equal(normalize(hash), "#daily");
     assert.equal(pageFor(normalize(hash)), "daily");
-    assert.equal(pageTitle(normalize(hash), false), "每日精选 · Leila");
+    assert.equal(pageTitle(normalize(hash), false), "AI 日报 · Leila");
   }
   assert.equal(workflows.find(({ id }) => id === "briefs").link, "#daily");
 });
