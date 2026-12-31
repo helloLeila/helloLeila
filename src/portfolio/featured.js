@@ -3,13 +3,33 @@ export const featured = [
   {
     ...projects[0],
     short: ["企业知识助手", "Knowledge"],
+    tags: [...projects[0].tags, "FastAPI", "Milvus", "PostgreSQL", "Vue 3"],
     summary: [
-      "员工问「深圳出差一晚能报多少」，紧接着又说「那就帮我订」。我用 FastAPI 和 LangGraph 把这两步接在同一段对话里。查制度时先按员工权限筛选文档，合并关键词和向量检索的结果，再按原问题重排。",
-      "An employee asks about the lodging cap in Shenzhen, then asks to book a trip. I used FastAPI and LangGraph to keep both steps in one conversation. Retrieval filters by access, merges lexical and vector hits and reranks against the original question.",
+      "我基于 FastAPI 和 LangGraph 构建了企业办公智能体。系统结合多轮对话识别意图，支持制度问答、人事薪酬查询、差旅预订、联网检索与文稿生成。前端通过 SSE 实时展示执行进度、正文和引用来源。",
+      "I built an enterprise assistant with FastAPI and LangGraph. It uses conversation history to route requests to policy search, HR and payroll services, travel booking, web search or document drafting. The Vue client streams progress, responses and citations over SSE.",
     ],
-    story: [
-      "最容易出错的是金额和下单时机。示例制度规定上限为 500 元，草稿却报 800 元，即使引用页码正确也要清空重写。进入预订后，系统先保存进度，等用户确认再恢复，用同一个幂等键约束重复提交。",
-      "A draft quoting ¥800 against a ¥500 policy must be rewritten even if the page number is correct. Booking pauses at a checkpoint and resumes after confirmation, with an idempotency key to prevent duplicate orders.",
+    capabilities: [
+      {
+        title: ["制度问答", "Policy questions"],
+        text: [
+          "系统按访问权限（ACL）和文档版本筛选资料，通过 RRF 融合 BM25 与 Milvus 向量检索结果。重排后还原完整条款和表头，标注原文页码。引用或关键数值核验失败时，模型根据反馈重写，达到重试上限后拒答。",
+          "Access and version filters limit the search scope. Reciprocal rank fusion combines BM25 and Milvus results. After reranking, the system restores full clauses, table headers and page numbers. Failed citation or numeric checks trigger a rewrite. If retries run out, the assistant declines to answer.",
+        ],
+      },
+      {
+        title: ["业务办理", "Business operations"],
+        text: [
+          "人事薪酬查询先校验访问权限，再按角色对敏感字段脱敏。差旅服务从制度原文提取限额，拦截超预算申请。需要审批时，LangGraph 通过检查点保存进度，获批后恢复执行并携带幂等键提交订单。",
+          "HR and payroll queries require authorization and mask sensitive fields by role. The travel service checks budgets against limits in the retrieved policy. When approval is required, LangGraph saves a checkpoint, resumes on approval and submits the order with an idempotency key.",
+        ],
+      },
+      {
+        title: ["任务编排", "Task orchestration"],
+        text: [
+          "后端校验模型拟定的计划与工具权限，按任务依赖图（DAG）并行执行独立步骤。缺少参数时暂停任务，待用户补齐后恢复。起草申请所需的条款不全时，系统最多调整两次检索计划，仍缺依据则停止起草。",
+          "The backend validates the model’s plan and tool permissions, then runs independent steps in parallel using a DAG. Tasks pause for missing inputs and resume once supplied. If a draft lacks required policy evidence, the agent can replan the search twice before stopping.",
+        ],
+      },
     ],
   },
   {
@@ -28,19 +48,52 @@ export const featured = [
     id: "flowdesk",
     name: ["智慧流程管理巡检平台", "Workflow management & inspection"],
     short: ["流程巡检", "FlowDesk"],
-    tags: ["React", "TypeScript", "Vite", "CSS Grid", "Canvas 2D", "Lucide React", "Node.js", "SQLite"],
+    tagGroups: [
+      {
+        label: ["企业项目", "Enterprise"],
+        tags: ["Spring Boot", "Java", "MySQL", "Redis", "Docker"],
+      },
+      {
+        label: ["FlowDesk"],
+        tags: ["Node.js", "SQLite", "React", "TypeScript", "Vite", "CSS Grid"],
+      },
+    ],
     url: "https://47.115.33.37/flowdesk/",
     summary: [
-      "以设备采购为例，申请因为缺预算清单被退回。申请人补齐材料时，部门刚好换了审批人，还发布了新版模板。这张单该回到谁的待办里？我在 FlowDesk 里把流程模板、工单实例和办理记录分开，工单发起时就记下当时的版本和审批节点。",
-      "A purchase request comes back for a budget sheet. Before the applicant resubmits, the department changes reviewers and publishes a new template. In FlowDesk I separated templates, tickets and action history. Each ticket keeps the version and steps it started with.",
+      "FlowDesk 面向企业流程管理与巡检，按审批节点分析工单积压情况，按业务流程组织咨询帖与应答记录。",
+      "FlowDesk tracks backlogs at each approval step and organizes staff questions and responses by business process.",
     ],
-    story: [
-      "巡检时，我先从工单统计找出积压的节点，再沿记录查看退回原因、当前处理人和办理时限。转发只改变这一环节的处理人，原处理人随即失去办理权限。两个窗口同时提交时，服务端校验版本号，提示后提交的人先核对最新状态。",
-      "I use queue counts to find a bottleneck, then inspect its return reason, assignee and deadline. Reassignment transfers action rights at the current step. If two windows submit at once, the server checks the revision and asks the second reviewer to reconcile the change.",
+    highlights: [
+      {
+        title: ["FlowDesk · 流程巡检与协作", "FlowDesk · Workflow monitoring"],
+        points: [
+          [
+            "看板按审批节点统计待办量、超时量和平均等待时长。巡检人员定位积压节点后，可查看工单的当前处理人和办理时限，结合流转记录核对退回原因。",
+            "The dashboard shows pending and overdue tickets and average wait times at each approval step. Reviewers can locate a backlog, check a ticket’s assignee and deadline, and see why it was returned.",
+          ],
+          [
+            "员工可按流程检索历史问答，也可关联流程发帖并指定应答人。帖子审核通过后自动进入应答人的待办列表，发帖人可在原帖追问并评价答复。",
+            "Staff can search past discussions by workflow or link a new question to a workflow and choose a respondent. Once approved, the post appears in the respondent’s inbox. The author can follow up and rate the reply in the same thread.",
+          ],
+        ],
+      },
+      {
+        title: ["企业项目 · 决策事项管理", "Enterprise project · Decision management"],
+        points: [
+          [
+            "负责 3 个模块共 7 项功能的前端开发与接口联调，涵盖两级待办审批和决策事项进度跟踪。设计并实现稽核分析看板，汇总展示 8 项稽核指标。",
+            "I built the front end and integrated APIs for seven features across three modules, including two levels of approval and progress tracking. I also designed and built a dashboard that tracks eight audit metrics.",
+          ],
+          [
+            "参与开发历史项目复核流程。项目经理核实并补录决策标记后，关联会议与议题，逐级提交审批。申请被退回时，可按审批意见修改并重新提交。",
+            "I helped build a review workflow for past projects. Project managers can verify and flag prior decisions, link projects to meetings and agenda items, and route them for approval. They can revise and resubmit returned records.",
+          ],
+        ],
+      },
     ],
     design: [
-      "我把流程中心、待办和工单统计连到同一份工单记录。发布模板时生成新版本，已经发起的申请沿用原节点。申请退回后，申请人补充说明并重新提交。审批人可以转发当前任务，后续的预算复核和终审仍按原顺序执行。",
-      "The catalog, inbox and dashboard share a ticket record. New templates affect new tickets. The applicant can resubmit a returned ticket, and a new assignee can take over the current step without bypassing the budget or final review.",
+      "流程中心、待办列表与巡检统计共用同一份工单记录。以设备采购为例，申请退回补件期间如遇模板更新，重新提交后仍由原审批人初审。任务转发仅变更当前节点的办理人，后续预算复核与终审顺序保持不变。",
+      "The workflow catalog, inbox and dashboard share a ticket record. If a purchase request comes back for a missing budget sheet, the original reviewer still gets the resubmission even if the template changed in the meantime. Reassigning the current step leaves the budget and final reviews in their original order.",
     ],
     boundary: [
       "服务端从登录会话确定操作者，在 SQLite 写事务内检查角色、节点归属和 revision。看得到历史记录的参与者也可能没有当前办理权。无权办理返回 403，版本冲突返回 409 和当前账号可见的最新状态，前端保留核对和重试的机会。",

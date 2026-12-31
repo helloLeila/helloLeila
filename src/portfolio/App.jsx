@@ -632,14 +632,7 @@ export default function App() {
         ))}
       </main>
       <footer className={showSites ? "wrap with-sites" : "wrap"} id="contact">
-        {showSites && (
-          <>
-            <FooterSites t={t} />
-            <span className="footer-motto">
-              {t("保持专注，保持好奇。", "Stay focused. Stay curious.")}
-            </span>
-          </>
-        )}
+        {showSites && <FooterSites t={t} />}
         <Signature t={t} />
         <a
           href={account + "helloLeila/issues/new"}
@@ -648,7 +641,10 @@ export default function App() {
         >
           {t("GitHub 公开留言", "Leave a public note on GitHub")}
         </a>
-        <a href={pageTop}>{t("回到顶部", "Back to top")}</a>
+        <a className="back-to-top" href={pageTop}>
+          {t("回到顶部", "Back to top")}
+          <Icon name="up" size={20} />
+        </a>
       </footer>
     </div>
   );

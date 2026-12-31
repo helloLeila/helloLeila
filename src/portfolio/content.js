@@ -151,7 +151,7 @@ export const workflowGroups = [
     items: [
       {
         id: "anki", icon: "layers",
-        title: ["沙拉查词与 Anki 同步", "Saladict vocabulary + Anki add-on sync"],
+        title: ["沙拉查词与 Anki 同步插件", "Saladict vocabulary + Anki add-on sync"],
         headline: ["沙拉浏览器查词与 Anki 增量同步", "Saladict and incremental sync with Anki"],
         chapters: [
           { start: 0, label: ["划词收藏", "Save"] },

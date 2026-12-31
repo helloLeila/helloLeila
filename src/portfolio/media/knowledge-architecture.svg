@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" width="100%" height="auto" role="graphics-document img" aria-labelledby="title desc"><title id="title">KnowledgeAgenticRAG · 系统架构</title><desc id="desc">对话先在意图识别节点补全追问、判断用户意图，再按意图分发。LangGraph 负责编排。开发分支可在入口识别多步骤办公请求，交由工作流执行。可悬停或按 Tab 聚焦检索、业务或办公任务。</desc><style>text{font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}text{letter-spacing:.04px}.code{font-family:"SFMono-Regular",Menlo,Consolas,monospace}</style><rect width="100%" height="100%" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" width="100%" height="auto" role="graphics-document img" aria-labelledby="title desc"><title id="title">KnowledgeAgenticRAG · 系统架构</title><desc id="desc">系统将多步骤办公请求交由工作流执行。其他对话由 LangGraph 编排，结合上下文识别意图并选择执行路径。可悬停或按 Tab 聚焦检索、业务或办公任务。</desc><style>text{font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}text{letter-spacing:.04px}.code{font-family:"SFMono-Regular",Menlo,Consolas,monospace}</style><rect width="100%" height="100%" fill="white"/>
 <style>
 svg>g{transition:opacity .16s ease}
 #rag:focus-visible,#services:focus-visible,#office:focus-visible{outline:none}
@@ -50,10 +50,6 @@ svg:not(:has(:focus-visible)):has(#services:hover) :is(#rag,#ragBranch,#ragExit,
 </g>
 <text id="t0" text-anchor="start" x="128" y="62" font-size="39" font-weight="700" fill="#15171c" class="">KnowledgeAgenticRAG</text>
 <text id="t1" text-anchor="start" x="586" y="61" font-size="23" font-weight="550" fill="#596477" class="">系统架构</text>
-<text id="t2" text-anchor="end" x="1470" y="54" font-size="16" font-weight="500" fill="#596477" class="code">main  520cdb5</text>
-<path d="M1520 48h12M1526 42v12" fill="none" stroke="#465f9a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-<text id="t3" text-anchor="start" x="1545" y="54" font-size="17" font-weight="500" fill="#596477" class="">本地开发分支</text>
-<text id="t4" text-anchor="start" x="1672" y="54" font-size="16" font-weight="500" fill="#596477" class="code">68ce8da</text>
 </g>
 <g id="entry" role="group" aria-label="用户请求与会话" >
 <g class="icon" transform="translate(76 136) scale(1.0833333333333333) translate(-24 -24)">
@@ -197,7 +193,6 @@ svg:not(:has(:focus-visible)):has(#services:hover) :is(#rag,#ragBranch,#ragExit,
 </g>
 <text id="t31" text-anchor="middle" x="521" y="538" font-size="24" font-weight="700" fill="#15171c" class="">Okapi BM25</text>
 <text id="t32" text-anchor="middle" x="502" y="571" font-size="17" font-weight="400" fill="#414c5f" class="">倒排索引 · k₁ = 1.5，b = 0.75</text>
-<path d="M396 597h12M402 591v12" fill="none" stroke="#465f9a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
 <g class="icon" transform="translate(431 597) scale(0.5416666666666666) translate(-24 -24)">
 <path d="M8 10A21 21 0 0 1 36 6L25 16H10Z" fill="#f4c82d" />
 <path d="M6 12L8 17Q10 23 8 28L6 34A21 21 0 0 1 6 12" fill="#04bfb3" />
@@ -276,9 +271,8 @@ svg:not(:has(:focus-visible)):has(#services:hover) :is(#rag,#ragBranch,#ragExit,
 <g id="combine" role="group" aria-label="根据业务执行结果生成回答" >
 <path d="M964 908Q964 925 947 925H669Q652 925 652 942" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<g id="office" role="group" aria-label="本地开发分支 · 多步骤办公任务" tabindex="0">
+<g id="office" role="group" aria-label="多步骤办公任务" tabindex="0">
 <rect x="1290" y="226" width="481" height="783" rx="10" fill="transparent"/>
-<path d="M1347 251h12M1353 245v12" fill="none" stroke="#465f9a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
 <g class="icon" transform="translate(1387 251) scale(0.7916666666666666) translate(-24 -24)">
 <path d="M11 10V38M11 26C11 17 35 30 35 13" fill="none" stroke="#8064b2" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="11" cy="8" r="7.8" fill="url(#lilac)"/>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { city, workLinks } from "./content";
+import { city, editor, workLinks } from "./content";
 import { Icon } from "./Icon";
 import { HeadingText } from "./SectionTitle";
 import "./footer-sites.css";
@@ -111,6 +111,9 @@ export default function FooterSites({ t }) {
           </svg>
           <HeadingText t={t} zh="常用网站" en="Favorite Sites" />
         </h2>
+        <span className="footer-motto">
+          {t("保持专注，保持好奇。", "Stay focused. Stay curious.")}
+        </span>
         <button
           type="button"
           onClick={toggle}
@@ -120,32 +123,40 @@ export default function FooterSites({ t }) {
         >
           <Icon name={paused ? "play" : "pause"} size={16} />
         </button>
-        <a href={city} target="_blank" rel="noreferrer">
-          {t("城事 · 活动搜寻", "CityActivi")}
-          <Icon name="external" size={14} />
-        </a>
+        <div className="sites-tools">
+          <a href={editor} target="_blank" rel="noreferrer">
+            {t("公众号编辑器", "WeChat Editor")}
+            <Icon name="external" size={14} />
+          </a>
+          <a href={city} target="_blank" rel="noreferrer">
+            {t("城事 · 活动搜寻", "CityActivi")}
+            <Icon name="external" size={14} />
+          </a>
+        </div>
       </div>
-      <div id="site-strip" {...bindings}>
-        {[false, true].map((copy) => (
-          <div
-            className="site-row"
-            key={String(copy)}
-            aria-hidden={copy || undefined}
-          >
-            {workLinks.map(({ label, labelEn, type, href }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                tabIndex={copy ? -1 : undefined}
-              >
-                <small aria-hidden="true">{type}</small>
-                {t(label, labelEn)}
-              </a>
-            ))}
-          </div>
-        ))}
+      <div className="sites-band">
+        <div id="site-strip" {...bindings}>
+          {[false, true].map((copy) => (
+            <div
+              className="site-row"
+              key={String(copy)}
+              aria-hidden={copy || undefined}
+            >
+              {workLinks.map(({ label, labelEn, type, href }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={copy ? -1 : undefined}
+                >
+                  <small aria-hidden="true">{type}</small>
+                  {t(label, labelEn)}
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

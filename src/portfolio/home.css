@@ -373,7 +373,7 @@ h2 {
   gap: 12px;
   margin-top: 17px;
 }
-#projects .project-text p {
+#projects .project-text :is(p, li) {
   grid-column: auto;
   font-size: var(--text-body);
   line-height: 1.85;
@@ -434,10 +434,41 @@ h2 {
   gap: 5%;
   margin: 0;
 }
-#flowdesk .tags {
+.project-group h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.project-group ul {
+  display: grid;
+  gap: 6px;
   margin: 0;
+  padding-inline-start: 1.15em;
+}
+.project-group li {
+  text-wrap: pretty;
+}
+.project-group li::marker {
+  color: var(--project-ink);
+  font-size: 0.82em;
+}
+.project-stacks {
   grid-column: 1/-1;
-  row-gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+}
+.project-stacks .tags {
+  margin: 0;
+  gap: 10px 16px;
+}
+.project-stacks small {
+  color: var(--sub);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+.project-stacks span {
+  white-space: nowrap;
 }
 #flowdesk .project-links {
   grid-area: 1/2;
@@ -1231,6 +1262,13 @@ footer {
   color: var(--ink);
   padding: 34px 0;
 }
+footer .back-to-top {
+  white-space: nowrap;
+  text-decoration: none;
+}
+footer .back-to-top:hover {
+  text-decoration: underline;
+}
 footer .signature {
   font:
     700 clamp(1.4375rem, 1.97vw, 2rem)/1.25 Geist,
@@ -1347,7 +1385,7 @@ footer .signature {
   .project-text {
     margin-top: 12px;
   }
-  #projects .project-text p {
+  #projects .project-text :is(p, li) {
     font-size: var(--text-reading);
   }
   #projects #flowdesk .project-info {
@@ -1504,7 +1542,7 @@ footer .signature {
     font-size: clamp(1.125rem, 4.42vw, 1.375rem);
     line-height: 1.35;
   }
-  #projects .project-text p {
+  #projects .project-text :is(p, li) {
     line-height: 1.8;
   }
   #projects .project-text {

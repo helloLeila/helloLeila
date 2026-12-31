@@ -290,11 +290,36 @@ export function Projects({ t, hash }) {
           <h3>{t(...p.name)}</h3>
         </div>
         <div className="project-text">
-          <p>{t(...p.summary)}</p>
-          <p>{t(...p.story)}</p>
+          {p.highlights ? (
+            p.highlights.map(({ title, points }) => (
+              <div className="project-group" key={title[0]}>
+                <h4>{t(...title)}</h4>
+                <ul>
+                  {points.map((point) => (
+                    <li key={point[0]}>{t(...point)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          ) : (
+            <>
+              <p>{t(...p.summary)}</p>
+              {p.capabilities?.map(({ title, text }) => (
+                <p key={title[0]}>
+                  <strong>{t(...title)}</strong>{" "}{t(...text)}
+                </p>
+              ))}
+              {p.story && <p>{t(...p.story)}</p>}
+            </>
+          )}
         </div>
-        <div className="tags">
-          {p.tags.map((tag) => (
+        <div className={p.tagGroups ? "project-stacks" : "tags"}>
+          {p.tagGroups ? p.tagGroups.map(({ label, tags }) => (
+            <div className="tags" key={label[0]}>
+              <small>{t(...label)}</small>
+              {tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+          )) : p.tags.map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
         </div>
