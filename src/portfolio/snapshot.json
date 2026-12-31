@@ -1,0 +1,228 @@
+{
+  "weather": {
+    "city": "Shenzhen",
+    "sourceUrl": "https://api.open-meteo.com/v1/forecast?latitude=22.5431&longitude=114.0579&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code&hourly=temperature_2m&timezone=Asia%2FShanghai&forecast_days=7",
+    "source": "Open-Meteo",
+    "observedAt": "2026-12-31T16:00",
+    "temperature": 24.8,
+    "humidity": 67,
+    "condition": {
+      "en": "Mainly clear",
+      "zh": "晴间多云"
+    },
+    "daily": [
+      {
+        "date": "2026-12-31",
+        "labelEn": "Thu",
+        "labelZh": "周四",
+        "morningTemperature": 19.7,
+        "eveningTemperature": 21.0,
+        "swing": 1.3
+      },
+      {
+        "date": "2027-01-01",
+        "labelEn": "Fri",
+        "labelZh": "周五",
+        "morningTemperature": 13.1,
+        "eveningTemperature": 14.7,
+        "swing": 1.6
+      },
+      {
+        "date": "2027-01-02",
+        "labelEn": "Sat",
+        "labelZh": "周六",
+        "morningTemperature": 10.3,
+        "eveningTemperature": 13.7,
+        "swing": 3.4
+      },
+      {
+        "date": "2027-01-03",
+        "labelEn": "Sun",
+        "labelZh": "周日",
+        "morningTemperature": 8.9,
+        "eveningTemperature": 13.1,
+        "swing": 4.2
+      },
+      {
+        "date": "2027-01-04",
+        "labelEn": "Mon",
+        "labelZh": "周一",
+        "morningTemperature": 11.2,
+        "eveningTemperature": 16.1,
+        "swing": 4.9
+      },
+      {
+        "date": "2027-01-05",
+        "labelEn": "Tue",
+        "labelZh": "周二",
+        "morningTemperature": 12.2,
+        "eveningTemperature": 17.6,
+        "swing": 5.4
+      },
+      {
+        "date": "2027-01-06",
+        "labelEn": "Wed",
+        "labelZh": "周三",
+        "morningTemperature": 10.1,
+        "eveningTemperature": 14.1,
+        "swing": 4.0
+      }
+    ]
+  },
+  "distillation": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-30T18:06:31+08:00",
+    "news": [
+      {
+        "title": "MemResidue：检测安全回答之后仍留在记忆中的风险",
+        "url": "https://arxiv.org/abs/2612.47006",
+        "source": "arXiv 预印本｜12 月 30 日公告",
+        "summaryZh": "作者在 18 个模型、191 个案例上比较保留与移除记忆载体的分支，报告第二代记忆残留在回答和执行轨道分别增加 12.2、5.8 个百分点。",
+        "summaryEn": "Authors compare retained and removed memory carriers across 18 models and 191 cases, reporting higher second-generation residue.",
+        "whyItMattersZh": "持久记忆验收需分别检查写入状态、检索暴露和实际行为。残留指标不等于未来危害；论文披露语义评分不一致，执行轨道的行为效应较小且异质。",
+        "tags": [
+          "Agent 工程",
+          "记忆评测"
+        ]
+      },
+      {
+        "title": "MiniCPM-o 5.5：全双工会话中的异步工具调用",
+        "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+        "source": "vLLM 工程博客｜12 月 29 日",
+        "summaryZh": "vLLM 工程博客说明，模型可在继续监听时完成跨输入单元的工具调用；客户端用 call_id 关联异步结果，并在取消或超时后丢弃迟到输出。",
+        "summaryEn": "The vLLM blog describes asynchronous tool calls during listening, with call IDs linking results across input units.",
+        "whyItMattersZh": "语音 Agent 客户端需持续处理工具事件，不能等到首个音频输出。文章注明权重尚待发布，本地部署示例假定已有可信检查点；本期未实测。",
+        "tags": [
+          "Agent 工程",
+          "实时语音"
+        ]
+      },
+      {
+        "title": "Think Long, Read Once：更多推理仍可能读错上下文",
+        "url": "https://arxiv.org/abs/2612.46915",
+        "source": "arXiv 预印本｜12 月 30 日公告",
+        "summaryZh": "作者在四个推理模型上报告，增加候选事实使多跳准确率下降 10.4–24.0 个百分点；等长与位置控制支持候选干扰解释，并以稀疏 KV 刷新诊断读取失误。",
+        "summaryEn": "Authors find candidate-count interference in four reasoning models and investigate sparse KV refresh as a repair mechanism.",
+        "whyItMattersZh": "RAG 应评测候选数量与干扰，单独增加推理预算可能不足。因果干预限两系列 8B–32B 稠密模型；外部刷新仍受触发延迟和重放开销限制。",
+        "tags": [
+          "检索",
+          "长上下文"
+        ]
+      },
+      {
+        "title": "PEND：并发处理推测解码中的多个待决不匹配",
+        "url": "https://arxiv.org/abs/2612.46503",
+        "source": "arXiv 预印本｜12 月 30 日公告",
+        "summaryZh": "PEND 为每个待决不匹配维护独立状态，共用当前验证轮的后续目标输出。作者在两个模型系列、四个基准上报告，相对基础推测解码吞吐平均提高 57.2%。",
+        "summaryEn": "PEND tracks overlapping mismatches separately. Authors report 57.2% average throughput improvement over vanilla speculative decoding.",
+        "whyItMattersZh": "属于放宽验证方法，未保证精确保留目标分布。部署时应同时核验任务质量、批量大小和吞吐，不能将近似质量表述为无损加速。",
+        "tags": [
+          "模型推理",
+          "推测解码"
+        ]
+      },
+      {
+        "title": "Derivation-SQL：用 SQL 推导结构改进示例检索",
+        "url": "https://arxiv.org/abs/2612.46600",
+        "source": "arXiv 预印本｜12 月 30 日公告",
+        "summaryZh": "作者将训练 SQL 拆成子查询并构建推导图，离线编码示例，在线从自然语言直接检索。GPT-4o 在 BIRD-Dev 的执行准确率为作者报告的 72.56%，并降低 token 用量。",
+        "summaryEn": "Derivation-SQL retrieves examples using SQL derivation graphs. Authors report 72.56% execution accuracy on BIRD-Dev with GPT-4o.",
+        "whyItMattersZh": "可借鉴到结构敏感的检索任务。成本比较主要按在线 token 与模型价格计算，离线建图和更新成本未作为重点；频繁变更的业务库需另行核算。",
+        "tags": [
+          "检索",
+          "Text-to-SQL"
+        ]
+      },
+      {
+        "title": "vLLM-Omni 增加 Cloud TPU 图像与视频后端",
+        "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+        "source": "vLLM 工程博客｜12 月 30 日",
+        "summaryZh": "Google 与 Inferact 团队宣布 0.34.0 后端，在 TPU v7x 验证 FLUX、Qwen-Image、Wan 和 LTX-2 四类模型，支持单主机最多八设备并行。",
+        "summaryEn": "Google and Inferact announce a vLLM-Omni TPU backend validating four image and video model families on TPU v7x.",
+        "whyItMattersZh": "部署前需匹配插件版本，并预热新形状的编译。多主机、TPU v6e 配方和 LTX-2 编译仍列为后续工作；公告未提供通用成本优势结论。",
+        "tags": [
+          "模型部署",
+          "TPU"
+        ]
+      },
+      {
+        "title": "MAS-World：团队规模收益取决于执行预算",
+        "url": "https://arxiv.org/abs/2612.46738",
+        "source": "arXiv 预印本｜12 月 30 日公告",
+        "summaryZh": "作者以 71 个 Minecraft 建筑蓝图评测协作，在 213 个匹配模型与蓝图组合上比较四人与八人团队：固定截止时间时大团队两项指标更低；等轮数时仅视图指标提高。",
+        "summaryEn": "MAS-World compares team sizes on 71 Minecraft blueprints; larger teams fare worse under fixed deadlines in matched experiments.",
+        "whyItMattersZh": "多 Agent 应分别记录墙钟时间、轮数和动作机会。视图指标忽略深度与朝向，不能代替结构匹配；游戏实验与轨迹归因不足以推出所有软件任务的团队规模规律。",
+        "tags": [
+          "Agent 工程",
+          "协作评测"
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-31T06:30:00+08:00",
+    "news": [
+      {
+        "title": "小米发布 Xiaomi-Robotics-2，两台机器人连续折盒 20 小时",
+        "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+        "source": "小米机器人",
+        "summaryZh": "小米披露，两台搭载新模型的机器人在汽车工厂连续自主作业 20 小时，共折好 3294 个盒子。遇到来料偏移或视野遮挡时，模型可以实时调整运动轨迹，纠正抓取偏差。",
+        "summaryEn": "Xiaomi reports that two robots running Xiaomi-Robotics-2 folded 3,294 boxes together over 20 continuous hours at its EV factory. The model adjusts trajectories in real time.",
+        "whyItMattersZh": "评估其他产线时，应按工位记录每小时合格件数、卡料次数和人工接管时间。两台设备的合计产量不能直接当作单机速度。",
+        "tags": [
+          "机器人",
+          "工业AI"
+        ]
+      },
+      {
+        "title": "Qwen Code 0.35.0 开放多会话协作实验功能",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+        "source": "Qwen Code",
+        "summaryZh": "Qwen Code 在 Web Shell 增加 Swarm 实时面板，由后台服务协调多个会话。experimental.swarm 默认关闭，修改后无需重启后台服务。Managed Agent 还可中断当前模型输出，立即发送排队中的消息。",
+        "summaryEn": "Qwen Code 0.35.0 adds daemon-led multi-session orchestration and a live Swarm panel. The experimental feature is off by default and can be enabled without restarting the daemon.",
+        "whyItMattersZh": "可让两个会话分别排查实现与测试，再临时变更需求，检查各会话收到新指令的时间和已写入的文件。",
+        "tags": [
+          "AI编程",
+          "智能体"
+        ]
+      },
+      {
+        "title": "阿里云百炼支持在实时转写中区分发言人",
+        "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+        "source": "阿里云百炼",
+        "summaryZh": "百炼北京地域的 Qwen-Audio-4-ASR-Streaming 新增可选的实时分角色转写。开启后，增量文本带有说话人标识。模型也支持识别多人重叠发言。",
+        "summaryEn": "Alibaba Cloud lists optional real-time speaker labels for Qwen-Audio-4-ASR-Streaming in Beijing. The model also supports overlapping speech.",
+        "whyItMattersZh": "会议助手可按发言人整理待办。测试时应单独统计插话片段中发言人标错的比例，避免把承诺分配给错误的人。",
+        "tags": [
+          "云服务",
+          "语音识别"
+        ]
+      },
+      {
+        "title": "国家网信办公布第二十批境内深度合成服务算法备案信息",
+        "url": "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm",
+        "source": "国家网信办",
+        "summaryZh": "国家网信办公布第二十批备案信息，具体条目可通过互联网信息服务算法备案系统查询。公告重申，具有舆论属性或者社会动员能力的深度合成服务提供者须履行备案、变更和注销手续，技术支持者应参照履行。",
+        "summaryEn": "China’s cyberspace regulator published the twentieth batch of domestic deep synthesis algorithm filings and reiterated the obligations of covered providers and technical supporters",
+        "whyItMattersZh": "接入第三方生成服务时，可在备案系统核对算法名称和备案主体，并在供应商或服务版本变更时复查。",
+        "tags": [
+          "监管",
+          "深度合成"
+        ]
+      },
+      {
+        "title": "llama.cpp 预发布版为 HY4 Flash 加入原生 DFly2 推测解码支持",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841",
+        "source": "llama.cpp",
+        "summaryZh": "llama.cpp 在预发布构建 b13841 中为 HY4 Flash 加入原生 DFly2 候选生成路径。临时候选块与目标模型缓存分开存放，验证器负责回滚。多个并发请求可以批量生成候选。",
+        "summaryEn": "The llama.cpp b13841 prerelease adds native DFly2 drafting for HY4 Flash. Temporary blocks stay outside the target cache and the verifier handles rollback.",
+        "whyItMattersZh": "用相同的提示词分别跑单请求和多并发，记录候选接受率、生成速度和显存峰值，再判断是否启用。",
+        "tags": [
+          "推理优化",
+          "开源"
+        ]
+      }
+    ]
+  }
+}

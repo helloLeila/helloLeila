@@ -1,0 +1,78 @@
+{
+  "0": {
+    "en": "Clear",
+    "zh": "晴"
+  },
+  "1": {
+    "en": "Mainly clear",
+    "zh": "晴间多云"
+  },
+  "2": {
+    "en": "Partly cloudy",
+    "zh": "多云"
+  },
+  "3": {
+    "en": "Overcast",
+    "zh": "阴"
+  },
+  "45": {
+    "en": "Fog",
+    "zh": "雾"
+  },
+  "48": {
+    "en": "Rime fog",
+    "zh": "雾凇"
+  },
+  "51": {
+    "en": "Light drizzle",
+    "zh": "毛毛雨"
+  },
+  "53": {
+    "en": "Drizzle",
+    "zh": "小雨"
+  },
+  "55": {
+    "en": "Dense drizzle",
+    "zh": "细密小雨"
+  },
+  "61": {
+    "en": "Light rain",
+    "zh": "小雨"
+  },
+  "63": {
+    "en": "Rain",
+    "zh": "中雨"
+  },
+  "65": {
+    "en": "Heavy rain",
+    "zh": "大雨"
+  },
+  "71": {
+    "en": "Light snow",
+    "zh": "小雪"
+  },
+  "73": {
+    "en": "Snow",
+    "zh": "中雪"
+  },
+  "75": {
+    "en": "Heavy snow",
+    "zh": "大雪"
+  },
+  "80": {
+    "en": "Rain showers",
+    "zh": "阵雨"
+  },
+  "81": {
+    "en": "Heavy showers",
+    "zh": "强阵雨"
+  },
+  "82": {
+    "en": "Violent showers",
+    "zh": "暴雨"
+  },
+  "95": {
+    "en": "Thunderstorm",
+    "zh": "雷暴"
+  }
+}

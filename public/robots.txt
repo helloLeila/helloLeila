@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /helloLeila/
+Sitemap: https://helloleila.github.io/helloLeila/sitemap.xml

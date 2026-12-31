@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-31T10:41:34.341539+00:00",
+  "events": [
+    {
+      "title": "Spatiotemporal Information Services for Lunar Exploration",
+      "city": "香港",
+      "sourceUrl": "https://www.polyu.edu.hk/lsgs/news-and-events/events/2027/1/0106-prof-xiaolin-meng/?sc_lang=en",
+      "startAt": "2027-01-06T02:30:00Z",
+      "publishedAt": "2026-12-29T09:35:03.183Z"
+    },
+    {
+      "title": "第九届先进光学方法研讨会（AOM 2027）",
+      "city": "深圳",
+      "sourceUrl": "https://bpg.szu.edu.cn/info/1070/1888.htm",
+      "startAt": "2027-01-08",
+      "publishedAt": "2026-12-29T09:35:03.217Z"
+    },
+    {
+      "title": "Agentic AI for Physical and Virtual Worlds",
+      "city": "香港",
+      "sourceUrl": "https://igl-hkust.github.io/agentic-ai-workshop-2027/",
+      "startAt": "2027-01-08T06:00:00Z",
+      "publishedAt": "2026-12-31T05:33:45.309Z"
+    },
+    {
+      "title": "Construction Robotics For Future Site",
+      "city": "香港",
+      "sourceUrl": "https://plusseminar2027-dev.hkust.edu.hk/index.html",
+      "startAt": "2027-01-09T00:30:00Z",
+      "publishedAt": "2026-12-31T05:33:45.269Z"
+    },
+    {
+      "title": "AI in Engineering Workshop - AI Driven Engineering in HK (From Strategic Trends to Practical Execution)",
+      "city": "香港",
+      "sourceUrl": "https://www.polyu.edu.hk/ise/about-ise/alumni/milesaa/activities_index/activities_upcoming/upcoming/ai-in-engineering-workshop/",
+      "startAt": "2027-01-09T01:00:00Z",
+      "publishedAt": "2026-12-31T05:33:45.335Z"
+    }
+  ]
+}

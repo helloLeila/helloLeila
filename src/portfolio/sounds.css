@@ -1,0 +1,21 @@
+#sound {
+  color: var(--ink);
+}
+#sound[aria-pressed="false"] {
+  color: var(--muted);
+}
+#sound:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+@media (max-width: 480px) {
+  header .bar.wrap {
+    width: min(calc(100% - 24px), max(86%, 296px));
+    column-gap: 4px;
+  }
+  .bar .tools {
+    gap: 6px;
+  }
+  .bar .tools #language svg {
+    display: none;
+  }
+}

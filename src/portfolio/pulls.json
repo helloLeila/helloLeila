@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "date": "2026-12-29T03:14:18Z",
+      "draft": false,
+      "number": 137,
+      "repo": "alibaba/open-guardrail",
+      "state": "merged",
+      "title": "feat(sdk): expose read-only policy resolution in the Go client"
+    },
+    {
+      "date": "2026-12-29T04:54:40Z",
+      "draft": false,
+      "number": 138,
+      "repo": "alibaba/open-guardrail",
+      "state": "merged",
+      "title": "fix(sdk): reject inconsistent policy resolution responses"
+    },
+    {
+      "date": "2026-12-19T14:07:23Z",
+      "draft": false,
+      "number": 15,
+      "repo": "jd-opensource/AnyDive",
+      "state": "merged",
+      "title": "feat(benchmarks): add prefix-stable context policies, --stable-prefix, and TTFT and cache metrics"
+    },
+    {
+      "date": "2026-12-20T12:42:29Z",
+      "draft": false,
+      "number": 16,
+      "repo": "jd-opensource/AnyDive",
+      "state": "open",
+      "title": "feat(benchmarks): add phase-aware reasoning control, pause and speech hold, and   prefix-cached read-only questions"
+    },
+    {
+      "date": "2026-12-29T20:04:18Z",
+      "draft": false,
+      "number": 20,
+      "repo": "amazon-far/Ora",
+      "state": "merged",
+      "title": "Rebuild headless suite reports from saved trials without running stations"
+    },
+    {
+      "date": "2026-12-09T02:50:12Z",
+      "draft": false,
+      "number": 25,
+      "repo": "Tencent/WePocketModel",
+      "state": "merged",
+      "title": "feat: add AirGapDocRAG local visual document RAG workbench (CUDA + MLX)"
+    },
+    {
+      "date": "2026-12-17T12:40:41Z",
+      "draft": false,
+      "number": 2807,
+      "repo": "TencentCloud/CubeSandbox",
+      "state": "open",
+      "title": "feat(sdk): add background command management (Python/Node/Go)"
+    },
+    {
+      "date": "2026-12-30T11:04:31Z",
+      "draft": false,
+      "number": 333,
+      "repo": "Gradiated/grad",
+      "state": "merged",
+      "title": "fix(trainer): score scientific notation in final_number rewards and evals"
+    },
+    {
+      "date": "2026-12-29T04:04:01Z",
+      "draft": false,
+      "number": 37,
+      "repo": "Tencent/DSpine",
+      "state": "merged",
+      "title": "MLX: stream verified Qwen4 output on both DSpine2 engines"
+    },
+    {
+      "date": "2026-12-29T03:34:35Z",
+      "draft": false,
+      "number": 620,
+      "repo": "antgroup/ai-vision",
+      "state": "merged",
+      "title": "fix(traces): Normalize user IDs before grouping and filtering Sessions"
+    },
+    {
+      "date": "2026-12-29T04:48:57Z",
+      "draft": false,
+      "number": 624,
+      "repo": "antgroup/ai-vision",
+      "state": "merged",
+      "title": "fix(traces): Match boolean userId filters to the projected ID"
+    }
+  ],
+  "total": 11,
+  "checked": 1798703533638
+}

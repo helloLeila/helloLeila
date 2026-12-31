@@ -1,0 +1,199 @@
+/* Controls and data shared by the two trace viewers. */
+:root { --good:#117056;--bad:#ae391b;--warn:#885407 }
+.dark { --good:#6ee6bd;--bad:#ff967f;--warn:#ffca73 }
+:where(section,article,div)[tabindex="-1"]:focus { outline:none }
+svg { flex-shrink:0 }
+code, .diff, output { font:var(--text-caption)/1.65 var(--mono);overflow-wrap:anywhere }
+button:disabled { cursor:default }
+select,input:not([type=checkbox],[type=range]) {
+  padding:5px 9px;border-radius:6px;background:var(--paper);border:1px solid var(--grid);
+  min-width:0;max-width:100%;color:var(--ink)
+}
+input { accent-color:var(--action) }
+input[type=text],.word input { cursor:text }
+input[type=checkbox] { margin:0 8px 0 0;width:16px;height:16px;flex-shrink:0 }
+h4 { margin:0 0 11px;font-size:var(--text-body) }
+summary { gap:8px }
+summary svg { transition:transform .24s }
+details[open]>summary svg { transform:rotate(180deg) }
+details[open]>:not(summary) { animation:appear .28s ease-out }
+#case-body>p { margin-top:14px }
+.sources { margin:24px 0 }
+.sources a { overflow-wrap:anywhere;min-width:0;display:inline }
+.sources svg { vertical-align:middle }
+.project-info,.flow-board>*,.signals>*,.gate>* { min-width:0 }
+.lab-title,.word,.transport,.transport button,.run-status,.decide {
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap
+}
+.lab-title { justify-content:space-between;font-size:var(--text-control);margin-bottom:12px }
+.lab-title>span { font:600 var(--text-caption)/1.5 var(--mono);color:var(--blue) }
+.word,.gate label { cursor:pointer }
+.word { font-size:var(--text-control);margin:12px 0 }
+.word input { width:175px }
+.player { margin-top:16px }
+.transport { gap:7px }
+.transport button,.decide button {
+  padding:7px;min-height:36px;min-width:36px;justify-content:center;
+  border:1px solid var(--grid);background:var(--paper);border-radius:7px;font:550 var(--text-control)/1.3 var(--sans)
+}
+.transport button:disabled { opacity:.44 }
+.transport button:enabled:hover,.decide button:hover { border-color:var(--blue) }
+.transport .run,.decide button:first-child { color:#fff;background:var(--action);border-color:var(--action);padding-inline:14px;gap:7px }
+.transport span { margin-left:auto;color:var(--sub);font:var(--text-caption) var(--mono) }
+.sequence { display:flex;gap:10px 17px;margin:18px 0;flex-wrap:wrap }
+.sequence button {
+  background:var(--paper);border:1px solid var(--grid);border-radius:6px;display:flex;
+  font-size:var(--text-caption);align-items:center;gap:6px;padding:5px 9px;position:relative
+}
+.sequence button+button:before {
+  content:"";position:absolute;left:-17px;width:16px;border-top:1px dashed var(--muted)
+}
+.sequence b { font:12px var(--mono);color:var(--muted) }
+.sequence button.done,.sequence .done b { color:var(--good) }
+.sequence [data-kind=failure] { --good:var(--bad);--blue:var(--bad) }
+.sequence [data-kind=approval] { --blue:var(--warn) }
+.sequence button[aria-current],.sequence button:hover { color:var(--blue);border-color:var(--blue) }
+.sequence button[aria-current] { box-shadow:inset 0 -2px var(--blue);font-weight:600 }
+.sequence [aria-current] b { color:inherit }
+.inspector { padding:16px 18px;background:var(--paper);border:1px solid var(--grid);border-radius:8px;font-size:var(--text-control) }
+.run-status { justify-content:space-between;color:var(--blue);font-weight:550 }
+.run-status span { font-size:12px }
+[data-kind=failure] .run-status { color:var(--bad) }
+[data-kind=approval] .run-status { color:var(--warn) }
+.payload { display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);align-items:center;gap:16px;
+  margin:11px 0;padding:11px 0;border-block:1px solid var(--line);animation:arrive .23s ease-out }
+.payload div { overflow-wrap:anywhere;font:var(--text-caption)/1.65 var(--mono);align-self:start }
+.payload svg { color:var(--blue) }
+.decide { margin-top:14px }
+.decide button { padding-inline:16px }
+@keyframes arrive { from { opacity:.25;translate:-6px 0 } }
+
+/* Policy editor */
+.gate { display:grid;grid-template-columns:29% 40% 31%;border-block:1px solid var(--grid);font-size:var(--text-control) }
+.gate>div { padding:22px }
+.rules,.decision { background:var(--wash) }
+.rules code,.decision code,.diff code { display:block;color:var(--sub);font-size:12px }
+.rules p { margin-bottom:12px }
+.gate label { display:flex;align-items:center;padding:6px 0 }
+.rules label:first-of-type { gap:12px;margin-top:10px }
+.rules .fine { margin-bottom:10px }
+.patch label:hover { background:var(--light) }
+.patch small,.patch h4 span { color:var(--muted);margin-left:auto;padding-left:4px }
+.patch h4 { display:flex;align-items:center }
+.patch details { margin-top:8px;padding:10px 0 0 }
+.patch summary { display:list-item;color:var(--blue) }
+.diff { font-size:12px;overflow-wrap:anywhere }
+.diff code { margin:10px 0 4px }
+.diff ins,.diff del { display:block;text-decoration:none;padding-inline:6px }
+.diff del { color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent) }
+.diff ins { color:var(--good);background:color-mix(in srgb,var(--good) 7%,transparent) }
+.decision output { display:block;color:var(--blue);font-weight:650;font-size:clamp(0.9375rem,1.49vw,1.3125rem);animation:arrive .22s }
+.compact-verdict { display:none }
+.gate [data-verdict=Accept] { color:var(--good) }
+.gate [data-verdict=Reject] { color:var(--bad) }
+.gate [data-verdict=NeedHumanApproval] { color:var(--warn) }
+.decision p { margin:8px 0 14px }
+.decision>div { padding:8px 0;overflow-wrap:anywhere;border-top:1px solid var(--grid) }
+.decision b { font:600 12px/1.6 var(--mono) }
+#choices { border-radius:11px 0 0 11px }
+#choices svg:last-child { margin-left:auto;opacity:0 }
+#choices [aria-pressed=true] svg { opacity:1 }
+#workflow { align-self:start }
+#workflow details { margin-top:20px;font-size:var(--text-control);padding-bottom:0 }
+#workflow details p,.signals details p { margin-top:12px }
+#notes summary { display:grid;grid-template-columns:24% 1fr 24px }
+#notes details[open] summary { color:var(--blue) }
+#notes details[open] p,#notes .more { margin-left:calc(24% + 8px);max-width:43em }
+.track div { transition:width .35s ease-out }
+#bars strong { font:600 var(--text-reading) var(--mono) }
+.signals { display:grid;grid-template-columns:40% 1fr;gap:6%;font-size:var(--text-reading) }
+.clocks,.week { display:flex;justify-content:space-between;gap:4px;margin-bottom:18px }
+.clocks b { display:block;font:1.1875rem/1.6 var(--mono) }
+.week button { flex:1;display:grid;gap:6px;border-radius:6px;padding:6px 0 }
+.week button[aria-pressed=true] { color:var(--blue);background:var(--wash) }
+.signals details { padding:11px 0 }
+.signals time { margin:12px 0 }
+.signals details a { margin-top:10px }
+@media(max-width:1120px) {
+  .feature { grid-template-columns:40% minmax(0,1fr) }
+  .project-info,.gate>div { padding:20px }
+  .tools .github svg:last-child { display:none }
+  .project-title h3 { font-size:21px }
+  .gate>div { padding:16px }
+  .gate { grid-template-columns:28% 41% 31% }
+}
+@media(max-width:950px) {
+  .feature { grid-template-columns:1fr }
+  .gate { grid-template-columns:40% 60% }
+  .decision { grid-column:1/-1 }
+  .signals { grid-template-columns:43% 1fr;gap:4% }
+  nav { gap:16px }
+  #notes summary { grid-template-columns:29% 1fr 20px }
+  #notes details[open] p,#notes .more { margin-left:0 }
+}
+@media(max-width:760px) {
+  nav { gap:0 }
+  .gate,.signals { display:block }
+  .signals>div+div { margin-top:22px }
+  .lab-title { gap:6px;font-size:var(--text-caption) }
+  .gate>div { padding:16px }
+  .transport { gap:5px }
+  .transport button { min-width:39px;min-height:40px }
+  .transport .run { padding-inline:11px }
+  .sequence { gap:8px 12px;margin:14px 0 }
+  .sequence button { padding:6px 7px }
+  .sequence button+button:before { width:11px;left:-12px }
+  .inspector { padding:12px }
+  .payload { gap:8px }
+  .payload div { font-size:12px }
+  #choices { border-radius:11px 11px 0 0;grid-template-columns:repeat(2,1fr) }
+  #choices button { font-size:var(--text-control);padding:8px }
+  #choices button svg:last-child { display:none }
+  :lang(en) #choices button { font-size:var(--text-caption) }
+  #notes summary { grid-template-columns:1fr 20px }
+  .signals .more { font-size:var(--text-caption) }
+  #weather h2 small { display:none }
+  .flow-links { gap:8px }
+  .sources a { display:block }
+}
+@media(max-width:359px) {
+  .transport .run { padding:7px }
+  .transport button { min-width:33px }
+  .transport .run svg,.tools .github svg:last-child { display:none }
+  .tools { gap:9px }
+  .project-title h3 { font-size:17px }
+  .signals .more { font-size:12px }
+}
+.player .sequence button[aria-current]+button::before { border-top-color:var(--blue);border-top-style:solid }
+.player .sequence button[aria-current]+button::after {
+  content:"";position:absolute;left:-17px;width:5px;height:5px;border-radius:50%;
+  background:var(--blue);animation:transfer 1.9s ease-out 1
+}
+@keyframes transfer { from { transform:none } 55%,to { transform:translateX(10px) } }
+@media(max-width:760px) {
+  .player .sequence button[aria-current]+button::after { left:-12px }
+  .gate label { min-height:41px }
+  .compact-verdict {
+    position:sticky;top:var(--header);border-block:1px solid var(--grid);z-index:1;
+    display:flex;justify-content:space-between;align-items:center;min-height:44px;
+    color:var(--blue);background:var(--paper);padding:0 10px;font-size:var(--text-caption)
+  }
+  .compact-verdict output { font-weight:bold;font-size:var(--text-control) }
+  .gate { scroll-margin-top:46px }
+  .gate :is(input,select,summary),#gate-result { scroll-margin-top:48px }
+  .decision output { font-size:1.0625rem }
+  .week button { min-height:44px }
+  #choices button { min-height:42px }
+}
+
+#milestones { margin-top:28px }
+.years { display:flex;justify-content:space-between;border-bottom:1px solid var(--grid);margin-bottom:19px }
+.years button { font:var(--text-control) var(--mono);min-height:44px;position:relative;color:var(--sub) }
+.years button::after { content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:var(--grid);border-radius:50% }
+.years button:hover,.years button[aria-pressed=true] { color:var(--blue) }
+.years button[aria-pressed=true]::after { background:var(--blue);scale:1.6 }
+#milestones [aria-live] { animation:arrive .24s ease-out;min-height:124px }
+#milestones [aria-live] p { margin:5px 0;font-size:var(--text-reading) }
+@media(max-width:760px) {
+  .years button { font-size:12px;min-width:34px }
+}

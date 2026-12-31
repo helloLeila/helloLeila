@@ -1,0 +1,57 @@
+.architecture-graphic {
+  display: grid;
+  background: white;
+  color-scheme: light;
+}
+
+.architecture-preview {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  align-self: center;
+  cursor: zoom-in;
+}
+#case-body .architecture-preview {
+  margin-top: 24px;
+}
+@media (min-width: 761px) {
+  #knowledge .architecture-preview {
+    margin-inline: calc(-1 * var(--bleed));
+  }
+}
+.architecture-preview button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: #596477;
+}
+.architecture-preview button:is(:hover, :focus-visible) {
+  color: #15171c;
+}
+
+dialog.architecture-dialog {
+  /* Fit the 1800 × 1100 drawing below the toolbar without clipping a branch. */
+  width: min(96vw, 1800px, calc((94dvh - 64px) * 18 / 11));
+  max-width: 96vw;
+  max-height: 94dvh;
+}
+.architecture-dialog .modal-head {
+  gap: 16px;
+  padding: 10px 16px;
+}
+.architecture-dialog .modal-head .more {
+  margin-left: auto;
+  width: auto;
+}
+.architecture-viewport {
+  overflow: auto;
+  max-height: calc(94dvh - 64px);
+  overscroll-behavior: contain;
+}
+.architecture-viewport[data-original="true"] .architecture-graphic {
+  width: 1800px;
+}

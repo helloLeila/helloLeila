@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" width="100%" height="auto" role="graphics-document img" aria-labelledby="title desc"><title id="title">KnowledgeAgenticRAG · 系统架构</title><desc id="desc">对话先在意图识别节点补全追问、判断用户意图，再按意图分发。LangGraph 负责编排。开发分支可在入口识别多步骤办公请求，交由工作流执行。可悬停或按 Tab 聚焦检索、业务或办公任务。</desc><style>text{font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}text{letter-spacing:.04px}.code{font-family:"SFMono-Regular",Menlo,Consolas,monospace}</style><rect width="100%" height="100%" fill="white"/>
+<style>
+svg>g{transition:opacity .16s ease}
+#rag:focus-visible,#services:focus-visible,#office:focus-visible{outline:none}
+svg:has(#office:focus-visible) :is(#chatRoute,#intent,#rag,#ragEntry,#ragBranch,#ragExit,#services,#serviceEntry,#combine,#results),
+svg:has(#rag:focus-visible) :is(#services,#serviceEntry,#combine,#office,#officeEntry),
+svg:has(#services:focus-visible) :is(#rag,#ragBranch,#ragExit,#office,#officeEntry){opacity:.36}
+@media (hover:hover) and (pointer:fine) {
+svg:not(:has(:focus-visible)):has(#office:hover) :is(#chatRoute,#intent,#rag,#ragEntry,#ragBranch,#ragExit,#services,#serviceEntry,#combine,#results),
+svg:not(:has(:focus-visible)):has(#rag:hover) :is(#services,#serviceEntry,#combine,#office,#officeEntry),
+svg:not(:has(:focus-visible)):has(#services:hover) :is(#rag,#ragBranch,#ragExit,#office,#officeEntry){opacity:.36}
+}
+@media (prefers-reduced-motion:reduce){svg>g{transition:none}}
+</style>
+<defs><linearGradient id="navy" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#5c9aff"/><stop offset="1" stop-color="#2e53dc"/></linearGradient></defs>
+<defs>
+<linearGradient id="lilac" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#ab96db"/><stop offset="1" stop-color="#7559b0"/></linearGradient>
+<linearGradient id="apricot" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#f6b864"/><stop offset="1" stop-color="#d7783e"/></linearGradient>
+<linearGradient id="rosewood" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#ea9b85"/><stop offset="1" stop-color="#c66358"/></linearGradient>
+<linearGradient id="violet" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#779dd6"/><stop offset="1" stop-color="#365e9c"/></linearGradient>
+<linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#4abfaf"/><stop offset="1" stop-color="#10877e"/></linearGradient>
+<linearGradient id="coral" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#739bdd"/><stop offset="1" stop-color="#355f9e"/></linearGradient>
+<linearGradient id="pink" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#ff8a94"/><stop offset="1" stop-color="#dc487c"/></linearGradient>
+</defs>
+<defs><marker id="intentTip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1,1 L11,6 L1,11 L3,6 Z" fill="#5085e9"/></marker></defs>
+<g id="name" role="group" aria-label="KnowledgeAgenticRAG 系统架构" >
+<g transform="translate(50 19) scale(0.20333333333333334)">
+<path d="M8 14h168a106 106 0 0 1 0 212h-168l-5 20h166a126 126 0 0 0 0-252H8Z" fill="#15171c" transform="translate(0 6) scale(1 1)" opacity=".88"/>
+<path d="M26 14h154a106 106 0 0 1 0 212h-154l-5 20h152a126 126 0 0 0 0-252H26Z" fill="#15171c" transform="translate(-3 6) scale(0.925 1)" opacity=".88"/>
+<path d="M44 14h140a106 106 0 0 1 0 212h-140l-5 20h138a126 126 0 0 0 0-252H44Z" fill="#15171c" transform="translate(-6 6) scale(0.85 1)" opacity=".88"/>
+<path d="M62 14h126a106 106 0 0 1 0 212h-126l-5 20h124a126 126 0 0 0 0-252H62Z" fill="#15171c" transform="translate(-9 6) scale(0.775 1)" opacity=".88"/>
+<path d="M80 14h112a106 106 0 0 1 0 212h-112l-5 20h110a126 126 0 0 0 0-252H80Z" fill="#15171c" transform="translate(-12 6) scale(0.7 1)" opacity=".88"/>
+<path d="M98 14h98a106 106 0 0 1 0 212h-98l-5 20h96a126 126 0 0 0 0-252H98Z" fill="#15171c" transform="translate(-15 6) scale(0.625 1)" opacity=".88"/>
+<path d="M116 14h84a106 106 0 0 1 0 212h-84l-5 20h82a126 126 0 0 0 0-252H116Z" fill="#15171c" transform="translate(-18 6) scale(0.55 1)" opacity=".88"/>
+<circle cx="148" cy="135" r="110" fill="white"/>
+<circle cx="148" cy="135" r="105" fill="none" stroke="#15171c" stroke-width="1.4"/>
+<circle cx="148" cy="135" r="96.7" fill="none" stroke="#15171c" stroke-width="1.7799999999999998"/>
+<circle cx="148" cy="135" r="88.4" fill="none" stroke="#15171c" stroke-width="2.16"/>
+<circle cx="148" cy="135" r="80.1" fill="none" stroke="#15171c" stroke-width="2.54"/>
+<circle cx="148" cy="135" r="71.8" fill="none" stroke="#15171c" stroke-width="2.92"/>
+<circle cx="148" cy="135" r="63.5" fill="none" stroke="#15171c" stroke-width="3.3"/>
+<circle cx="148" cy="135" r="55.199999999999996" fill="none" stroke="#15171c" stroke-width="3.68"/>
+<circle cx="148" cy="135" r="46.89999999999999" fill="none" stroke="#15171c" stroke-width="4.0600000000000005"/>
+<circle cx="148" cy="135" r="38.599999999999994" fill="none" stroke="#15171c" stroke-width="4.4399999999999995"/>
+<circle cx="148" cy="135" r="30.299999999999997" fill="none" stroke="#15171c" stroke-width="4.82"/>
+<circle cx="148" cy="135" r="22" fill="none" stroke="#15171c" stroke-width="5.199999999999999"/>
+<circle cx="148" cy="135" r="13.699999999999989" fill="none" stroke="#15171c" stroke-width="5.58"/>
+<path d="M148 135L300 50V180Z" fill="#536caa" />
+<circle cx="148" cy="135" r="14" fill="#15171c"/>
+</g>
+<text id="t0" text-anchor="start" x="128" y="62" font-size="39" font-weight="700" fill="#15171c" class="">KnowledgeAgenticRAG</text>
+<text id="t1" text-anchor="start" x="586" y="61" font-size="23" font-weight="550" fill="#596477" class="">系统架构</text>
+<text id="t2" text-anchor="end" x="1470" y="54" font-size="16" font-weight="500" fill="#596477" class="code">main  520cdb5</text>
+<path d="M1520 48h12M1526 42v12" fill="none" stroke="#465f9a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+<text id="t3" text-anchor="start" x="1545" y="54" font-size="17" font-weight="500" fill="#596477" class="">本地开发分支</text>
+<text id="t4" text-anchor="start" x="1672" y="54" font-size="16" font-weight="500" fill="#596477" class="code">68ce8da</text>
+</g>
+<g id="entry" role="group" aria-label="用户请求与会话" >
+<g class="icon" transform="translate(76 136) scale(1.0833333333333333) translate(-24 -24)">
+<path d="M1 5h9l14 24L38 5h9L24 45Z" fill="#3db888" />
+<path d="M10 5h8l6 10L30 5h8L24 29Z" fill="#32455e" />
+</g>
+<text id="t5" text-anchor="start" x="117" y="131" font-size="22" font-weight="650" fill="#15171c" class="">Client  ·  Vue 3 / TypeScript</text>
+<text id="t6" text-anchor="start" x="117" y="159" font-size="17" font-weight="400" fill="#414c5f" class="">多轮对话、引用溯源、人工确认</text>
+<path d="M414 139H503M626 139H701" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text id="t7" text-anchor="middle" x="564" y="145" font-size="16" font-weight="500" fill="#596477" class="code">HTTP / SSE</text>
+<g class="icon" transform="translate(754 136) scale(1) translate(-24 -24)">
+<circle cx="24" cy="24" r="22" fill="#00998b"/>
+<path d="M28 6L10.5 26h11l-2 16L37 20H26Z" fill="#fff" />
+</g>
+<text id="t8" text-anchor="start" x="790" y="131" font-size="23" font-weight="650" fill="#15171c" class="">FastAPI</text>
+<text id="t9" text-anchor="start" x="790" y="159" font-size="17" font-weight="400" fill="#414c5f" class="">身份认证、加载会话上下文</text>
+<path d="M1030 139H1171" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<g class="icon" transform="translate(1224 136) scale(1) translate(-24 -24)">
+<rect x="3" y="5" width="36" height="28" rx="9" fill="url(#navy)"/>
+<path d="M9 27v13l14-11" fill="#4773ec" />
+<circle cx="13" cy="19" r="2.1" fill="#fff"/>
+<circle cx="21" cy="19" r="2.1" fill="#fff"/>
+<circle cx="29" cy="19" r="2.1" fill="#fff"/>
+<circle cx="36" cy="34" r="12" fill="#fff"/>
+<circle cx="36" cy="34" r="10" fill="#19b89b"/>
+<path d="M31 34h10m-4-4 4 4-4 4" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t10" text-anchor="start" x="1260" y="131" font-size="22" font-weight="650" fill="#15171c" class="">ChatService</text>
+<text id="t11" text-anchor="start" x="1260" y="159" font-size="17" font-weight="400" fill="#414c5f" class="">识别请求类型，选择执行入口</text>
+</g>
+<g id="chatRoute" role="group" aria-label="对话请求" >
+<path d="M1310 176V182Q1310 197 1295 197H610" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M405 197H93Q75 197 75 215V227" fill="none" stroke="#5085e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#intentTip)"/>
+<text id="t12" text-anchor="middle" x="508" y="202" font-size="15" font-weight="400" fill="#596477" class="code">intent_router_node</text>
+</g>
+<g id="officeEntry" role="group" aria-label="命中办公任务规则时进入独立的执行流程" >
+<path d="M1310 182Q1310 197 1325 197H1496Q1511 197 1511 212V222" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="intent" role="group" aria-label="LangGraph 对话图首个节点 intent_router_node" >
+<g class="icon" transform="translate(75 263) scale(1.125) translate(-24 -24)">
+<path d="M8 24L24 7L40 24L24 41ZM8 24H40" fill="none" stroke="#34479a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="8" cy="24" r="7" fill="#fff"/>
+<circle cx="8" cy="24" r="6.1" fill="#3d73f4"/>
+<circle cx="24" cy="7" r="7" fill="#fff"/>
+<circle cx="24" cy="7" r="6.1" fill="#8862e8"/>
+<circle cx="40" cy="24" r="7" fill="#fff"/>
+<circle cx="40" cy="24" r="6.1" fill="#13b797"/>
+<circle cx="24" cy="41" r="7" fill="#fff"/>
+<circle cx="24" cy="41" r="6.1" fill="#ff9042"/>
+</g>
+<text id="t13" text-anchor="start" x="118" y="254" font-size="26" font-weight="700" fill="#171d30" class="">意图识别</text>
+<text id="t14" text-anchor="start" x="118" y="285" font-size="24" font-weight="700" fill="#245fd6" class="">LangGraph</text>
+<path d="M260 261H310" fill="none" stroke="#5085e9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#intentTip)"/>
+<g class="icon" transform="translate(299 240) scale(0.4791666666666667) translate(-24 -24)">
+<rect x="14" y="14" width="31" height="25" rx="6" fill="#8acabe"/>
+<path d="M29 36l10 10V36Z" fill="#8acabe" />
+<rect x="2" y="4" width="33" height="25" rx="6" fill="url(#violet)"/>
+<path d="M7 27v9l11-9Z" fill="#5175ad" />
+<path d="M9 13h19M9 20h13" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t15" text-anchor="start" x="322" y="247" font-size="20" font-weight="650" fill="#15171c" class="">多轮指代消解</text>
+<text id="t16" text-anchor="start" x="322" y="276" font-size="17" font-weight="400" fill="#414c5f" class="">结合历史补全追问</text>
+<g class="icon" transform="translate(525 240) scale(0.4791666666666667) translate(-24 -24)">
+<rect x="5" y="4" width="28" height="9" rx="4.5" fill="url(#violet)"/>
+<rect x="5" y="19" width="39" height="9" rx="4.5" fill="url(#sea)"/>
+<rect x="5" y="34" width="20" height="9" rx="4.5" fill="url(#apricot)"/>
+</g>
+<text id="t17" text-anchor="start" x="548" y="247" font-size="20" font-weight="650" fill="#15171c" class="">意图分类</text>
+<text id="t18" text-anchor="start" x="548" y="276" font-size="17" font-weight="400" fill="#414c5f" class="">规则优先，按需 Few-shot</text>
+<g class="icon" transform="translate(813 240) scale(0.4791666666666667) translate(-24 -24)">
+<circle cx="24" cy="24" r="21" fill="url(#sea)"/>
+<path d="M14 24l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t19" text-anchor="start" x="836" y="247" font-size="20" font-weight="650" fill="#15171c" class="">分类结果校验</text>
+<text id="t20" text-anchor="start" x="836" y="276" font-size="17" font-weight="400" fill="#414c5f" class="">Pydantic · 置信度判断</text>
+<g class="icon" transform="translate(1079 240) scale(0.4791666666666667) translate(-24 -24)">
+<path d="M7 24h8q8 0 8-8t8-8h8M15 24q8 0 8 8t8 8h8" fill="none" stroke="#465f9a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="7" cy="24" r="6" fill="url(#violet)"/>
+<rect x="31" y="1" width="14" height="14" rx="3" fill="url(#sea)"/>
+<rect x="31" y="33" width="14" height="14" rx="3" fill="url(#apricot)"/>
+</g>
+<text id="t21" text-anchor="start" x="1102" y="247" font-size="20" font-weight="650" fill="#15171c" class="">条件路由</text>
+<text id="t22" text-anchor="start" x="1102" y="276" font-size="17" font-weight="400" fill="#414c5f" class="code">route_by_intent</text>
+<circle cx="61" cy="319" r="9.4" fill="#7447d9"/>
+<path d="M57 319h8 M61 315v8" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text id="t23" text-anchor="start" x="82" y="325" font-size="18" font-weight="680" fill="#7447d9" class="">Qwen3-0.6B LoRA</text>
+<text id="t24" text-anchor="start" x="259" y="325" font-size="17" font-weight="400" fill="#596477" class="">仅辅助判断知识问答、写作和闲聊。分类冲突或条件复杂时，主模型可复核一次，仍不明确则追问。</text>
+</g>
+<g id="ragEntry" role="group" aria-label="知识检索分支" >
+<path d="M1160 294V337Q1160 353 1144 353H974" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="ragBranch" role="group" aria-label="检索" >
+<path d="M974 353H363Q347 353 347 369V377" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="serviceEntry" role="group" aria-label="业务分支" >
+<path d="M980 353Q964 353 964 369V377" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="rag" role="group" aria-label="企业知识检索 · knowledge_rag_node" tabindex="0">
+<rect x="16" y="360" width="661" height="540" rx="10" fill="transparent"/>
+<g class="icon" transform="translate(243 409) scale(0.7708333333333334) translate(-24 -24)">
+<path d="M2 11L18 3L35 11L18 19Z" fill="url(#sea)" />
+<path d="M2 18L18 26L35 18V24L18 32L2 24Z" fill="#49b3a8" />
+<path d="M2 30L18 38L35 30V36L18 44L2 36Z" fill="#167b76" />
+<circle cx="31" cy="26" r="12" fill="#fff"/>
+<circle cx="31" cy="26" r="10" fill="#466cb0"/>
+<circle cx="31" cy="26" r="6" fill="#fff"/>
+<path d="M38 33l7 7" fill="none" stroke="#466cb0" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t25" text-anchor="start" x="275" y="418" font-size="25" font-weight="700" fill="#15171c" class="">企业知识检索</text>
+<text id="t26" text-anchor="middle" x="347" y="454" font-size="18" font-weight="400" fill="#414c5f" class="">改写查询，按 ACL 与文档版本筛选</text>
+<path d="M347 470Q347 485 332 485H207Q192 485 192 500M347 470Q347 485 362 485H487Q502 485 502 500" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<g class="icon" transform="translate(140 529) scale(0.7291666666666666) translate(-24 -24)">
+<circle cx="6" cy="36" r="3" fill="#6bc3d2"/>
+<circle cx="12" cy="29" r="3.5" fill="#2c9ebc"/>
+<circle cx="18" cy="20" r="4.2" fill="#2c9ebc"/>
+<circle cx="25" cy="10" r="5.1" fill="#296da8"/>
+<circle cx="24" cy="30" r="3.8" fill="#296da8"/>
+<circle cx="29" cy="21" r="4.4" fill="#2c9ebc"/>
+<circle cx="37" cy="12" r="5" fill="#6bc3d2"/>
+<circle cx="36" cy="33" r="4.1" fill="#2c9ebc"/>
+<circle cx="42" cy="24" r="4.5" fill="#296da8"/>
+<circle cx="20" cy="39" r="3" fill="#6bc3d2"/>
+<circle cx="31" cy="41" r="3.1" fill="#6bc3d2"/>
+</g>
+<text id="t27" text-anchor="middle" x="213" y="538" font-size="26" font-weight="700" fill="#465f9a" class="">Milvus</text>
+<text id="t28" text-anchor="middle" x="192" y="571" font-size="18.5" font-weight="550" fill="#15171c" class="">Embedding 向量检索</text>
+<text id="t29" text-anchor="middle" x="192" y="604" font-size="17" font-weight="400" fill="#414c5f" class="">HNSW · COSINE · ef = 64</text>
+<text id="t30" text-anchor="middle" x="192" y="633" font-size="17" font-weight="400" fill="#596477" class="">父子分块，跨块保留表头</text>
+<g class="icon" transform="translate(427 529) scale(0.625) translate(-24 -24)">
+<rect x="7" y="9" width="34" height="33" rx="5" fill="#abd9d4"/>
+<rect x="3" y="5" width="34" height="33" rx="5" fill="url(#sea)"/>
+<circle cx="11" cy="13" r="1.7" fill="#fff"/>
+<path d="M17 13h13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="11" cy="21" r="1.7" fill="#fff"/>
+<path d="M17 21h13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="11" cy="29" r="1.7" fill="#fff"/>
+<path d="M17 29h13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="37" cy="35" r="11" fill="#fff"/>
+<circle cx="37" cy="35" r="9" fill="url(#apricot)"/>
+<path d="M33 35h8 M37 31v8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t31" text-anchor="middle" x="521" y="538" font-size="24" font-weight="700" fill="#15171c" class="">Okapi BM25</text>
+<text id="t32" text-anchor="middle" x="502" y="571" font-size="17" font-weight="400" fill="#414c5f" class="">倒排索引 · k₁ = 1.5，b = 0.75</text>
+<path d="M396 597h12M402 591v12" fill="none" stroke="#465f9a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+<g class="icon" transform="translate(431 597) scale(0.5416666666666666) translate(-24 -24)">
+<path d="M8 10A21 21 0 0 1 36 6L25 16H10Z" fill="#f4c82d" />
+<path d="M6 12L8 17Q10 23 8 28L6 34A21 21 0 0 1 6 12" fill="#04bfb3" />
+<path d="M11 18H24Q31 24 24 30H11Q13 24 11 18" fill="#25405a" />
+<path d="M26 16L38 8A21 21 0 0 1 45 21H31Z" fill="#19b4a8" />
+<path d="M31 23H45Q45 33 38 39L26 32Z" fill="#07a4df" />
+<path d="M8 37L10 32H23L36 41A21 21 0 0 1 8 37" fill="#ec5b80" />
+</g>
+<text id="t33" text-anchor="middle" x="527" y="605" font-size="21.5" font-weight="700" fill="#465f9a" class="">Elasticsearch</text>
+<text id="t34" text-anchor="middle" x="502" y="634" font-size="16.5" font-weight="400" fill="#414c5f" class="">可选全文检索，未命中回退 BM25</text>
+<path d="M192 650Q192 665 207 665H332Q347 665 347 680M502 650Q502 665 487 665H362Q347 665 347 680" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<g class="icon" transform="translate(259 707) scale(0.625) translate(-24 -24)">
+<rect x="5" y="7" width="38" height="7" rx="3" fill="url(#sea)"/>
+<rect x="5" y="20" width="28" height="7" rx="3" fill="#42afa2"/>
+<rect x="5" y="33" width="18" height="7" rx="3" fill="#89cfc4"/>
+<path d="M36 42V24M30 30L36 24L42 30" fill="none" stroke="#465f9a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t35" text-anchor="middle" x="368" y="715" font-size="21.5" font-weight="650" fill="#15171c" class="">RRF 融合与精排</text>
+<text id="t36" text-anchor="middle" x="347" y="748" font-size="17" font-weight="400" fill="#414c5f" class="">k = 60，按原问题重排，可选 Cross-Encoder</text>
+<text id="t37" text-anchor="middle" x="347" y="777" font-size="17" font-weight="400" fill="#596477" class="">召回不足时改写查询或用 HyDE 补检</text>
+<g class="icon" transform="translate(291 820) scale(0.6041666666666666) translate(-24 -24)">
+<path d="M24 2L42 9V24Q42 37 24 46Q6 37 6 24V9Z" fill="url(#sea)" />
+<path d="M15 23l6 6 12-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t38" text-anchor="middle" x="367" y="828" font-size="21.5" font-weight="650" fill="#15171c" class="">证据评估</text>
+<text id="t39" text-anchor="middle" x="347" y="860" font-size="17" font-weight="400" fill="#414c5f" class="">父块去重后回填原文与页码，由 grader_node 判断相关性</text>
+<text id="t40" text-anchor="middle" x="347" y="889" font-size="17" font-weight="400" fill="#596477" class="">内部制度缺少证据时拒答，公开问题可按授权补搜</text>
+</g>
+<g id="services" role="group" aria-label="按意图执行相应的业务节点" tabindex="0">
+<rect x="677" y="360" width="587" height="540" rx="10" fill="transparent"/>
+<g class="icon" transform="translate(839 409) scale(0.7083333333333334) translate(-24 -24)">
+<rect x="3" y="4" width="18" height="18" rx="5" fill="url(#apricot)"/>
+<rect x="26" y="4" width="18" height="18" rx="9" fill="#37ac98"/>
+<rect x="3" y="27" width="18" height="18" rx="5" fill="url(#lilac)"/>
+<rect x="26" y="27" width="18" height="18" rx="5" fill="url(#coral)"/>
+</g>
+<text id="t41" text-anchor="start" x="871" y="418" font-size="25" font-weight="700" fill="#15171c" class="">业务查询与内容生成</text>
+<g class="icon" transform="translate(747 486) scale(0.625) translate(-24 -24)">
+<path d="M3 19l5-4 15 2L36 5C41 1 48 2 44 10L32 23 35 39 30 44 21 29 12 36 12 43 9 46 5 37 1 32 4 29 11 30 18 23Z" fill="url(#apricot)" />
+</g>
+<text id="t42" text-anchor="start" x="779" y="493" font-size="21" font-weight="620" fill="#15171c" class="">差旅预订</text>
+<text id="t43" text-anchor="end" x="1210" y="492" font-size="15.5" font-weight="400" fill="#596477" class="code">travel_booking_node</text>
+<text id="t44" text-anchor="start" x="779" y="526" font-size="17.5" font-weight="400" fill="#414c5f" class="">复合请求先查差旅制度，需审批时用 interrupt() 暂停</text>
+<text id="t45" text-anchor="start" x="779" y="553" font-size="17.5" font-weight="400" fill="#596477" class="">确认后用 Command 恢复并幂等提交，驳回则停止</text>
+<g class="icon" transform="translate(747 598) scale(0.625) translate(-24 -24)">
+<circle cx="30" cy="16" r="8" fill="#74c6ba"/>
+<path d="M19 38Q19 24 32 24Q45 24 45 38Z" fill="#74c6ba" />
+<circle cx="17" cy="14" r="9" fill="url(#lilac)"/>
+<path d="M2 41Q2 24 17 24Q32 24 32 41Z" fill="url(#lilac)" />
+</g>
+<text id="t46" text-anchor="start" x="779" y="605" font-size="21" font-weight="620" fill="#15171c" class="">人事薪酬</text>
+<text id="t47" text-anchor="end" x="1210" y="604" font-size="15.5" font-weight="400" fill="#596477" class="code">auth_check_node</text>
+<text id="t48" text-anchor="start" x="779" y="638" font-size="17.5" font-weight="400" fill="#414c5f" class="">按角色和目标员工校验访问权限（RBAC）</text>
+<text id="t49" text-anchor="start" x="779" y="665" font-size="17.5" font-weight="400" fill="#596477" class="">授权后查询员工资料或薪酬，按角色脱敏</text>
+<g class="icon" transform="translate(747 710) scale(0.625) translate(-24 -24)">
+<circle cx="24" cy="24" r="21" fill="url(#sea)"/>
+<path d="M4 24H44M7 14Q24 20 41 14M7 34Q24 28 41 34M24 4C12 10 12 38 24 44C36 38 36 10 24 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t50" text-anchor="start" x="779" y="717" font-size="21" font-weight="620" fill="#15171c" class="">联网搜索</text>
+<text id="t51" text-anchor="end" x="1210" y="716" font-size="15.5" font-weight="400" fill="#596477" class="code">web_search_node</text>
+<text id="t52" text-anchor="start" x="779" y="750" font-size="17.5" font-weight="400" fill="#414c5f" class="">检查外发限制，查 Redis 缓存，未命中时调用博查</text>
+<text id="t53" text-anchor="start" x="779" y="777" font-size="17.5" font-weight="400" fill="#596477" class="">按时效设置缓存 TTL，摘要与链接交给生成节点</text>
+<g class="icon" transform="translate(747 822) scale(0.625) translate(-24 -24)">
+<path d="M4 44L7 30L32 5Q35 1 39 5L44 10Q47 13 43 17L18 41Z" fill="url(#rosewood)" />
+<path d="M29 9L40 20M8 30L18 40M14 32L30 16" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M4 44L6 36L12 42Z" fill="#814e49" />
+</g>
+<text id="t54" text-anchor="start" x="779" y="829" font-size="21" font-weight="620" fill="#15171c" class="">直接写作</text>
+<text id="t55" text-anchor="end" x="1210" y="828" font-size="15.5" font-weight="400" fill="#596477" class="code">planner_node</text>
+<text id="t56" text-anchor="start" x="779" y="862" font-size="17.5" font-weight="400" fill="#414c5f" class="">明确要求至少 500 字时，先规划段落和字数</text>
+<text id="t57" text-anchor="start" x="779" y="889" font-size="17.5" font-weight="400" fill="#596477" class="">短文直接生成，大纲生成失败时也可继续写作</text>
+</g>
+<g id="ragExit" role="group" aria-label="根据证据生成回答" >
+<path d="M347 908Q347 925 364 925H635Q652 925 652 942" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="combine" role="group" aria-label="根据业务执行结果生成回答" >
+<path d="M964 908Q964 925 947 925H669Q652 925 652 942" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="office" role="group" aria-label="本地开发分支 · 多步骤办公任务" tabindex="0">
+<rect x="1290" y="226" width="481" height="783" rx="10" fill="transparent"/>
+<path d="M1347 251h12M1353 245v12" fill="none" stroke="#465f9a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+<g class="icon" transform="translate(1387 251) scale(0.7916666666666666) translate(-24 -24)">
+<path d="M11 10V38M11 26C11 17 35 30 35 13" fill="none" stroke="#8064b2" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="11" cy="8" r="7.8" fill="url(#lilac)"/>
+<circle cx="11" cy="8" r="3" fill="#fff"/>
+<circle cx="11" cy="39" r="7.8" fill="url(#lilac)"/>
+<circle cx="11" cy="39" r="3" fill="#fff"/>
+<circle cx="35" cy="10" r="7.8" fill="#31a995"/>
+<circle cx="35" cy="10" r="3" fill="#fff"/>
+</g>
+<text id="t58" text-anchor="start" x="1421" y="260" font-size="25" font-weight="680" fill="#15171c" class="">多步骤办公任务</text>
+<text id="t59" text-anchor="start" x="1360" y="307" font-size="17.5" font-weight="400" fill="#414c5f" class="">入口规则命中后，直接执行办公流程。</text>
+<path d="M1359 396V468M1359 516V588" fill="none" stroke="#bfc9d9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<g class="icon" transform="translate(1359 371) scale(0.6458333333333334) translate(-24 -24)">
+<rect x="11" y="9" width="32" height="35" rx="5" fill="#ded5f1"/>
+<rect x="5" y="3" width="32" height="36" rx="5" fill="url(#lilac)"/>
+<path d="M13 13h16M13 20h16M13 27h9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27 35l-1 7 7-2 13-13-5-5Z" fill="#edaa57" />
+</g>
+<text id="t60" text-anchor="start" x="1391" y="378" font-size="21" font-weight="650" fill="#15171c" class="">选择计划</text>
+<text id="t61" text-anchor="start" x="1391" y="411" font-size="17" font-weight="400" fill="#414c5f" class="">加载固定流程，或由模型生成 JSON 计划</text>
+<text id="t62" text-anchor="start" x="1391" y="438" font-size="15.5" font-weight="400" fill="#596477" class="code">step_id  ·  tool_name  ·  arguments</text>
+<g class="icon" transform="translate(1359 491) scale(0.6458333333333334) translate(-24 -24)">
+<path d="M24 7L8 24L24 41L40 24Z" fill="none" stroke="#8064b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="18" y="1" width="12" height="12" rx="3" fill="url(#lilac)"/>
+<rect x="2" y="18" width="12" height="12" rx="3" fill="#85afdc"/>
+<rect x="34" y="18" width="12" height="12" rx="3" fill="#2eac97"/>
+<rect x="18" y="35" width="12" height="12" rx="3" fill="url(#lilac)"/>
+</g>
+<text id="t63" text-anchor="start" x="1391" y="498" font-size="21" font-weight="650" fill="#15171c" class="">DAG 校验</text>
+<text id="t64" text-anchor="start" x="1391" y="531" font-size="17" font-weight="400" fill="#414c5f" class="">检查工具白名单、参数和执行条件</text>
+<text id="t65" text-anchor="start" x="1391" y="558" font-size="17" font-weight="400" fill="#596477" class="">Pydantic 校验，按依赖关系拓扑排序</text>
+<g class="icon" transform="translate(1359 611) scale(0.6458333333333334) translate(-24 -24)">
+<path d="M6 24H13Q19 24 19 18V14Q19 8 25 8H38M6 24H38M6 24H13Q19 24 19 30V34Q19 40 25 40H38" fill="none" stroke="#8064b2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="6" cy="24" r="5.8" fill="url(#lilac)"/>
+<circle cx="38" cy="8" r="6" fill="#39ac9e"/>
+<circle cx="38" cy="24" r="6" fill="url(#lilac)"/>
+<circle cx="38" cy="40" r="6" fill="#e7a053"/>
+</g>
+<text id="t66" text-anchor="start" x="1391" y="618" font-size="21" font-weight="650" fill="#15171c" class="">ToolDispatcher</text>
+<text id="t67" text-anchor="start" x="1391" y="651" font-size="17" font-weight="400" fill="#414c5f" class="">用 asyncio.TaskGroup 并发执行独立步骤</text>
+<text id="t68" text-anchor="start" x="1391" y="678" font-size="17" font-weight="400" fill="#596477" class="">通过 MCP 只读查询本人年假</text>
+<g class="icon" transform="translate(1359 731) scale(0.6458333333333334) translate(-24 -24)">
+<rect x="6" y="3" width="32" height="39" rx="6" fill="url(#lilac)"/>
+<rect x="12" y="10" width="20" height="6" rx="2" fill="#fff"/>
+<path d="M13 23h13M13 30h8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="35" cy="34" r="12" fill="#fff"/>
+<circle cx="35" cy="34" r="10" fill="#df974a"/>
+<path d="M32 30v8m6-8v8" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t69" text-anchor="start" x="1391" y="738" font-size="21" font-weight="650" fill="#15171c" class="">参数缺失</text>
+<text id="t70" text-anchor="start" x="1391" y="771" font-size="17" font-weight="400" fill="#414c5f" class="">保存步骤状态，补齐表单后恢复执行</text>
+<text id="t71" text-anchor="start" x="1391" y="798" font-size="15.5" font-weight="400" fill="#596477" class="code">run_id  ·  form_id  ·  revision</text>
+<g class="icon" transform="translate(1359 851) scale(0.6458333333333334) translate(-24 -24)">
+<path d="M7 24A17 17 0 0 1 38 14L41 19M41 24A17 17 0 0 1 10 34L7 29" fill="none" stroke="#8064b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M41 6v13H29M7 42V29h12" fill="none" stroke="#8064b2" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="24" cy="24" r="5" fill="#e29a4c"/>
+</g>
+<text id="t72" text-anchor="start" x="1391" y="858" font-size="21" font-weight="650" fill="#15171c" class="">制度检索失败或为空</text>
+<text id="t73" text-anchor="start" x="1391" y="891" font-size="17" font-weight="400" fill="#414c5f" class="">在预算内调整查询，最多重规划 2 次</text>
+<text id="t74" text-anchor="start" x="1391" y="918" font-size="17" font-weight="400" fill="#596477" class="">最多调用 12 次，总时限 45 秒</text>
+<g class="icon" transform="translate(1359 978) scale(0.6458333333333334) translate(-24 -24)">
+<rect x="3" y="5" width="42" height="35" rx="7" fill="url(#lilac)"/>
+<path d="M4 19h10l6 8h8l6-8h10V12H4Z" fill="#a0c1de" />
+<path d="M4 19h10l6 8h8l6-8h10" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="37" cy="36" r="11" fill="#fff"/>
+<circle cx="37" cy="36" r="9" fill="url(#sea)"/>
+<path d="M33 36l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t75" text-anchor="start" x="1391" y="986" font-size="18" font-weight="550" fill="#414c5f" class="">返回步骤状态、表单或执行结果</text>
+</g>
+<g id="results" role="group" aria-label="生成与校验" >
+<g class="icon" transform="translate(72 978) scale(0.75) translate(-24 -24)">
+<rect x="4" y="2" width="32" height="42" rx="6" fill="url(#violet)"/>
+<path d="M11 12h18M11 20h12M11 28h7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="34" cy="33" r="15" fill="#fff"/>
+<circle cx="34" cy="33" r="12.5" fill="url(#sea)"/>
+<path d="M28 33l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t76" text-anchor="start" x="103" y="986" font-size="22" font-weight="650" fill="#15171c" class="">生成与校验</text>
+<text id="t77" text-anchor="start" x="267" y="986" font-size="17.5" font-weight="400" fill="#414c5f" class="">核对引用编号、金额与单位，并检查业务执行结果。校验失败时带反馈重写，达到上限后拒答。</text>
+</g>
+<g id="delivery" role="group" aria-label="结果交付、状态与追踪" >
+<g class="icon" transform="translate(72 1050) scale(0.6666666666666666) translate(-24 -24)">
+<path d="M3 24h6l5-13 7 27L28 6l6 29 5-11h6" fill="none" stroke="#465f9a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text id="t78" text-anchor="start" x="103" y="1056" font-size="19" font-weight="650" fill="#15171c" class="">SSE</text>
+<text id="t79" text-anchor="start" x="160" y="1056" font-size="17" font-weight="400" fill="#414c5f" class="">流式返回进度、正文与引用来源</text>
+<g class="icon" transform="translate(610 1050) scale(0.6666666666666666) translate(-24 -24)">
+<path d="M6 28v10c0 9 36 9 36 0v-10Z" fill="url(#navy)" />
+<ellipse cx="24" cy="28" rx="18" ry="6" fill="#90b9e5" stroke="white" stroke-width="2"/>
+<path d="M6 18v10c0 9 36 9 36 0v-10Z" fill="url(#navy)" />
+<ellipse cx="24" cy="18" rx="18" ry="6" fill="#90b9e5" stroke="white" stroke-width="2"/>
+<path d="M6 8v10c0 9 36 9 36 0v-10Z" fill="url(#navy)" />
+<ellipse cx="24" cy="8" rx="18" ry="6" fill="#90b9e5" stroke="white" stroke-width="2"/>
+</g>
+<text id="t80" text-anchor="start" x="641" y="1056" font-size="19" font-weight="650" fill="#15171c" class="">PostgreSQL</text>
+<text id="t81" text-anchor="start" x="768" y="1056" font-size="17" font-weight="400" fill="#414c5f" class="">AsyncPostgresSaver 保存检查点</text>
+<g class="icon" transform="translate(1362 1050) scale(0.8541666666666666) translate(-24 -24)">
+<path d="M4 38L16 18L28 30L42 8" fill="none" stroke="#c74977" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="4" cy="38" r="4.3" fill="url(#pink)"/>
+<circle cx="16" cy="18" r="4.3" fill="url(#pink)"/>
+<circle cx="28" cy="30" r="4.3" fill="url(#pink)"/>
+<circle cx="42" cy="8" r="4.3" fill="url(#pink)"/>
+</g>
+<text id="t82" text-anchor="start" x="1402" y="1057" font-size="20" font-weight="680" fill="#15171c" class="">LangSmith</text>
+<text id="t83" text-anchor="start" x="1522" y="1056" font-size="17.5" font-weight="450" fill="#414c5f" class="">可选链路追踪</text>
+</g>
+</svg>

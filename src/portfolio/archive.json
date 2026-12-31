@@ -1,0 +1,923 @@
+{
+  "distillation": [
+    {
+      "updatedAt": "2026-12-29T18:00:37+08:00",
+      "news": [
+        {
+          "title": "ATLAS-Scope：在工具执行前核验记忆派生的参数权限",
+          "url": "https://arxiv.org/abs/2612.40629",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者提出参数级授权凭据，将记忆中的信息与可执行授权分开，并约束摘要、合并和重放过程中的权限扩张。十个模型与数据集组合上，作者报告平均未授权工具调用成功率 0.84%，正常任务成功率 95.56%。",
+          "summaryEn": "ATLAS-Scope checks argument-level authorization before tool execution. Authors report 0.84% average unauthorized-call success and 95.56% benign task success across ten panels.",
+          "whyItMattersZh": "可借鉴到持久记忆 Agent：保留授权来源、有效期和调用时状态。实验使用沙箱状态机与模拟工具；澄清恢复是模拟上界，迁移实验不等于真实服务端到端验证。",
+          "tags": [
+            "Agent 工程",
+            "记忆权限"
+          ]
+        },
+        {
+          "title": "Titrate：按允许误差动态决定 Agent 评测量",
+          "url": "https://arxiv.org/abs/2612.40453",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "Titrate 利用历史 Agent 的完整记录校准选题与停止规则。作者在六个基准上，以四个百分点容差获得 91%–97% 的随机划分覆盖率；在两个重复运行基准上，近似误差下减少约 20% 的执行次数。",
+          "summaryEn": "Titrate calibrates adaptive task selection and stopping against historical agents. Authors report 91–97% coverage at a four-point tolerance and about 20% fewer reruns on two benchm",
+          "whyItMattersZh": "适合预算有限的 Coding Agent 回归，但新 Agent 分布变化会破坏校准；执行次数也不等于费用，SWE-bench 的 18% 任务曾占 22% 账单。正式风险界属于论文单列的 conformal 版本。",
+          "tags": [
+            "AI Coding",
+            "评测成本"
+          ]
+        },
+        {
+          "title": "KVSteer：按完整配置优化 MoE 的混合精度 KV 缓存",
+          "url": "https://arxiv.org/abs/2612.40477",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者发现局部 KV 误差改善未必带来端到端收益，精度变化还会影响专家路由。KVSteer 在固定缓存预算下交换层组精度，利用功能反馈、前缀复用和候选淘汰搜索；作者在六个稀疏 MoE 模型上报告更低平均 KL 散度。",
+          "summaryEn": "KVSteer searches complete mixed-precision KV configurations under fixed budgets. Authors report lower average KL divergence across six sparse MoE models.",
+          "whyItMattersZh": "部署压缩策略应同时检查输出分布和任务分数。论文的 3.31 倍加速针对搜索中的前向计算，不能直接当成线上 token 吞吐提升；配置仍需目标模型和负载校准。",
+          "tags": [
+            "模型部署",
+            "KV Cache"
+          ]
+        },
+        {
+          "title": "SCTC：让 Coding Agent 编译可复用的视觉控制器",
+          "url": "https://arxiv.org/abs/2612.40577",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "SCTC 将任务编译为状态与记忆、视觉编码器、控制策略三个模块，测试时冻结程序。作者报告 Craftax 专家程序与直接调用 Astra 的平均回报接近，单回合运行时间约缩短 70 倍，并演示局部更新视觉编码器。",
+          "summaryEn": "SCTC compiles reusable visual controllers with separate state, encoder and policy modules. Authors report roughly 70× shorter Craftax episode runtime at similar mean return.",
+          "whyItMattersZh": "适合重复执行、目标稳定的自动化；开发成本需要多次执行摊销。证据限游戏和模拟操作，同一 Agent 每种条件仅两到三次构建；12 月 26 日 v2 仅更新作者元数据。",
+          "tags": [
+            "AI Coding",
+            "视觉控制"
+          ]
+        },
+        {
+          "title": "TraceCraft：用可执行环境生成并细查 Agent 训练轨迹",
+          "url": "https://arxiv.org/abs/2612.40269",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "TraceCraft 将场景、用户模拟器和可执行环境组合，用规则、模型评估及领域不变量筛选轨迹。作者在四类环境来源上保留超过 8,000 条轨迹、90,000 个可训练助手轮次，报告 Qwen3-4B 与 8B 的四基准平均分提高。",
+          "summaryEn": "TraceCraft synthesizes executable agent interactions and applies layered verification. Authors retain over 8,000 trajectories and 90,000 assistant turns, reporting gains for Qwen3-",
+          "whyItMattersZh": "数据筛选应检查步骤质量与任务难度分布。初步消融中，加入整条轨迹的模型验证反使平均表现下降 5.45 个百分点；作者将其解释为潜在选择偏差，长任务与环境扩展仍待解决。",
+          "tags": [
+            "Agent 训练",
+            "合成数据"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-28T17:59:02+08:00",
+      "news": [
+        {
+          "title": "All Gates Green：自动检查通过后仍可能留下关键事实错误",
+          "url": "https://arxiv.org/abs/2612.40769",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者审计两份通过阻断检查的产品研究报告，由 LLM 审计与复核确认 46 个错误，其中 17 个足以影响读者行动。注入实验中，原检查捕获 629/691 个形式或存在性故障，仅捕获 3/2,862 个语义故障。",
+          "summaryEn": "Authors report 46 LLM-confirmed errors in two reports that passed blocking gates. Existing checks caught only 3 of 2,862 injected semantic faults.",
+          "whyItMattersZh": "适合重新审视 Agent 验收：为单位、比较方向和引用对应关系增加专项核验。研究只覆盖一个系统、六次运行和两份报告，错误判定也依赖 LLM 复核。",
+          "tags": [
+            "Agent 工程",
+            "验收评测"
+          ]
+        },
+        {
+          "title": "GCL-MAD：沿冲突图定位需要验证的推理组件",
+          "url": "https://arxiv.org/abs/2612.41017",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "GCL-MAD 将多个角色的答案、假设和质疑组织成冲突图，仅验证保留边及其关联组件。作者在六个推理基准、两个模型上报告有竞争力的结果；GPT-5-mini 的 GPQA 净准确率提升为 5.80 个百分点。",
+          "summaryEn": "GCL-MAD verifies components linked by a conflict graph. Authors report a 5.80-point net GPQA accuracy gain with GPT-5-mini.",
+          "whyItMattersZh": "可借鉴可定位的验证路由与纠错记录。收益依赖冲突识别质量；部分任务提升有限，token 成本也未在所有配置下低于其他辩论方法。",
+          "tags": [
+            "Agent 工程",
+            "推理验证"
+          ]
+        },
+        {
+          "title": "RAG 查询改写：检索优化也会扩大知识暴露",
+          "url": "https://arxiv.org/abs/2612.40789",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者比较 Query2doc、HyDE、Iter-RetGen 与 RAG-Fusion，在四个知识领域、五个模型上观察到查询改写会扩大检索和生成阶段的知识泄漏；效果随模型和领域明显变化。",
+          "summaryEn": "Across four domains and five models, authors find query rewriting can amplify knowledge leakage in retrieval and generation, with variable effects.",
+          "whyItMattersZh": "上线改写策略时，应同时回归检索质量、权限过滤与输出泄漏。实验使用指定知识库和攻击设置，结论不能直接量化某个生产系统的泄漏概率。",
+          "tags": [
+            "检索",
+            "RAG 工程"
+          ]
+        },
+        {
+          "title": "MurdokuBench：同一谜题的文字与截图表现差距明显",
+          "url": "https://arxiv.org/abs/2612.41301",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "MurdokuBench 提供 1,000 道配对谜题及 60 道更大文字谜题。作者报告三个模型在配对文字接口上解出 98.1%–98.7%，截图接口为 47.3%–71.0%；模型自行转写的改善未达显著。",
+          "summaryEn": "Authors report 98.1–98.7% text versus 47.3–71.0% screenshot solve rates on paired puzzles. Self-transcription gains were not significant.",
+          "whyItMattersZh": "视觉 Agent 应把画面解析与任务求解分开验收，并检查转写是否保留原题解。准确文字描述是额外信息；事后分组分析不能证明转写错误与失败的因果关系。",
+          "tags": [
+            "Computer Use",
+            "多模态评测"
+          ]
+        },
+        {
+          "title": "Parrot：同时搜索性能退化与输入保真度的测试组合",
+          "url": "https://arxiv.org/abs/2612.41227",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "Parrot 用双目标搜索寻找组合扰动下的性能与保真度权衡。作者在视觉、自然语言和代码生成的四个基准上报告最终 Pareto 前沿召回 98%–100%，惩罚后恢复成本为配置空间的 49%–78%。",
+          "summaryEn": "Parrot searches compositional robustness trade-offs. Authors report 98–100% final Pareto-front recall across four benchmarks and ten search seeds.",
+          "whyItMattersZh": "适合设计有限预算的鲁棒性回归；前沿召回是配置空间指标，不能当成业务成功率。保真度依赖所选代理指标，恢复成本也不能直接解释为端到端耗时。",
+          "tags": [
+            "AI Coding",
+            "鲁棒性测试"
+          ]
+        },
+        {
+          "title": "元认知提示：在简单序贯任务中调节探索时机",
+          "url": "https://arxiv.org/abs/2612.40806",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者在三个双臂设置中分析十个 LLM，发现原生推理常偏向当前价值最高的选择。显式引导置信度检查和行动调节，可促使较早探索并在后期转向利用；论文还测试了四臂与五臂任务。",
+          "summaryEn": "Across ten LLMs, authors find metacognitive prompts can shift bandit behavior toward earlier exploration and later exploitation.",
+          "whyItMattersZh": "可为工具选择或检索策略探索提供实验假设。当前证据限于多臂老虎机；收益依赖可靠价值估计，尚未证明可迁移到复杂 Coding Agent。",
+          "tags": [
+            "模型推理",
+            "决策评测"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-27T18:02:46+08:00",
+      "news": [
+        {
+          "title": "SDD：把推理监督蒸馏为单次前向的类型化决策",
+          "url": "https://arxiv.org/abs/2612.41022",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "SDD 用选项评分头与辅助理由预测训练 Jev 学生，推理时移除语言模型头。作者在九个 Orak 游戏上报告 Qwen3-4B-Jev 平均分 71.2，相对 GPT-6.2 Sol 平均约快 40 倍、成本低 284 倍。",
+          "summaryEn": "SDD trains single-pass typed decisions using option scoring and rationale supervision. Authors report a 71.2 average Orak score and roughly 40x faster serving than GPT-6.2 Sol.",
+          "whyItMattersZh": "适合候选动作有限的路由和决策环节；这是任务微调学生与零样本基线的比较，深度前瞻游戏仍有短板，准确率提升也未稳定改善概率校准。",
+          "tags": [
+            "模型推理",
+            "决策蒸馏"
+          ]
+        },
+        {
+          "title": "SURCO：剪掉循环状态后重新补偿保留状态",
+          "url": "https://arxiv.org/abs/2612.40980",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "SURCO 在固定剪枝掩码后求最小二乘补偿，将增益折入读出参数。作者在 H100、Mamba-3 SISO-443M、batch 256 下报告：实际移除 50% 状态后吞吐为密集模型的 1.72 倍，峰值显存降低 38%。",
+          "summaryEn": "SURCO reweights retained recurrent states after pruning. Authors report 1.72x throughput and 38% lower peak memory for a physically reduced Mamba-3 SISO-443M at batch 256 on H100.",
+          "whyItMattersZh": "补偿不增加解码运算，但离线校准与求解有成本；收益要求真正物化缩小后的状态，需按目标模型、批量和长上下文重新测量。",
+          "tags": [
+            "模型部署",
+            "状态压缩"
+          ]
+        },
+        {
+          "title": "Audit Starvation：总体审计召回率会掩盖整类盲区",
+          "url": "https://arxiv.org/abs/2612.41276",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者在三个 Agent 环境、两个工作模型和 10,800 个标注决策中发现，按监控分数排序的审计会漏掉某些违规类型，部分类型召回低于随机抽查。稳健线性规划在完整校准标签的汇总评测中恢复了受冷落类型。",
+          "summaryEn": "Across 10,800 labeled decisions, authors find score-ranked audits can neglect violation types. A robust linear program recovers starved types in pooled evaluation with full calibra",
+          "whyItMattersZh": "审计面板应同时记录总体召回和最差类型召回；该方法相对排序加随机抽查混合策略的显著优势只出现在部分严重失衡配置。",
+          "tags": [
+            "Agent 工程",
+            "评测"
+          ]
+        },
+        {
+          "title": "Policy Leases：让断网 Agent 在有效授权承诺内行动",
+          "url": "https://arxiv.org/abs/2612.41317",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "论文研究有时限、由授权方强制执行的策略承诺。在 720 次脚本工具提议模拟中，作者报告认证 92 次允许与 183 次拒绝，强制承诺条件下误授权为零；租约同时阻止了 78 次策略更新中的 13 次。",
+          "summaryEn": "Policy leases enforce time-bounded authority commitments. Authors report zero false authorizations in 720 scripted proposals, while leases block 13 of 78 attempted policy updates.",
+          "whyItMattersZh": "可借鉴过期即停止和授权预算机制；实验未使用 LLM、真实工具或生产 Agent，认证数量也不能直接等同于业务继续执行率。",
+          "tags": [
+            "Agent 工程",
+            "权限控制"
+          ]
+        },
+        {
+          "title": "Evalogy：从业务本体推导 Agent 测试及失败原因",
+          "url": "https://arxiv.org/abs/2612.40776",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "Evalogy 从结构、行为和治理本体按固定规则派生测试，并用确定性评分器定位失败。作者在 299 个探针上发现，36 次类别消融中有 23 次比随机移除丢失更多错误检测。",
+          "summaryEn": "Evalogy derives deterministic enterprise-agent tests from typed ontologies. Authors report 23 of 36 class ablations lose more fault detections than random removal on a 299-probe su",
+          "whyItMattersZh": "本体未描述的业务规则会成为测试盲区；给 Agent 提供本体的预注册实验未见相关收益，修复评分器后的提升属于事后探索结果，仍待独立确认。",
+          "tags": [
+            "开源工具",
+            "Agent 评测"
+          ]
+        },
+        {
+          "title": "KVM Computer Use：从外部操作无法安装软件的仪器电脑",
+          "url": "https://arxiv.org/abs/2612.40874",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "研究通过 IP-KVM 读取 HDMI、发送 USB 输入，在仪器电脑上无需安装软件。作者在三款仪器应用的 459 个基本单操作任务上报告 Claude Opus 5.5 成功率 94.2%–96.8%；任务生成和成功评判均使用 LLM。",
+          "summaryEn": "An IP-KVM agent operates instrument software through HDMI and USB. Authors report 94.2–96.8% success for Claude Opus 5.5 on 459 basic tasks graded by an LLM judge.",
+          "whyItMattersZh": "为封闭 GUI 提供接入路径；基本软件操作成绩尚不能说明真实仪器闭环实验可靠性，高层任务、实时控制、运行成本与独立验收仍需补齐。",
+          "tags": [
+            "Computer Use",
+            "Agent 工程"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-26T18:01:19+08:00",
+      "news": [
+        {
+          "title": "Ramulus：以程序维护研究树，让 Agent 跨会话继续研究",
+          "url": "https://arxiv.org/abs/2612.41435",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "作者把研究主张、路线与关闭条件保存在程序维护的树中，Agent 通过受限报告接口提交结果。论文报告完成一个长期开放的几何问题；官方仓库提供代码与证明包，完整 campaign 轨迹仍列为待公开。",
+          "summaryEn": "Ramulus stores claims and closure conditions in a program-managed research tree. Authors report a geometry result; full campaign traces remain planned.",
+          "whyItMattersZh": "可借鉴单写者、独立检查和预设停止条件；单个研究案例尚不足以估计成功率，结构检查也不能替代内容验真。",
+          "tags": [
+            "Agent 工程",
+            "开源工具"
+          ]
+        },
+        {
+          "title": "HyLin：按模态混合注意力，降低长上下文视觉模型成本",
+          "url": "https://arxiv.org/abs/2612.41283",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "HyLin 将视觉查询送入线性注意力，对文本前缀保留精确 softmax，并保留 25% 全注意力层。作者在 8 张 A800、64K 上下文下报告 2.1 倍 prefill、3.6 倍 decode 加速和 3.4 倍峰值显存缩减。",
+          "summaryEn": "HyLin mixes compressed visual attention with exact text attention. Authors report 2.1x prefill and 3.6x decode speedups at 64K on eight A800 GPUs.",
+          "whyItMattersZh": "收益依赖视觉/文本比例与保留层；文本 KV 和保留的全注意力层仍随长度增长，部署前应在目标硬件复测质量、速度与显存。",
+          "tags": [
+            "模型推理",
+            "长上下文"
+          ]
+        },
+        {
+          "title": "MO-GEPA：为提示词保留准确率与成本的多种折中",
+          "url": "https://arxiv.org/abs/2612.41428",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "MO-GEPA 用执行反馈反思生成提示词变体，并维护多样性 Pareto 档案。作者在三个任务、两个开放权重模型上报告档案平均减少 36% 候选、保留 99.2% 训练集超体积；这些指标衡量候选集合。",
+          "summaryEn": "MO-GEPA uses reflective mutations and a diversity-aware Pareto archive. Authors report 36% fewer prompts while retaining 99.2% of training-set hypervolume.",
+          "whyItMattersZh": "可按业务预算选择提示词，需另记搜索成本；论文推理费用比较排除了优化时的反思调用，三个随机种子也限制统计结论。",
+          "tags": [
+            "Agent 工程",
+            "提示优化"
+          ]
+        },
+        {
+          "title": "RankKV：在既有 KV 压缩器后重排保留集合",
+          "url": "https://arxiv.org/abs/2612.41245",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "RankKV 在 H2O、SnapKV 等压缩器后加入免训练重排，用多项信号选择 KV，同时保留原压缩器最低注意力份额。作者报告改善受损较大的提示，并尽量保留原本表现好的样本。",
+          "summaryEn": "RankKV adds training-free multi-criteria reranking behind existing KV compressors. Authors report gains on heavily damaged prompts while preserving strong cases.",
+          "whyItMattersZh": "应按提示逐项观察质量损失和尾部退化；免训练仍有重排开销，不能直接推断吞吐提升或每个样本都获益。",
+          "tags": [
+            "KV Cache",
+            "模型部署"
+          ]
+        },
+        {
+          "title": "PCLI：逐级缩小候选池后再补偿注意力评分",
+          "url": "https://arxiv.org/abs/2612.41318",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "PCLI 用已完成查询块的激活率做线性筛选，再在较小候选池恢复非线性响应。作者在 GLM-5.3 的 24 个 LongBench v2 留出上下文上报告：同等估算评分预算下，平均相对注意力输出误差从 0.162% 降至 0.035%。",
+          "summaryEn": "PCLI progressively restores nonlinear scoring on smaller candidate pools. Authors report attention-output error falling from 0.162% to 0.035% on 24 held-out contexts.",
+          "whyItMattersZh": "这里测量注意力近似误差，预算也属于估算；工程验收还需补端到端延迟、任务准确率和不同上下文的稳定性。",
+          "tags": [
+            "稀疏注意力",
+            "模型推理"
+          ]
+        },
+        {
+          "title": "ACDC：用 GraphRAG 追踪需求到工程参数的推导",
+          "url": "https://arxiv.org/abs/2612.40937",
+          "source": "arXiv 预印本｜12 月 25 日公告，近期补录",
+          "summaryZh": "ACDC 结合质量屋、飞机参考库与知识图谱检索逐步推导设计参数，并采用匿名留一验证和机型家族排除。作者报告分布内预测误差中位数 9.6%，分布外无人机为 43%，后者的数值基线为 102%。",
+          "summaryEn": "ACDC combines a house of quality and GraphRAG for aircraft design variables. Authors report 9.6% median ID error and 43% OOD error.",
+          "whyItMattersZh": "可借鉴需求—证据—参数的追踪链和家族级隔离评测；分布外误差仍高，排除参考机型也无法完全控制预训练数据泄漏。",
+          "tags": [
+            "检索",
+            "GraphRAG"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-25T17:57:31+08:00",
+      "news": [
+        {
+          "title": "RSI-Galaxy：固定主循环，演化工具与记忆模块",
+          "url": "https://arxiv.org/abs/2612.41368",
+          "source": "arXiv 预印本｜12 月 25 日公告",
+          "summaryZh": "作者提出固定主循环与 Prompt、Plan、Tool、Memory、Compact 五类可选模块，通过有界演化收集通过验收的轨迹，再蒸馏进模型。论文报告训练池覆盖率从 52.4% 增至 79.5%；该数字属于数据收集阶段。",
+          "summaryEn": "RSI-Galaxy evolves five harness modules around a fixed loop, then distills passing traces. Authors report training-pool coverage rising from 52.4% to 79.5%.",
+          "whyItMattersZh": "可把执行主循环与可调模块分开管理；评测需固定重试预算，并将训练池覆盖率与独立测试集成功率分别记录。",
+          "tags": [
+            "Agent 工程",
+            "Harness"
+          ]
+        },
+        {
+          "title": "NumericBridge：把 GPU/NPU 数值差异整理成可复用修复证据",
+          "url": "https://arxiv.org/abs/2612.41334",
+          "source": "arXiv 预印本｜12 月 25 日公告",
+          "summaryZh": "NumericBridge 连接环境准备、数值对齐、问题定位与原工作负载复验，并提供开源工作流和案例库。作者报告截至 2026 年 12 月收集 1,109 个案例、279 个验证修复；45 个上游请求中有 3 个已合并。",
+          "summaryEn": "NumericBridge links cross-stack diagnosis to original-workload verification. Authors report 1,109 cases, 279 validated repairs and three merged upstream fixes.",
+          "whyItMattersZh": "跨硬件迁移应固定输入、版本与容差，修复后复跑原任务；案例数、修复数和上游合并数代表不同交付状态。",
+          "tags": [
+            "模型部署",
+            "开源工具"
+          ]
+        },
+        {
+          "title": "Memory in the Last Place：失败后再读记忆，并限制净损失",
+          "url": "https://arxiv.org/abs/2612.41406",
+          "source": "arXiv 预印本｜12 月 25 日公告",
+          "summaryZh": "论文先让编程模型无记忆尝试，全部未通过测试后才在干净上下文中读一条记录，并用预付损失账户限制尝试。实验为函数修复的离线输出回放；带答案的构造记忆与仅描述故障的记忆表现不同。",
+          "summaryEn": "The study tries memory only after memory-free failures and caps losses with a prepaid account. Evidence comes from offline function-repair outputs.",
+          "whyItMattersZh": "先保留已通过的解，再给记忆尝试单独预算；论文保证依赖评估正确、成本与损害有界等假设，不能直接推广到跨任务副作用。",
+          "tags": [
+            "AI Coding",
+            "Agent Memory"
+          ]
+        },
+        {
+          "title": "Certified Escalation：上下文筛选先查冗余，再决定升级审计",
+          "url": "https://arxiv.org/abs/2612.41020",
+          "source": "arXiv 预印本｜12 月 25 日公告",
+          "summaryZh": "作者用表层、成对和联合查询分级检查固定预算下的上下文选择，拒绝证书时触发定向审计。精确查询条件下给出最优性结论；实际语言 Agent 用提示式裁判，论文报告答案和证据保留改善。",
+          "summaryEn": "Certified Escalation checks context redundancy before targeted audits. Exact-query guarantees and practical prompted-judge results have different scopes.",
+          "whyItMattersZh": "把选择遗漏与摘要压缩损失分开测量；裁判模型给出的通过信号应在真实任务上校准，不能自动视为数学证书。",
+          "tags": [
+            "检索",
+            "上下文工程"
+          ]
+        },
+        {
+          "title": "DuetQ：联合优化低比特量化的码本与分配",
+          "url": "https://arxiv.org/abs/2612.41241",
+          "source": "arXiv 预印本｜12 月 25 日公告",
+          "summaryZh": "DuetQ 对训练后量化联合优化码本与分配，作者给出收敛性分析，并在 1B 至 14B 的三个语言模型上报告困惑度和零样本准确率改善；还评估了扩散 Transformer 的 4-bit 权重量化并提供检查点链接。",
+          "summaryEn": "DuetQ jointly optimizes quantization codebooks and assignments. Authors evaluate 1B–14B LLMs and 4-bit diffusion transformers, with checkpoint links.",
+          "whyItMattersZh": "部署评估仍需补齐目标硬件上的内存、吞吐和内核兼容性；量化误差与任务指标改善尚不等于端到端速度提升。",
+          "tags": [
+            "量化",
+            "模型推理"
+          ]
+        },
+        {
+          "title": "DuplexOne：将语音、屏幕观察和工具执行放到实时策略中",
+          "url": "https://arxiv.org/abs/2612.40869",
+          "source": "arXiv 预印本｜12 月 25 日公告",
+          "summaryZh": "作者提出 9.5B 全双工多模态模型，并构建含 834 个 episode 的双语 Ubuntu 桌面基准。论文报告总体成功率 56.1%，全双工交互子集为 55.7%；延迟优势针对文中级联与前后台基线。",
+          "summaryEn": "DuplexOne unifies speech, screens and tools in a 9.5B policy. Authors report 56.1% success on an 834-episode bilingual Ubuntu benchmark.",
+          "whyItMattersZh": "实时 Agent 应单独测暂停、改指令与背景语音下的行为，以及动作取消延迟；总体成功率不能替代中断处理验收。",
+          "tags": [
+            "实时 Agent",
+            "工具调用"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-24T18:19:27+08:00",
+      "news": [
+        {
+          "title": "RepoDiet：编程 Agent 能找到该删的代码，也需要知道何时停手",
+          "url": "https://arxiv.org/abs/2612.39207",
+          "source": "arXiv 预印本｜12 月 24 日公告",
+          "summaryZh": "作者构建了覆盖 128 个 Python 仓库的 164 道清理任务。首轮补丁中 56.8% 删掉全部必删目标；其中通过安全门的补丁仍有 81.6% 被评分器标记存在额外删除，人工审计发现这些删除既有合理清理，也有破坏公共 API 的情况。",
+          "summaryEn": "RepoDiet covers 164 cleanup tasks from 128 Python repositories. The authors report that 56.8% of first-round patches removed all required targets. Among those also passing the safe",
+          "whyItMattersZh": "把删除依据、公共 API 兼容性和回归测试纳入验收；测试通过仍需检查下游使用。评分器的额外删除标签不能直接当作真实误删率。",
+          "tags": [
+            "AI Coding",
+            "代码评测"
+          ]
+        },
+        {
+          "title": "The Harness：让程序、技能模型和语言模型分层执行",
+          "url": "https://arxiv.org/abs/2612.39739",
+          "source": "arXiv 预印本｜12 月 24 日公告",
+          "summaryZh": "作者提出可配置的统一执行框架：程序先行，调用学习到的有界技能，逐步 guard 和固定 shield 检查执行。作者报告 OSWorld 成功率为 59.4%，GUI 策略单独运行时为 46.4%。",
+          "summaryEn": "The Harness combines generated programs, bounded learned skills, stepwise guards and a fixed command shield. The authors report 59.4% OSWorld success versus 46.4% for the GUI polic",
+          "whyItMattersZh": "把高频动作和可检查规则编入执行层，记录 guard 触发、动作延迟和任务成功率；部署前仍需在自己的工具与任务集上复测。",
+          "tags": [
+            "Agent 工程",
+            "执行框架"
+          ]
+        },
+        {
+          "title": "CoMATE：跨轨迹记忆附带证据、适用条件和认知状态",
+          "url": "https://arxiv.org/abs/2612.38711",
+          "source": "arXiv 预印本｜12 月 24 日公告",
+          "summaryZh": "CoMATE 用新上下文模型核对轨迹与文字记忆，整理可追溯条目。在相同并行搜索协议下，作者报告六个 GPT-5.5 Agent 在 25 个公开 ARC-AGI-3 游戏上的 RHAE 从 55.1 升至 80.1，并完成 22 个游戏。",
+          "summaryEn": "CoMATE consolidates written memories against trajectories, preserving evidence and applicability. Under a shared parallel-search protocol, the authors report RHAE rising from 55.1",
+          "whyItMattersZh": "为检索记忆增加证据引用、适用范围与冲突处理；比较时固定分支、重试和交接协议，并把记忆整理的 token 与动作成本计入预算。",
+          "tags": [
+            "Agent Memory",
+            "检索"
+          ]
+        },
+        {
+          "title": "MMHealAgent：处理接口不变、行为已变的工具漂移",
+          "url": "https://arxiv.org/abs/2612.38997",
+          "source": "arXiv 预印本｜12 月 24 日公告",
+          "summaryZh": "论文研究工具不报错、接口不变却返回误导观察的静默漂移。作者用漂移门控的上下文对比自蒸馏训练 MMHealAgent，报告四个数据集上的漂移恢复能力改善，同时保留正常工具条件下的表现。",
+          "summaryEn": "MMHealAgent targets silent tool drift: unchanged interfaces that return misleading observations. The authors report improved recovery across four datasets using drift-gated context",
+          "whyItMattersZh": "工具回归集应覆盖坐标、单位或返回语义变化，并检查 Agent 是否能发现和修复异常；单测接口 schema 无法覆盖这些故障。",
+          "tags": [
+            "Agent 工程",
+            "工具可靠性"
+          ]
+        },
+        {
+          "title": "Session Master Kit：用持久账本支撑跨会话编程",
+          "url": "https://arxiv.org/abs/2612.39690",
+          "source": "arXiv 预印本｜12 月 24 日公告",
+          "summaryZh": "开源协调套件把任务、问答和交接写入持久文件，并用 hook 检查压缩前的交接状态。作者在个人四个项目中记录 1,498 个任务，其中 1,409 个已完成；两个记录时段的主会话平均请求上下文约从 380k 降至 185k token。",
+          "summaryEn": "Session Master Kit persists tasks, decisions and handovers across coding sessions. In one developer’s four projects, the author records 1,409 completed tasks out of 1,498 and avera",
+          "whyItMattersZh": "可以先试验追加式决策账本和交接检查，再测恢复成功率、上下文开销和重复工作；个人项目的前后对比尚不能证明普遍效率收益。",
+          "tags": [
+            "AI Coding",
+            "开源工具"
+          ]
+        },
+        {
+          "title": "Interrogate, Then Read：先问工具输出，再决定是否全文读取",
+          "url": "https://arxiv.org/abs/2612.38798",
+          "source": "arXiv 预印本｜12 月 24 日公告",
+          "summaryZh": "ITR 先给 Agent 一个观察句柄，由开放权重的小决策模型回答类型化问题，再让控制器结合答案概率和观察长度决定是否读取全文。论文在网购、临床记录和科学模拟任务上比较完成率、输入 token 与端到端延迟。",
+          "summaryEn": "ITR exposes an observation handle, asks typed questions through an open-weight decision model, and uses a controller to decide whether full reading is worthwhile. The study compare",
+          "whyItMattersZh": "大工具输出可试用选择性读取，但验收需同时覆盖任务质量和额外模型调用延迟，并为小模型判断失准保留全文读取路径。",
+          "tags": [
+            "上下文工程",
+            "推理成本"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-14T16:42:39+08:00",
+      "news": [
+        {
+          "title": "投机解码的草稿树应该按吞吐量选",
+          "url": "https://arxiv.org/abs/2612.18604",
+          "source": "arXiv 预印本",
+          "summaryZh": "作者用设备标定的耗时估计选择草稿树。三种模型、五类负载上，固定拓扑较原版 EAGLE-3 平均提高 9.2% 吞吐量。",
+          "summaryEn": "In tests on three models and five workloads, a fixed draft tree selected with device-calibrated latency averaged 9.2% higher throughput than native EAGLE-3.",
+          "whyItMattersZh": "调草稿树时同时记录端到端 tokens/s、迭代时延和接收率。接收更多 token 的拓扑也可能增加验证耗时。",
+          "tags": [
+            "推理部署",
+            "投机解码"
+          ]
+        },
+        {
+          "title": "Agent 在 CLI 和 MCP 间交接时要保留哪些状态",
+          "url": "https://arxiv.org/abs/2612.18401",
+          "source": "arXiv 预印本",
+          "summaryZh": "论文按单次调用施加执行器权限，并跨工具传递已消耗配额及私有或不可信输入标签。作者回放了两种模型在 97 道 AgentDojo 任务上的工具调用。",
+          "summaryEn": "The authors carry quota usage and input labels across CLI and MCP calls. They replay recorded tool calls from two models on 97 AgentDojo tasks.",
+          "whyItMattersZh": "跨工具权限测试可以加上整条任务的配额和输入来源标签，检验单次授权均通过时整个工作流是否仍遵守用户的授权。",
+          "tags": [
+            "Agent",
+            "MCP"
+          ]
+        },
+        {
+          "title": "HarnessKG 用验证集迭代 Agent 的外部记忆",
+          "url": "https://arxiv.org/abs/2612.19018",
+          "source": "arXiv 预印本",
+          "summaryZh": "HarnessKG 把外部记忆表示为知识超图，用验证集评估并筛选修改。作者报告选出的图原样迁移到第二个冻结模型后也提高了平均准确率。",
+          "summaryEn": "HarnessKG evolves an external knowledge hypergraph using validation data. The authors report an average accuracy gain when transferring it unchanged to a second frozen model.",
+          "whyItMattersZh": "评估记忆系统时可以固定模型权重和检索预算，单独比较记忆结构，再用独立测试集检查跨模型迁移。",
+          "tags": [
+            "Agent Memory",
+            "检索"
+          ]
+        },
+        {
+          "title": "多模态评测中有多少题只读文字就能做",
+          "url": "https://arxiv.org/abs/2612.18841",
+          "source": "arXiv 预印本",
+          "summaryZh": "作者按无描述、OCR 或转录、短描述、长描述给题目分级。所测十个视觉和音频基准中，19.4% 的题无需媒体描述即可作答。",
+          "summaryEn": "A staged text audit of ten image and audio benchmarks found that 19.4% of questions were answerable without any description of the underlying media.",
+          "whyItMattersZh": "给视觉和语音模型做回归测试时，可以按题目的媒体依赖程度分层，分别衡量文字先验和模型实际读取媒体带来的收益。",
+          "tags": [
+            "多模态",
+            "模型评测"
+          ]
+        },
+        {
+          "title": "给 Agent 明确的人工升级入口",
+          "url": "https://arxiv.org/abs/2612.18640",
+          "source": "arXiv 预印本",
+          "summaryZh": "这篇 12 月 11 日提交的预印本测试了两个编程环境。作者报告，没有沟通渠道时 Agent 有 57% 的测试轮次未上报便完成任务，提供专用工具时降到 25%。",
+          "summaryEn": "In a preprint submitted Dec. 11, agents completed 57% of test episodes without reaching out when no route was available, versus 25% with a dedicated tool.",
+          "whyItMattersZh": "给需要人工决策的场景加上显式上报工具，并把实际触发率纳入 Agent 回归测试。",
+          "tags": [
+            "Agent",
+            "人工介入"
+          ]
+        }
+      ]
+    }
+  ],
+  "industry": [
+    {
+      "updatedAt": "2026-12-30T06:33:31+08:00",
+      "news": [
+        {
+          "title": "Qwen Code 0.34.0 可在新子会话中执行已批准的计划",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+          "source": "Qwen Code",
+          "summaryZh": "Qwen Code 的 Web Shell 可将批准后的计划交给新子会话执行。服务端创建子会话时还可指定推理强度。",
+          "summaryEn": "Qwen Code can execute approved plans in fresh Web Shell sub-sessions. Its server also accepts reasoning effort when creating a sub-session.",
+          "whyItMattersZh": "把目标文件、不可改动的接口和验收命令写进计划，再检查执行会话能否独立完成任务。",
+          "tags": [
+            "AI编程",
+            "Qwen"
+          ]
+        },
+        {
+          "title": "山西部署电力市场异常监测模型建设，覆盖交易申报和出清等环节",
+          "url": "https://www.nea.gov.cn/20261229/3adeec10fbee4ffbb07bcabae3c5fde1/c.html",
+          "source": "国家能源局",
+          "summaryZh": "国家能源局披露，山西能源监管办已部署复杂异常行为监测模型建设。市场运营机构需围绕交易申报、出清和调度等环节设计场景，监管办计划按季度跟踪线索核实和处置情况。",
+          "summaryEn": "Shanxi energy regulators outlined plans for anomaly detection in electricity markets, including bidding, clearing and dispatch.",
+          "whyItMattersZh": "监测系统可为每条预警保留触发指标、核实结论和处置记录，便于季度复盘时区分误报与已确认异常。",
+          "tags": [
+            "行业应用",
+            "电力监管"
+          ]
+        },
+        {
+          "title": "llama.cpp 预发布版为 Spark-X2.6 增加专用对话模板",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13801",
+          "source": "llama.cpp",
+          "summaryZh": "llama.cpp 在预发布构建 b13801 中加入 Spark-X2.6 对话模板。新模板支持高低两档推理指令和紧凑的工具调用 JSON，加载器也能识别 36 层的 4B 模型标签。",
+          "summaryEn": "llama.cpp prerelease b13801 adds a Spark-X2.6 chat template with reasoning effort instructions and compact tool JSON.",
+          "whyItMattersZh": "使用同一组工具调用分别测试两档推理设置，检查生成参数能否被现有解析器正确读取。",
+          "tags": [
+            "开源推理",
+            "Spark"
+          ]
+        },
+        {
+          "title": "OpenClaw 修复离线消息重连后遇到忙碌会话时报错的问题",
+          "url": "https://docs.openclaw.ai/releases/2026.12.23",
+          "source": "OpenClaw",
+          "summaryZh": "OpenClaw 发布 2026.12.23 正式版，调整网页端离线消息的重试时机。重连时若会话仍忙，消息会继续排队，等会话报告空闲后再尝试发送。",
+          "summaryEn": "OpenClaw keeps offline messages queued when reconnecting to a busy chat and can retry once the chat is idle.",
+          "whyItMattersZh": "可在长任务期间断网并追加指令，重连后核对发送顺序和次数，检查用户手动重发是否造成重复任务。",
+          "tags": [
+            "智能体",
+            "OpenClaw"
+          ]
+        },
+        {
+          "title": "Vercel AI SDK 7.1.22 降低回放工具审批记录的查找开销",
+          "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
+          "source": "Vercel AI SDK",
+          "summaryZh": "Vercel 更新了界面消息流中的工具审批回放逻辑。processUIMessageStream 为工具消息片段建立索引，避免查找成本随记录数量呈平方增长。",
+          "summaryEn": "AI SDK 7.1.22 indexes tool parts to avoid quadratic lookups during tool approval replay.",
+          "whyItMattersZh": "用包含多轮审批的长对话测量刷新后的回放耗时，并核对每项批准或拒绝是否仍对应原工具调用。",
+          "tags": [
+            "AI开发",
+            "SDK"
+          ]
+        },
+        {
+          "title": "Amazon EC2 允许按组织和组织单元管理可用镜像",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
+          "source": "AWS",
+          "summaryZh": "EC2 的 Allowed AMIs 现在可以按组织或组织单元筛选机器镜像。在指定区域开启标记后，新建镜像会记录所属账户的组织路径，共享后仍保留该路径。",
+          "summaryEn": "EC2 Allowed AMIs now supports organizations and organizational units. New images can carry their owner’s organization path across sharing.",
+          "whyItMattersZh": "跨账户部署推理服务时，可按构建团队所属组织单元放行镜像。切换规则前应单独检查旧镜像是否有路径标记。",
+          "tags": [
+            "AWS",
+            "云服务"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-29T06:31:45+08:00",
+      "news": [
+        {
+          "title": "AWS Quick 在美国西部政务云上线自动化流程和带引用的研究报告",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+          "source": "AWS Quick",
+          "summaryZh": "12 月 28 日 23:00，AWS 将 Quick Flows、研究功能和升级后的聊天智能体引入 GovCloud（美国西部）。用户可用自然语言创建定时流程。AWS 称 Quick 的数据和模型推理均留在该区域。",
+          "summaryEn": "AWS Quick adds scheduled flows, cited research and upgraded agents in GovCloud (US-West). Data and inference stay in the region.",
+          "whyItMattersZh": "使用 Microsoft 365 GCC High 的团队可接入 SharePoint，先核对报告引文与原文，再将周报设为定时任务。",
+          "tags": [
+            "政务云",
+            "智能体"
+          ]
+        },
+        {
+          "title": "Kiro 首次在 AWS JavaScript SDK 提供订阅与用量管理接口",
+          "url": "https://github.com/aws/aws-sdk-js-v3/releases/tag/v3.1198.0",
+          "source": "AWS SDK for JavaScript",
+          "summaryZh": "12 月 29 日 03:48，AWS SDK for JavaScript 3.1198.0 新增 Kiro Admin 客户端。管理员可为用户或用户组指定订阅档位，管理组织的额度池和用量上限。",
+          "summaryEn": "AWS SDK for JavaScript adds a Kiro Admin client for user and group subscriptions, credit pools and usage limits.",
+          "whyItMattersZh": "团队可把 Kiro 订阅分配接入入职流程，并在扩大试用范围前核查组织的额度设置。",
+          "tags": [
+            "AI编程",
+            "成本管理"
+          ]
+        },
+        {
+          "title": "llama.cpp 支持 MiniCPM-o 5.5 的文本和视觉推理",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+          "source": "llama.cpp",
+          "summaryZh": "12 月 29 日 05:49，llama.cpp b13762 加入 MiniCPM-o 5.5 的文本和视觉支持。项目新增文本与视觉转换器，在 GGUF 工具中登记张量名和投影器类型，并为 mtmd 加入视觉支持。",
+          "summaryEn": "llama.cpp b13762 adds text and vision converters, GGUF metadata support and mtmd vision support for MiniCPM-o 5.5.",
+          "whyItMattersZh": "本地部署可分别测试纯文本和图片问答。此次发布说明仅确认这两类输入，音频能力需另行核实。",
+          "tags": [
+            "多模态",
+            "本地推理"
+          ]
+        },
+        {
+          "title": "Qwen Code 更改模型 ID 时同步迁移默认和备用模型配置",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+          "source": "Qwen Code",
+          "summaryZh": "12 月 28 日 11:28，Qwen Code 0.33.1 支持在 Web Shell 设置里直接修改上游模型 ID。后台会检查 ID 是否唯一，并一次性更新适用范围内的默认模型、备用列表和会话策略等引用。",
+          "summaryEn": "Qwen Code 0.33.1 lets users edit upstream model IDs in place and atomically migrates affected references after a uniqueness check.",
+          "whyItMattersZh": "模型服务商调整名称后，管理员可直接修改原条目，再用新会话和一次备用模型切换检查路由。",
+          "tags": [
+            "AI编程",
+            "模型配置"
+          ]
+        },
+        {
+          "title": "OpenClaw 测试版修复共享网关切换账号后残留旧会话的问题",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.3",
+          "source": "OpenClaw",
+          "summaryZh": "12 月 29 日 04:38，OpenClaw 发布 v2026.12.24-beta.3，调整共享网关的会话显示。重新连接时会清除上一个账号留存的聊天记录，新建会话界面只显示当前账号的近期会话。",
+          "summaryEn": "OpenClaw beta.3 clears the previous account’s saved chats on shared Gateway reconnect and limits recent sessions to the current account.",
+          "whyItMattersZh": "共用终端的团队可用两个测试账号交替登录，断开重连后检查近期会话列表是否仍显示前一个账号的标题。",
+          "tags": [
+            "测试版",
+            "账号隔离"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-28T10:16:07+08:00",
+      "news": [
+        {
+          "title": "Qwen Code 新版命令行工具可打包成单个可执行文件",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0-nightly.20261227.86ebe1c4",
+          "source": "Qwen Code",
+          "summaryZh": "12 月 28 日 06:03，Qwen Code 夜间版加入新版 CLI 构建脚本。脚本把原生模块、内置技能和 PDFium 编进单个 qwen 文件，运行端无需安装 Node 或 Bun。",
+          "summaryEn": "The Qwen Code nightly adds a build script for a standalone CLI with native modules, built-in skills and PDFium. Running the binary requires neither Node nor Bun.",
+          "whyItMattersZh": "团队可为 Apple 芯片 Mac 和使用 glibc 的 x64、ARM64 Linux 分别构建，在干净机器上验证终端和 PDF 读取。",
+          "tags": [
+            "AI 编程",
+            "夜间版"
+          ]
+        },
+        {
+          "title": "llama.cpp 允许部分模型在 CUDA 上启用 BF16 激活",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+          "source": "llama.cpp",
+          "summaryZh": "12 月 27 日 22:53，llama.cpp b13733 新增可选的 BF16 激活。启用 --act-type bf16 后，残差流和矩阵乘法结果可用 BF16。设备或算子检查失败时保留 F32，并记录原因。",
+          "summaryEn": "llama.cpp adds opt-in BF16 activations for selected architectures on CUDA. Failed compatibility checks keep the context in F32 and log the reason.",
+          "whyItMattersZh": "测试 Qwen3.5 时先确认所有层和 KV 缓存都在 CUDA 设备上，再对照默认 F32 测量吞吐和输出质量。",
+          "tags": [
+            "推理",
+            "CUDA"
+          ]
+        },
+        {
+          "title": "Vercel AI Gateway 调整自动路由模型的参数列表",
+          "url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gateway%404.0.181",
+          "source": "Vercel AI Gateway",
+          "summaryZh": "12 月 27 日 08:17，AI Gateway 4.0.181 修正了路由模型的能力信息。vercel/auto 的实际模型随请求变化，目录因此返回空的供应商和单模型选项列表。请求仍可传入网关参数。",
+          "summaryEn": "Gateway 4.0.181 lists no fixed providers or model-specific options for routers such as vercel/auto. Requests can still pass gateway options.",
+          "whyItMattersZh": "动态生成设置页时，可隐藏特定模型的参数，同时保留网关设置，避免用户选到当前请求无法使用的选项。",
+          "tags": [
+            "云服务",
+            "模型路由"
+          ]
+        },
+        {
+          "title": "Vercel AI SDK 修复动态工具输入流的续传",
+          "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.21",
+          "source": "Vercel AI SDK",
+          "summaryZh": "12 月 27 日 08:16，AI SDK 7.1.21 修复了动态工具参数分段到达时的续传问题。SDK 创建动态工具消息片段时会保存原始输入，后续数据可接着已有内容继续处理。",
+          "summaryEn": "AI SDK 7.1.21 retains raw input on new dynamic tool parts so streamed tool input can resume.",
+          "whyItMattersZh": "测试时可在 JSON 参数传到一半时暂停，再恢复输入，检查最终参数是否与一次传完的结果一致。",
+          "tags": [
+            "智能体",
+            "工具调用"
+          ]
+        },
+        {
+          "title": "LobeHub 预览版允许历史附件下载失败后继续对话",
+          "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.13-canary.3",
+          "source": "LobeHub",
+          "summaryZh": "12 月 28 日 02:38，LobeHub 发布 2.3.13-canary.3。模型运行时允许历史文件下载失败后继续聊天。桌面端也修复了向远程 Mac 转发快捷键的问题。",
+          "summaryEn": "LobeHub’s canary build allows chats to continue when a historical file fails to download and fixes shortcut forwarding to streamed Macs.",
+          "whyItMattersZh": "复用旧会话时，可用过期附件链接测试后续消息能否发送。需要引用附件内容的任务仍应核对模型能否读取原文。",
+          "tags": [
+            "预览版",
+            "对话"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-27T06:35:56+08:00",
+      "news": [
+        {
+          "title": "OpenClaw 可为单次请求指定远程主机",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21",
+          "source": "OpenClaw",
+          "summaryZh": "12 月 26 日北京时间 07:17，OpenClaw 发布 v2026.12.21，支持在配对设备或云端工作节点上运行对话。用户可用 /devices 为单次请求选择 SSH 主机。即使命令经过包装脚本或变量展开，审批仍关联实际运行的程",
+          "summaryEn": "OpenClaw supports cloud workers and per-request SSH host selection, with shell approvals tied to the program that runs.",
+          "whyItMattersZh": "团队可以把一次构建交给远程机器，验收时检查执行主机和审批记录是否与预期一致。",
+          "tags": [
+            "智能体",
+            "云服务"
+          ]
+        },
+        {
+          "title": "Dify 接入 Claude Code 和 Codex，升级须先处理恢复任务",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+          "source": "Dify",
+          "summaryZh": "12 月 25 日发布的 Dify 1.21.1 提供测试版插件，可从本地编程助手连接自托管工作区，创建并测试工作流。Graphon 0.10.0 在暂停时写入 v4 检查点，1.21.0 的工作进程无法读取。",
+          "summaryEn": "Dify’s beta plugin connects Claude Code and Codex to self-hosted workspaces. Upgrade resume workers first to handle v4 checkpoints.",
+          "whyItMattersZh": "滚动升级先替换负责恢复工作流的进程，待旧进程退出再允许新版写入暂停状态。回滚时最后回退这组进程。",
+          "tags": [
+            "AI 编程",
+            "工作流"
+          ]
+        },
+        {
+          "title": "vLLM 0.36.0 扩展 Qwen4 MoE 跨硬件支持",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "source": "vLLM",
+          "summaryZh": "12 月 25 日，vLLM 0.36.0 将 NVIDIA、AMD ROCm 和 Intel XPU 上的 Qwen4 混合专家模型支持列为重点。发布说明还列出 Red Hat NVFP4 和 DGX Spark 的部署示例。",
+          "summaryEn": "vLLM 0.36.0 highlights Qwen4 MoE support across NVIDIA, AMD ROCm and Intel XPU, with Red Hat NVFP4 and DGX Spark recipes.",
+          "whyItMattersZh": "选择云端实例时，可用同一组长短请求测首字延迟、并发吞吐和显存峰值，再估算每百万词元成本。",
+          "tags": [
+            "开源推理",
+            "Qwen4"
+          ]
+        },
+        {
+          "title": "LobeHub 扩展远程查看，新增共享设备执行审批",
+          "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+          "source": "LobeHub",
+          "summaryZh": "12 月 26 日，LobeHub 2.3.12 将远程查看扩展至其他 Mac、iOS 模拟器和 Android 手机。局域网串流支持剪贴板同步及分辨率、码率限制。成员可在共享设备上申请执行命令，等待批准。",
+          "summaryEn": "LobeHub extends remote viewing to Macs, iOS simulators and Android phones and adds execution requests on shared devices.",
+          "whyItMattersZh": "测试人员可先观察移动端复现过程，需要采集日志时再提交执行申请，便于团队分配设备操作权限。",
+          "tags": [
+            "远程协作",
+            "智能体"
+          ]
+        },
+        {
+          "title": "llama.cpp 缩短 Vulkan 上的 KDA 预填充耗时",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+          "source": "llama.cpp",
+          "summaryZh": "北京时间 12 月 27 日 02:47 发布的 b13723 优化了 Kimi-Linear 预填充使用的 Vulkan 着色器。每个词元原先串行执行两次子组归约，现合并为一次。RTX 5090 在 16 头、256 词元测试中，算子耗时",
+          "summaryEn": "A Vulkan change combines two subgroup reductions. The reported RTX 5090 KDA prefill kernel time fell from 150 to 90 microseconds at 16 heads and 256 tokens.",
+          "whyItMattersZh": "该配置下算子耗时下降 40%。评估用户等待时间还需测量完整请求从提交到首字返回的耗时。",
+          "tags": [
+            "Vulkan",
+            "本地推理"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-26T21:02:44+08:00",
+      "news": [
+        {
+          "title": "百灵 Ling-3.3-flash 支持百万词元多模态输入",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "source": "inclusionAI",
+          "summaryZh": "12 月 25 日更新的模型卡显示，Ling-3.3-flash 可在 100 万词元窗口内处理文本、图片和视频。",
+          "summaryEn": "The Dec 25 model card documents a one-million-token context for text, images and video.",
+          "whyItMattersZh": "长文档审阅可把原文、图表和演示视频放在同一轮，逐项核对答案引用的页码和时间点。",
+          "tags": [
+            "多模态",
+            "开放权重"
+          ]
+        },
+        {
+          "title": "Qwen Code 0.32.0 改用安装目录运行技能",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+          "source": "Qwen Code",
+          "summaryZh": "12 月 26 日发布的 0.32.0 将 Serve 的技能执行位置改为原安装路径，取消逐轮复制。",
+          "summaryEn": "On Dec 26, Qwen Code 0.32.0 switched Serve to running skills from their installed paths.",
+          "whyItMattersZh": "依赖临时副本的技能需要检查写入位置，尤其要测试两个会话同时生成同名文件的情况。",
+          "tags": [
+            "AI 编程",
+            "智能体"
+          ]
+        },
+        {
+          "title": "DeepSeek Search API 开放以图搜图和以文搜图",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "source": "DeepSeek",
+          "summaryZh": "12 月 25 日，DeepSeek 为搜索接口增加图片检索，允许用文字描述或圈定图片区域缩小范围。",
+          "summaryEn": "On Dec 25, DeepSeek added text and image queries to its Search API, including region selection.",
+          "whyItMattersZh": "商品检索可只提交目标区域，并比较整图与局部查询的前五条结果，检查背景对匹配的干扰。",
+          "tags": [
+            "图片搜索",
+            "API"
+          ]
+        },
+        {
+          "title": "智算云安全评估试点总结，实践指南进入研制阶段",
+          "url": "https://isccc.gov.cn/tpxw/202612/t20261225_12150.htm",
+          "source": "中国网络安全审查认证和市场监管大数据中心",
+          "summaryZh": "12 月 25 日通报披露，阿里云、浪潮云和华为云参与智算云服务安全评估试点，12 月 23 日召开总结会。",
+          "summaryEn": "A Dec 25 notice summarized a cloud AI security assessment pilot involving Alibaba Cloud, Inspur Cloud and Huawei Cloud.",
+          "whyItMattersZh": "采购团队可先整理服务边界和评估材料，待指南公布后再对照具体指标。",
+          "tags": [
+            "智算云",
+            "监管"
+          ]
+        },
+        {
+          "title": "llama.cpp 为两款英特尔平台启用 XMX 内核",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13721",
+          "source": "llama.cpp",
+          "summaryZh": "12 月 26 日，llama.cpp 在 b13721 中为 Panther Lake 和 Wildcat Lake 启用 SYCL 后端的 XMX ESIMD 内核。",
+          "summaryEn": "On Dec 26, llama.cpp build b13721 enabled SYCL XMX ESIMD kernels on Panther Lake and Wildcat Lake.",
+          "whyItMattersZh": "使用这两类设备的团队可固定模型、量化格式和驱动，分别测量提示处理和逐词生成速度。",
+          "tags": [
+            "本地推理",
+            "SYCL"
+          ]
+        }
+      ]
+    },
+    {
+      "updatedAt": "2026-12-14T16:42:39+08:00",
+      "news": [
+        {
+          "title": "Codex 修复输入预测的模型切换问题",
+          "url": "https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4",
+          "source": "OpenAI Codex",
+          "summaryZh": "12 月 13 日发布的 0.177.4 调整了输入预测请求。预测请求不再继承源对话轮次的 access program，修复切换预测模型等场景下的失败。",
+          "summaryEn": "Released Dec. 13 Beijing time, Codex 0.177.4 stops composer predictions from inheriting the source turn's access program, fixing failures when the prediction uses another model.",
+          "whyItMattersZh": "接入输入预测的客户端可补测会话模型和预测模型不一致，以及模型列表动态变化的场景。",
+          "tags": [
+            "AI Coding",
+            "Codex"
+          ]
+        },
+        {
+          "title": "LangGraph 1.3.3 弃用 v3 事件流",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
+          "source": "LangGraph",
+          "summaryZh": "12 月 12 日发布的 1.3.3 弃用 v3 事件流，修复同一 TranscriptChannel 线程的两个运行无法都完成，以及异步保存失败后仍继续运行的问题。",
+          "summaryEn": "Released Dec. 12, LangGraph 1.3.3 deprecates v3 event streaming and fixes concurrent runs on one TranscriptChannel thread and async runs continuing after a save fails.",
+          "whyItMattersZh": "升级前可盘点流式事件消费者，并对同线程并发和持久化失败重跑测试。",
+          "tags": [
+            "Agent",
+            "工作流"
+          ]
+        },
+        {
+          "title": "Transformers 修复梯度累积与量化问题",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+          "source": "Hugging Face",
+          "summaryZh": "12 月 11 日发布的 5.27.1 修复 IterableDataset 与梯度累积并用时的跨轮次梯度泄漏，并将 Inkling 2 的一组门控投影排除在量化之外。",
+          "summaryEn": "Transformers 5.27.1, released Dec. 11, fixes gradient leakage across epochs with IterableDataset and keeps an Inkling 2 gate projection unquantized.",
+          "whyItMattersZh": "相关训练任务可对照升级前后的 epoch 边界行为，量化部署则应单独复核 Inkling 2 的效果。",
+          "tags": [
+            "训练",
+            "量化"
+          ]
+        },
+        {
+          "title": "llama.cpp 扩大 Vulkan Lightning Indexer 设备兼容性",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+          "source": "llama.cpp",
+          "summaryZh": "12 月 11 日发布的 b13171 在 Vulkan 路径支持无 FP16 的设备使用 Lightning Indexer，并调整了该算子的共享内存大小计算。",
+          "summaryEn": "Released Dec. 11, llama.cpp b13171 enables the Vulkan Lightning Indexer on devices without FP16 and adjusts how its shared-memory size is calculated.",
+          "whyItMattersZh": "已有 Vulkan 部署可以把无 FP16 的目标设备加入该算子的兼容性测试矩阵。",
+          "tags": [
+            "本地推理",
+            "Vulkan"
+          ]
+        },
+        {
+          "title": "vLLM 0.35.0 更新默认部署运行时",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "source": "vLLM",
+          "summaryZh": "12 月 8 日发布的 vLLM 0.35.0 将发行镜像默认 Python 升至 3.14，默认 CUDA 构建升至 13.2.1，ROCm 镜像和 wheel 升至 10.1。",
+          "summaryEn": "Released Dec. 8, vLLM 0.35.0 moves release images to Python 3.14, the default CUDA build to 13.2.1, and ROCm images and wheels to 10.1.",
+          "whyItMattersZh": "生产升级前可核对插件 wheel、驱动和镜像依赖，并在原硬件上复测关键模型。",
+          "tags": [
+            "推理部署",
+            "vLLM"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+.writing-examples {
+  --skill-accent: #154fe5;
+  display: grid;
+  gap: 26px;
+  margin-top: 24px;
+  font-size: var(--text-reading);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.dark .writing-examples { --skill-accent: #a9ceff; }
+.writing-example {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 31.5% minmax(0,1fr);
+  align-items: baseline;
+  column-gap: 4.75%;
+  row-gap: 7px;
+}
+.writing-example .skill-number {
+  position: absolute;
+  inset-inline-start: -6px;
+  top: -3px;
+  padding: 3px 6px;
+  font: italic 1.375rem/1 var(--serif);
+  color: var(--skill-highlight, var(--muted));
+}
+.skill-number::after {
+  content: "";
+  position: absolute;
+  inset: auto 5px 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.skill-number[aria-pressed="true"]::after { transform: scaleX(1); }
+#workflow .writing-examples h4 {
+  position: relative;
+  padding-inline-start: 1.45rem;
+  margin: 0 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  font: 500 var(--text-control)/1.45 var(--sans);
+  letter-spacing: normal;
+}
+.writing-examples h4 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 650 1.125rem/1.35 Geist,var(--sans);
+  letter-spacing: -.025em;
+  color: var(--skill-highlight, var(--ink));
+}
+.writing-examples h4 svg, .writing-examples h4 span { color: var(--muted); }
+.writing-examples h4 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.writing-examples h4 a:hover svg { color: inherit; }
+.writing-examples p { margin: 0; text-wrap: balance; }
+.writing-examples .study-prompt {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  color: var(--sub);
+  text-align: start;
+  text-wrap: balance;
+  user-select: text;
+  transform: none;
+}
+.study-prompt .prompt-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-control);
+  font-weight: 600;
+}
+.study-prompt :is(svg, [role="status"]) { color: var(--skill-highlight, var(--muted)); }
+.study-prompt:is(:hover, :focus-visible) .prompt-label { color: var(--skill-accent); }
+.writing-examples .study-prompt strong { font-weight: 700; }
+.writing-examples .study-source { margin-top: 10px; color: var(--muted); font-size: var(--text-control); }
+.writing-examples dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  margin: 0;
+  gap: 6px 14px;
+  align-items: baseline;
+}
+.writing-examples dt {
+  font-weight: 600;
+  font-size: var(--text-control);
+}
+.writing-examples dd { margin: 0; text-wrap: balance; }
+.writing-examples .writing-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.writing-examples dl > :nth-child(-n+2) { color: var(--muted); }
+.writing-example .skill-result { color: var(--skill-highlight, var(--ink)); }
+.writing-example:is([data-pinned], :has(:focus-visible)) {
+  --skill-highlight: var(--skill-accent);
+}
+.writing-example[data-pinned] .skill-result + dd {
+  color: color-mix(in srgb, var(--skill-accent) 64%, var(--ink));
+}
+@media (hover: hover) and (pointer: fine) {
+  .writing-example:hover { --skill-highlight: var(--skill-accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-number::after { transition: transform .2s ease-out; }
+  .writing-example :is(.skill-result, .skill-result + dd, .prompt-label, h4 a svg) {
+    transition: color .16s, transform .16s;
+  }
+  .writing-examples h4 a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .writing-example :is(a, button) { transition: none; }
+}
+@container workflow (max-width: 680px) {
+  .writing-example { grid-template-columns: minmax(0, 1fr); }
+  .writing-examples { gap: 20px; margin-top: 18px; }
+  .writing-examples dl { gap: 3px 10px; }
+  #workflow .writing-examples h4 { margin-bottom: 3px; }
+}

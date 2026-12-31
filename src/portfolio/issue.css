@@ -1,0 +1,104 @@
+.read-issue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-size: var(--text-reading);
+  font-weight: 550;
+  padding: 10px 0;
+}
+.read-issue svg {
+  transition: translate 0.2s ease;
+}
+.read-issue:hover svg {
+  translate: 4px 0;
+}
+.issue-page.wrap {
+  max-width: 860px;
+  padding-top: 10px;
+}
+.issue-heading {
+  position: sticky;
+  top: var(--header);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 18px 0;
+  background: var(--paper);
+}
+/* Hide the edges of previous stories behind the pinned heading. */
+.issue-heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 max(-7vw, -56px) -10px;
+  background: var(--paper);
+  pointer-events: none;
+}
+.issue-page .issue-heading h2 {
+  font-size: clamp(1.1875rem, 1.88vw, 1.625rem);
+  margin: 0;
+}
+.issue-heading time {
+  color: var(--muted);
+  font-size: var(--text-control);
+}
+.issue-heading a {
+  margin-left: auto;
+  color: var(--blue);
+  font-size: var(--text-reading);
+}
+.issue-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.issue-page .briefItem b {
+  font-size: 1.1875rem;
+}
+.issue-page .briefItem p {
+  font-size: var(--text-body);
+  color: var(--sub);
+}
+.issue-page .briefList {
+  padding: 16px 0 40px;
+}
+@media (max-width: 600px) {
+  .issue-heading {
+    gap: 2px 6px;
+    padding: 10px 0;
+  }
+  .issue-heading time {
+    order: 3;
+    width: 100%;
+    font-size: 12px;
+  }
+  .issue-heading a {
+    font-size: var(--text-caption);
+  }
+  .issue-page .briefItem b {
+    font-size: 1.0625rem;
+  }
+  .issue-page .briefItem p {
+    font-size: var(--text-reading);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-issue:hover svg {
+    translate: none;
+  }
+}
+
+/* Make room for the first unread item even when only one story remains. */
+.issue-rest {
+  margin-top: 16px;
+  min-height: calc(100svh - var(--header) - 216px);
+}
+.issue-page.daily-page,
+.issue-page .briefList {
+  animation: none;
+}
+.issue-page .briefItem {
+  scroll-margin-top: 68px;
+}
