@@ -293,14 +293,14 @@ export const milestones = [
   ],
   [
     "2026",
-    ["AI 工作流与个人网站", "AI workflows and my website"],
+    ["Agent 应用开发与技术研究", "Agent development and research"],
     [
-      "我把每天的技术阅读整理成两期「每日精选」。早报追踪模型发布和开源项目更新，晚间的「每日蒸馏」记录论文与工程博客里的实验条件和结论。每条选读都保留原文链接。我还把日期和条目序号写进站内链接，分享时可以直接打开当期的那篇选读。",
-      "I built two daily editions into this site. The morning brief tracks model releases and open-source updates. The evening digest records experimental setups and findings from papers and engineering blogs. Each entry links to its source and has a dated link that opens the exact item in the archive.",
+      "围绕企业知识检索与智能体长期记忆开发了企业知识助手、跨会话记忆系统 MemoHub 等 Agent 项目，在持续参与开源项目的过程中，我逐渐将研究方向聚焦于智能体架构、模型推理和知识管理，并结合前沿论文与工程实验探索不同技术方案在实际应用中的表现与局限。",
+      "My work on enterprise knowledge retrieval and long-term agent memory includes an enterprise knowledge assistant and MemoHub, a system that helps agents retain information across sessions. As I continued contributing to open source, my research interests shifted toward agent architecture, model inference and knowledge management. I draw on recent papers and hands-on experiments to understand how different approaches perform in practice and where they fall short.",
     ],
     {
-      role: ["独立开发", "Independent developer"],
-      emphasis: /(每日蒸馏|evening digest)/,
+      role: ["全栈工程师", "Full-stack engineer"],
+      emphasis: /(企业知识助手|MemoHub|enterprise knowledge assistant)/,
       href: "#daily",
       label: ["查看每日精选", "Read the daily brief"],
     },
