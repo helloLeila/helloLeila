@@ -1,64 +1,64 @@
 {
-  "updatedAt": "2026-12-31T06:30:00+08:00",
+  "updatedAt": "2027-01-01T06:32:13+08:00",
   "news": [
     {
-      "title": "小米发布 Xiaomi-Robotics-2，两台机器人连续折盒 20 小时",
-      "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
-      "source": "小米机器人",
-      "summaryZh": "小米披露，两台搭载新模型的机器人在汽车工厂连续自主作业 20 小时，共折好 3294 个盒子。遇到来料偏移或视野遮挡时，模型可以实时调整运动轨迹，纠正抓取偏差。",
-      "summaryEn": "Xiaomi reports that two robots running Xiaomi-Robotics-2 folded 3,294 boxes together over 20 continuous hours at its EV factory. The model adjusts trajectories in real time.",
-      "whyItMattersZh": "评估其他产线时，应按工位记录每小时合格件数、卡料次数和人工接管时间。两台设备的合计产量不能直接当作单机速度。",
+      "title": "深圳公布首批 19 个“人工智能+”联合攻关项目，顺丰牵头物流拣选",
+      "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_13141169.html",
+      "source": "深圳市工业和信息化局",
+      "summaryZh": "深圳首批清单列出 19 个项目及参与单位，覆盖物流、制造、养老等场景。顺丰科技将联合自变量机器人等单位研究自主供件和拣选。制造业项目还包括电路板产线机器人数据采集和表面缺陷检测。",
+      "summaryEn": "Shenzhen listed 19 joint AI projects. SF Technology leads a logistics project on automated parcel feeding and picking with X Square Robot and a research lab.",
+      "whyItMattersZh": "物流项目可按包裹材质和堆叠程度分别统计抓取成功率，再看每小时需要人工处理多少次异常。",
       "tags": [
-        "机器人",
-        "工业AI"
+        "深圳",
+        "具身智能"
       ]
     },
     {
-      "title": "Qwen Code 0.35.0 开放多会话协作实验功能",
-      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "title": "llama.cpp 1.3.0 支持用磁盘扩展 MoE 专家缓存",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "source": "llama.cpp",
+      "summaryZh": "llama.cpp 1.3.0 为混合专家模型增加磁盘缓存层，支持预热和自动适配。服务端还支持持久化提示词缓存，并能根据请求共享的前缀安排执行顺序。",
+      "summaryEn": "llama.cpp 1.3.0 adds a disk-backed host tier for MoE caching, warmup, automatic fitting, persistent prompt caching and shared-prefix scheduling.",
+      "whyItMattersZh": "在内存有限的机器上，可分别测试冷启动、预热后和频繁切换任务时的首字延迟，同时记录磁盘读取量。",
+      "tags": [
+        "本地推理",
+        "开源"
+      ]
+    },
+    {
+      "title": "Qwen Code 0.35.1 调整 Python 和 TypeScript SDK 的默认权限",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
       "source": "Qwen Code",
-      "summaryZh": "Qwen Code 在 Web Shell 增加 Swarm 实时面板，由后台服务协调多个会话。experimental.swarm 默认关闭，修改后无需重启后台服务。Managed Agent 还可中断当前模型输出，立即发送排队中的消息。",
-      "summaryEn": "Qwen Code 0.35.0 adds daemon-led multi-session orchestration and a live Swarm panel. The experimental feature is off by default and can be enabled without restarting the daemon.",
-      "whyItMattersZh": "可让两个会话分别排查实现与测试，再临时变更需求，检查各会话收到新指令的时间和已写入的文件。",
+      "summaryZh": "在支持该功能的 CLI 上，两个 SDK 的 stream-JSON 会话默认采用 Ask Permissions，显式指定的模式和配置仍优先。Auto 模式下，常规本地读取、搜索和可识别的只读命令可以跳过确认及分类器调用。",
+      "summaryEn": "Qwen Code 0.35.1 defaults stream-JSON sessions to Ask Permissions on supported CLIs for both SDKs. Explicit settings take precedence.",
+      "whyItMattersZh": "无人值守任务升级前，可用一个需要写文件的测试任务检查权限请求由谁接收，避免脚本一直等待确认。",
       "tags": [
         "AI编程",
-        "智能体"
+        "SDK"
       ]
     },
     {
-      "title": "阿里云百炼支持在实时转写中区分发言人",
-      "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
-      "source": "阿里云百炼",
-      "summaryZh": "百炼北京地域的 Qwen-Audio-4-ASR-Streaming 新增可选的实时分角色转写。开启后，增量文本带有说话人标识。模型也支持识别多人重叠发言。",
-      "summaryEn": "Alibaba Cloud lists optional real-time speaker labels for Qwen-Audio-4-ASR-Streaming in Beijing. The model also supports overlapping speech.",
-      "whyItMattersZh": "会议助手可按发言人整理待办。测试时应单独统计插话片段中发言人标错的比例，避免把承诺分配给错误的人。",
+      "title": "OpenClaw 修复网关重启时已生成的回复丢失问题",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25",
+      "source": "OpenClaw",
+      "summaryZh": "OpenClaw 发布 2026.12.25 版。网关在投递途中重启，或命令行回复后的摘要生成失败时，系统会保留已经完成的回答。Codex 会等待正在生成的摘要完成，恢复时跳过中断前已经保存的消息。",
+      "summaryEn": "OpenClaw 2026.12.25 preserves completed replies across gateway restarts during delivery. Codex skips messages saved before an interruption.",
+      "whyItMattersZh": "测试恢复流程时，可在生成结束、消息送达前重启网关，分别核对会话记录与收件端实际收到的消息数。",
       "tags": [
-        "云服务",
-        "语音识别"
+        "智能体",
+        "消息投递"
       ]
     },
     {
-      "title": "国家网信办公布第二十批境内深度合成服务算法备案信息",
-      "url": "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm",
-      "source": "国家网信办",
-      "summaryZh": "国家网信办公布第二十批备案信息，具体条目可通过互联网信息服务算法备案系统查询。公告重申，具有舆论属性或者社会动员能力的深度合成服务提供者须履行备案、变更和注销手续，技术支持者应参照履行。",
-      "summaryEn": "China’s cyberspace regulator published the twentieth batch of domestic deep synthesis algorithm filings and reiterated the obligations of covered providers and technical supporters",
-      "whyItMattersZh": "接入第三方生成服务时，可在备案系统核对算法名称和备案主体，并在供应商或服务版本变更时复查。",
+      "title": "江苏计划打造至少 30 个“人工智能＋交通执法”应用场景",
+      "url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261231_4230769.html",
+      "source": "交通运输部网站 · 中国交通新闻网",
+      "summaryZh": "据交通运输部网站报道，江苏省交通运输厅在“十五五”实施方案中提出建设 30 个以上 AI 交通执法应用场景。方案还提出，到 2030 年大件运输智能审批覆盖率达到 100%。报道未披露具体模型及审批准确率。",
+      "summaryEn": "Jiangsu plans at least 30 AI applications in transport enforcement and targets full coverage of intelligent approvals for oversized transport by 2030.",
+      "whyItMattersZh": "评估审批系统时，可把系统覆盖的申请比例、退回补件率和人工复核后的改判率分开统计。",
       "tags": [
-        "监管",
-        "深度合成"
-      ]
-    },
-    {
-      "title": "llama.cpp 预发布版为 HY4 Flash 加入原生 DFly2 推测解码支持",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841",
-      "source": "llama.cpp",
-      "summaryZh": "llama.cpp 在预发布构建 b13841 中为 HY4 Flash 加入原生 DFly2 候选生成路径。临时候选块与目标模型缓存分开存放，验证器负责回滚。多个并发请求可以批量生成候选。",
-      "summaryEn": "The llama.cpp b13841 prerelease adds native DFly2 drafting for HY4 Flash. Temporary blocks stay outside the target cache and the verifier handles rollback.",
-      "whyItMattersZh": "用相同的提示词分别跑单请求和多并发，记录候选接受率、生成速度和显存峰值，再判断是否启用。",
-      "tags": [
-        "推理优化",
-        "开源"
+        "行业政策",
+        "智慧交通"
       ]
     }
   ]
