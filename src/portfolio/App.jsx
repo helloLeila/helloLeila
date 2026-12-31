@@ -447,8 +447,8 @@ function About({ t }) {
         </p>
         <p>
           {t(
-            "过去几年，我参与了企业管理中台、流程门户及智能体平台的研发，工作涵盖技术架构设计、业务流程编排与应用开发。其中，我参与重构的流程门户服务于 31 家省级分公司。",
-            "Over the past few years, I’ve worked on enterprise operations, workflow and AI agent platforms. My work has ranged from system architecture and workflow orchestration to application development. One workflow portal I helped rebuild serves 31 provincial branches.",
+            "过去几年，我参与了企业管理中台和智能体平台的研发，主要负责应用架构设计与跨系统流程编排。其中，我参与重构的流程管理平台覆盖了 31 家省级分公司。",
+            "Over the past few years, I’ve worked on enterprise operations and AI agent platforms, designing application architectures and orchestrating workflows across systems. The workflow management platform I helped rebuild serves 31 provincial branches.",
           )}
         </p>
         <p>

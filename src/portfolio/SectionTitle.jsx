@@ -1,24 +1,12 @@
 // Small illustrations on the same 36-unit grid as the carrot in the header.
 const drawings = {
   projects: (
-    <g transform="rotate(-7 18 18)">
-      <path
-        fill="#84b7ff"
-        d="M4 22.8L18 16L32 22.8Q35 24.3 32 26L20 32.5Q18 33.6 16 32.5L4 26Q1 24.3 4 22.8Z"
-      />
-      <path
-        fill="#86dbbe"
-        d="M4 17.1L18 10L32 17.1Q35 18.6 32 20.2L20 26.6Q18 27.7 16 26.6L4 20.2Q1 18.6 4 17.1Z"
-      />
-      <path
-        fill="#d6f1ff"
-        d="M4 11.5L9 9Q10.5 8.3 12 9.2L16.5 11.7Q18 12.5 19.5 11.7L24 9.2Q25.5 8.3 27 9L32 11.5Q35 13 32 14.6L20 21Q18 22 16 21L4 14.6Q1 13 4 11.5Z"
-      />
-      <path
-        fill="#ffcf5a"
-        strokeWidth="1.8"
-        d="M11.8 4.4L16.4 2Q18 1.2 19.6 2L24.2 4.4Q25.8 5.3 24.2 6.2L19.6 8.6Q18 9.4 16.4 8.6L11.8 6.2Q10.2 5.3 11.8 4.4Z"
-      />
+    <g strokeWidth="1.75">
+      <path fill="#8bd3c0" d="M3 10L18 2L33 10L18 18Z" />
+      <path fill="#dcecff" d="M3 10L18 18V34L3 26Z" />
+      <path fill="#7eaaf0" d="M18 18L33 10V26L18 34Z" />
+      <path fill="#fff" d="M10.5 14L18 10L25.5 14V22L18 26L10.5 22Z" />
+      <path d="M18 10V18L10.5 22M18 18L25.5 22" />
     </g>
   ),
   "open-source": (
