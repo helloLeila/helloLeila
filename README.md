@@ -21,7 +21,7 @@
 
 - **AI Infra** · 大模型推理服务、多模态推理中的 KV Cache 复用与首 token 延迟优化
 - **Agentic RL** · 多步决策中的反馈学习与策略的跨模型迁移
-- **Embodied AI** · 视觉语言动作模型（VLA）的微调、真机部署与连续控制中的误差累积
+- **Physical AI / Embodied AI** · 机械臂抓空后，Robot-Use Agents（RUA）如何根据相机画面和夹爪状态发现偏差，调整下一次抓取的位置？
 
 [个人网站](https://helloleila.github.io/helloLeila/) · [掘金技术手记](https://juejin.cn/user/2027961840568605/posts)
 
