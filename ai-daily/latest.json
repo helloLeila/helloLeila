@@ -1,76 +1,76 @@
 {
-  "updatedAt": "2026-12-31T18:05:56+08:00",
+  "updatedAt": "2027-01-02T18:02:44+08:00",
   "news": [
     {
-      "title": "EviMap：用复测证据约束 Agent harness 自我改进",
-      "url": "https://arxiv.org/abs/2612.48915",
-      "source": "arXiv 预印本｜12 月 31 日公告",
-      "summaryZh": "作者复测 OfficeQA 的 63 个表面修复，发现部分成功来自运行波动。EviMap 保存任务历史并分开评估版本收益与单项修复归因；三次搜索均值相对 Meta-Harness 在 OfficeQA、BrowseComp-Plus 提高",
-      "summaryEn": "EviMap separates harness acceptance from fix attribution using task histories and reruns; authors report gains on OfficeQA and BrowseComp-Plus.",
-      "whyItMattersZh": "自改进系统应保存父版本成功率和回归证据。AppWorld 上两方法表现相近；每方法仅三次搜索、同一执行器，历史混合不同版本也会影响归因。",
+      "title": "Robust-RSI：模型得分上涨时，训练修复仍可能丢失",
+      "url": "https://arxiv.org/abs/2612.50976",
+      "source": "arXiv 预印本｜1 月 1 日公告，近期补录",
+      "summaryZh": "作者构建 116 个训练环境。在含十个注入故障的流水线上，允许零次到十次训练试验，平均留出得分提高 14.9 点，修复率却从 89.5% 降至 75.3%。",
+      "summaryEn": "Authors find that higher model scores can coexist with lost pipeline repairs across 116 training environments.",
+      "whyItMattersZh": "训练 Agent 应分别验收模型得分与流水线行为，并保存已验证修复。实验中每轮模型从相同初始权重训练，Agent 能力固定，尚未验证能力持续增强的递归系统。",
       "tags": [
         "Agent 工程",
-        "Harness"
-      ]
-    },
-    {
-      "title": "ProtoGuard：把多 Agent 协议落实到消息交付门控",
-      "url": "https://arxiv.org/abs/2612.48936",
-      "source": "arXiv 预印本｜12 月 31 日公告",
-      "summaryZh": "ProtoGuard 将全局协议静态验证后投影为角色契约，再以确定性监控、交付门控和调度执行。作者报告完整配置的宏平均目标完成率为 98.9%，仅角色指令基线为 4.1%。",
-      "summaryEn": "ProtoGuard combines validated global protocols with local contracts and delivery gates; authors report 98.9% goal completion in the full configuration.",
-      "whyItMattersZh": "适合检查先后顺序、决策传播和角色通信。协议遵从不保证内容正确；运行实验预先给定有效协议，结果未证明优于同等完整规格的确定性工作流。",
-      "tags": [
-        "Agent 工程",
-        "协议验证"
-      ]
-    },
-    {
-      "title": "TokenArb：一轮内由大模型开头、小模型并行续写",
-      "url": "https://arxiv.org/abs/2612.48596",
-      "source": "arXiv 预印本｜12 月 31 日公告",
-      "summaryZh": "TokenArb 按输出熵触发交接，小模型并行续写后提交首个有效输出。作者在两组大模型、两组小模型和两个 Agent 基准上报告，每任务服务成本降低 34%–65%，完成任务数为大模型单独运行的 85.1%–99.5%。",
-      "summaryEn": "TokenArb hands off low-entropy continuations to parallel small-model attempts; authors report lower serving costs with some task-success loss.",
-      "whyItMattersZh": "需同时核算成功率和每个成功任务成本。有效输出主要指可解析与自然终止，并未经过质量裁判；成本按 GPU 服务 token 计，延迟指标排除工具执行时间。",
-      "tags": [
-        "模型部署",
         "AI Coding"
       ]
     },
     {
-      "title": "WriteAlign：按预测方向筛选上下文证据",
-      "url": "https://arxiv.org/abs/2612.48986",
-      "source": "arXiv 预印本｜12 月 31 日公告",
-      "summaryZh": "WriteAlign 用注意力写入向量与下一 token 预测方向的投影进行句子评分，无需训练、反向传播或解码。作者报告 Qwen2.5-7B 在 4K–32K 输入上平均端到端首 token 时间降低 15%，LongBench 得分为",
-      "summaryEn": "WriteAlign scores context sentences through prediction-aligned attention writes; authors report a 15% mean TTFT reduction in one reader setup.",
-      "whyItMattersZh": "压缩收益需包含压缩器自身开销。效率实验限单张 RTX 5090、Transformers 与 SDPA；连续批处理和优化推理引擎仍待验证，对写入幅值基线的部分差异统计上不确定。",
+      "title": "RED：把长期记忆访问拆成检索、扩展和交付选择",
+      "url": "https://arxiv.org/abs/2612.51072",
+      "source": "arXiv 预印本｜1 月 1 日公告，近期补录",
+      "summaryZh": "RED 分开评测候选池完整度、交付完整度与问答。作者在扩展的 997 道 LoCoMo 问题上报告，RED-Compose 在两种阅读器中均超过所测原生基线，多跳题提高 5.7–8.2 个百分点。",
+      "summaryEn": "RED separates retrieval, expansion and evidence selection; authors report gains on an expanded 997-question LoCoMo evaluation.",
+      "whyItMattersZh": "固定上游输入后评测各阶段，才能定位证据丢失的位置。完整度依赖来源标注，不能保证答案正确；研究限文本记忆，最强选择器使用托管 API。",
       "tags": [
         "检索",
-        "上下文压缩"
+        "长期记忆"
       ]
     },
     {
-      "title": "Agent 撤销：记录后续操作的可能语义并重放",
-      "url": "https://arxiv.org/abs/2612.48887",
-      "source": "arXiv 预印本｜12 月 31 日公告",
-      "summaryZh": "作者研究撤销较早编辑时如何保留后续请求：记录符合观察的操作候选，只有所有重放得到同一工作簿才提交修复。在 32 条留出合成历史上，得到 19 次精确修复，要求每次后续操作唯一的对照为 5 次。",
-      "summaryEn": "A selective-undo study replays possible later operations and commits only when repairs agree; authors report 19 exact repairs versus 5 on 32 histories.",
-      "whyItMattersZh": "办公 Agent 日志应记录依赖、公式与用户确认。实验使用确定性操作、固定外部输入和模拟回复；候选语言覆盖、并发及不可逆外部副作用仍未解决。",
+      "title": "SERG：让 Agent 修复经验携带组织规则范围",
+      "url": "https://arxiv.org/abs/2612.51092",
+      "source": "arXiv 预印本｜1 月 1 日公告，近期补录",
+      "summaryZh": "SERG 用工作流图和错误修复图保存步骤、政策及适用上下文，无需更新权重。作者在两个合成组织基准、三种模型上报告，相对较强的普通或少样本基线提高 4.2–15.0 个百分点。",
+      "summaryEn": "SERG scopes reusable repairs with workflow and error-fix graphs; authors report gains across synthetic organizations and external benchmarks.",
+      "whyItMattersZh": "跨组织复用经验应检查政策适用范围。OrgWorld 为合成内容；SpreadsheetBench 2 的测试 token 增加约 10.2%–14.5%，经验预热成本还需单独核算。",
       "tags": [
         "Agent 工程",
-        "可撤销操作"
+        "经验学习"
       ]
     },
     {
-      "title": "验证器审计：更多候选可能提前阻断可靠回退",
-      "url": "https://arxiv.org/abs/2612.48338",
-      "source": "arXiv 预印本｜12 月 31 日公告",
-      "summaryZh": "作者分析快速模型到慢速模型的级联：错误候选若先通过门控，会阻止可靠回退，单改重排器存在上限。FH-Audit 随机检查已接受候选直到命中正确答案，在三个基准上报告期望金标准标签量减少 71%–96%。",
-      "summaryEn": "The study identifies fixed-gate reranking ceilings and proposes FH-Audit to reduce gold-label requirements for auditing candidate selection.",
-      "whyItMattersZh": "评测应同时看候选可解率和最终交付准确率。理论保证针对固定候选池及指定成本指标；多轮修复、可弃权门控与分布漂移留待研究。",
+      "title": "Peacodec：用限时 Agent 搜索定制数据压缩器",
+      "url": "https://arxiv.org/abs/2612.51042",
+      "source": "arXiv 预印本｜1 月 1 日公告，近期补录",
+      "summaryZh": "Peacodec 给定代表数据、码率保真要求和时间预算，由 Agent 编写并验证压缩器。作者在九个数据集、五类规格和四种 Agent 上报告，各任务中的最佳压缩器超过所选最强基线。",
+      "summaryEn": "Peacodec searches and validates modality-specific compressors with coding agents under rate-fidelity and time constraints.",
+      "whyItMattersZh": "适合研究可执行验收驱动的代码搜索。最佳候选结果不代表每次运行都胜出；多会话减少单次上下文，部分实验总输入反而增加，部署吞吐也须单独测量。",
       "tags": [
         "AI Coding",
-        "评测"
+        "技术研究"
+      ]
+    },
+    {
+      "title": "模型评测：多报一个分歧计数，保留配对证据",
+      "url": "https://arxiv.org/abs/2612.50984",
+      "source": "arXiv 预印本｜1 月 1 日公告，近期补录",
+      "summaryZh": "两模型总分无法反映它们在哪些题上分别成功。作者在 74 对 SWE-bench Verified 非平局比较中报告：仅凭总分，要匹配配对检验在 160 题时的平均检验力，至少需要 287 题。",
+      "summaryEn": "Authors quantify information lost by publishing only two aggregate scores and recommend reporting paired disagreement counts.",
+      "whyItMattersZh": "评测日志应保存逐题结果、版本和预先指定的比较对象。保证依赖共享均匀无放回抽样；287 是特定档案的下界，事后选模型或挑子集需另行校准。",
+      "tags": [
+        "评测",
+        "AI Coding"
+      ]
+    },
+    {
+      "title": "ARD 1.0 与 Banyan：先发现变量，再直连原始数据源",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face 官方博客｜12 月 31 日发布，近期补录",
+      "summaryZh": "Hugging Face 发布 ARD 1.0 与 Banyan 集成，目录描述超过 12.5 万个公共变量。Agent 获取变量语义、单位、查询模板和注意事项后，直接请求数据发布方。",
+      "summaryEn": "Hugging Face presents ARD 1.0 and Banyan for discovering variable-level descriptions and querying original data publishers.",
+      "whyItMattersZh": "检索系统可把数据语义和访问方法纳入索引。作者在 18 个多步问题上报告效率改善；该小型评测不能代表任意数据任务，私有目录仍需按调用者权限过滤。",
+      "tags": [
+        "检索",
+        "开发者生态"
       ]
     }
   ]
