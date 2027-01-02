@@ -21,7 +21,7 @@
 
 - **AI Infra** · 大模型推理服务、多模态推理中的 KV Cache 复用与首 token 延迟优化
 - **Agentic RL** · 多步决策中的反馈学习与策略的跨模型迁移
-- **Physical AI / Embodied AI** · Robot-Use Agents（RUA）的多步任务规划、技能调用与错误恢复
+- **Physical AI / Embodied AI** · 从 VLA 到 RUA
 
 [个人网站](https://helloleila.github.io/helloLeila/) · [掘金技术手记](https://juejin.cn/user/2027961840568605/posts)
 
